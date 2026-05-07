@@ -1,0 +1,84 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                 pa.id, pa.patient_id, pa.s3_key, pa.file_name, pa.content_type,\n                 pa.file_size, pa.category, pa.description, pa.uploaded_by,\n                 u.first_name || ' ' || u.last_name AS uploader_name,\n                 pa.created_at\n               FROM patient_attachments pa\n               LEFT JOIN users u ON pa.uploaded_by = u.id\n               WHERE pa.patient_id = $1\n                 AND pa.deleted_at IS NULL\n                 AND ($2::text IS NULL OR pa.category = $2)\n                 AND ($3::text IS NULL OR LOWER(pa.file_name) LIKE $3)\n               ORDER BY pa.created_at DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "s3_key",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "file_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "content_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "file_size",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "category",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "uploaded_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 9,
+        "name": "uploader_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      null,
+      false
+    ]
+  },
+  "hash": "d094cf183911221353b4ad86a5df6bb889c86845c62e3da277a5b0653877731b"
+}

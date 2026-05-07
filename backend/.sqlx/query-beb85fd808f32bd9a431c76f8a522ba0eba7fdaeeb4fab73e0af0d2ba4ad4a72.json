@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE privacy_notices SET is_active = FALSE WHERE is_active = TRUE AND audience = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "beb85fd808f32bd9a431c76f8a522ba0eba7fdaeeb4fab73e0af0d2ba4ad4a72"
+}

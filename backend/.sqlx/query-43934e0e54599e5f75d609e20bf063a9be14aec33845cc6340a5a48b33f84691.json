@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT il.quantity, il.unit_price_cents, il.line_total_cents, t.name AS treatment_name\n               FROM invoice_lines il\n               LEFT JOIN treatments t ON t.id = il.treatment_id\n               WHERE il.invoice_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "quantity",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "unit_price_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "line_total_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "treatment_name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "43934e0e54599e5f75d609e20bf063a9be14aec33845cc6340a5a48b33f84691"
+}

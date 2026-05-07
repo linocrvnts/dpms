@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE treatment_records SET\n               date                  = COALESCE($1, date),\n               procedure_notes       = COALESCE($2, procedure_notes),\n               next_appointment_date = COALESCE($3, next_appointment_date),\n               updated_at            = NOW()\n             WHERE id = $4",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Date",
+        "Text",
+        "Date",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5c80ebccd8fb35204b85e1effefe413234a448b7fc4659d21cc090106b218a65"
+}

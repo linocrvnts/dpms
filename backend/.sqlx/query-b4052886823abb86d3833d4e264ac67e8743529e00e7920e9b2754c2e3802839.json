@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT is_open, open_time, close_time FROM clinic_hours WHERE day_of_week = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "is_open",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 1,
+        "name": "open_time",
+        "type_info": "Time"
+      },
+      {
+        "ordinal": 2,
+        "name": "close_time",
+        "type_info": "Time"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int2"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "b4052886823abb86d3833d4e264ac67e8743529e00e7920e9b2754c2e3802839"
+}

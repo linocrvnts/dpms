@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE breach_incidents SET\n                     status = $1, resolved_at = COALESCE($2, resolved_at)\n                   WHERE id = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "dpa_breach_status",
+            "kind": {
+              "Enum": [
+                "detected",
+                "investigating",
+                "contained",
+                "npc_notified",
+                "subjects_notified",
+                "resolved",
+                "closed"
+              ]
+            }
+          }
+        },
+        "Timestamptz",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "59e9c6d1cb0d66f2da11938409a5a156f566520b2b17348dd5bbb032483a5fed"
+}

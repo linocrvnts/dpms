@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE patient_duplicate_candidates\n               SET status = 'not_duplicate'::duplicate_candidate_status,\n                   reviewed_by = $1, reviewed_at = NOW()\n               WHERE id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1cbc690bf05b7f29a9678ffa93224ed72d0f3eeead3ead009d688e4aca09204d"
+}

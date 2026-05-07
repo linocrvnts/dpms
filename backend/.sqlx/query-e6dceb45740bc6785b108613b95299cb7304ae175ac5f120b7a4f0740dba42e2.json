@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO patients (\n               id, first_name, middle_name, last_name, suffix, nickname,\n               date_of_birth, gender, civil_status, religion, nationality,\n               address, phone, email,\n               emergency_contact_name, emergency_contact_relationship, emergency_contact_phone,\n               school, company, occupation, office_phone,\n               referred_by_name, referred_by_phone, status\n           ) VALUES (\n               $1, 'Juan', 'Bautista', 'Dela Cruz', 'Jr.', 'Johnny',\n               '1985-03-15', 'male'::gender, 'married'::civil_status, 'Catholic', 'Filipino',\n               '456 Mabini St, Manila', '+63 917 123 4567', 'juan@example.com',\n               'Maria Dela Cruz', 'Spouse', '+63 917 765 4321',\n               NULL, 'Acme Corp', 'Engineer', '+63 2 8888 9999',\n               'Dr. Lim', '+63 917 000 1111', 'active'::patient_status\n           )",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e6dceb45740bc6785b108613b95299cb7304ae175ac5f120b7a4f0740dba42e2"
+}

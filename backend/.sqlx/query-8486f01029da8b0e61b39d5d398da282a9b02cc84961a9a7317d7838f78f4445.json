@@ -1,0 +1,93 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                 a.id, a.user_id, a.date,\n                 a.status AS \"status: AttendanceStatus\",\n                 a.notes, a.created_by, a.created_at,\n                 u.first_name || ' ' || u.last_name AS staff_name\n               FROM attendance_logs a\n               JOIN users u ON u.id = a.user_id\n               WHERE\n                 ($1::uuid IS NULL OR a.user_id = $1)\n                 AND ($2::date IS NULL OR a.date >= $2)\n                 AND ($3::date IS NULL OR a.date <= $3)\n                 AND ($4::attendance_status IS NULL OR a.status = $4)\n               ORDER BY a.date DESC, u.last_name, u.first_name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 3,
+        "name": "status: AttendanceStatus",
+        "type_info": {
+          "Custom": {
+            "name": "attendance_status",
+            "kind": {
+              "Enum": [
+                "present",
+                "half_day",
+                "absent",
+                "paid_leave",
+                "unpaid_leave"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "created_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 7,
+        "name": "staff_name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date",
+        "Date",
+        {
+          "Custom": {
+            "name": "attendance_status",
+            "kind": {
+              "Enum": [
+                "present",
+                "half_day",
+                "absent",
+                "paid_leave",
+                "unpaid_leave"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "8486f01029da8b0e61b39d5d398da282a9b02cc84961a9a7317d7838f78f4445"
+}

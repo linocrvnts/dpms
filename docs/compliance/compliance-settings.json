@@ -1,0 +1,25 @@
+{
+  "compliance": {
+    "data_residency_region": "ap-southeast-1",
+    "hosting_region_name": "Asia Pacific (Singapore)",
+    "data_location": "Singapore",
+    "hosting_provider": "Amazon Web Services (AWS)",
+    "processor_relationship": "AWS acts as data processor under AWS Data Processing Addendum",
+    "cross_border_transfer": false,
+    "adequacy_mechanism": "N/A — no cross-border transfer configured",
+    "contractual_safeguards_note": "Data Processing Agreements, Standard Contractual Clauses, and sub-processor due diligence are legal/administrative matters handled outside the application. The clinic DPO and legal counsel are responsible for executing and maintaining these agreements.",
+    "certifications_relied_upon": [
+      "ISO 27001",
+      "ISO 27017",
+      "ISO 27018",
+      "SOC 1",
+      "SOC 2",
+      "SOC 3",
+      "HIPAA eligible services"
+    ],
+    "governing_law": "Philippine Data Privacy Act of 2012 (RA 10173)",
+    "supervisory_authority": "National Privacy Commission (NPC)",
+    "last_reviewed": "2026-05-07",
+    "next_review": "2027-05-07"
+  }
+}

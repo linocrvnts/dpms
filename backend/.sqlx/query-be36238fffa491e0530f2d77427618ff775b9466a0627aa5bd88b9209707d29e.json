@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM data_subject_requests\n               WHERE status NOT IN ('fulfilled', 'cancelled', 'rejected')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "be36238fffa491e0530f2d77427618ff775b9466a0627aa5bd88b9209707d29e"
+}

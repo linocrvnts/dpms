@@ -1,0 +1,82 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, user_id AS \"_user_id\", type AS \"type: _\", title, body,\n                      color, is_urgent, is_read, created_at\n               FROM notifications\n               WHERE is_read = false\n                 AND (user_id = $1 OR user_id IS NULL)\n               ORDER BY is_urgent DESC, created_at DESC\n               LIMIT 20",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "_user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "type: _",
+        "type_info": {
+          "Custom": {
+            "name": "notification_type",
+            "kind": {
+              "Enum": [
+                "appointment_reminder",
+                "low_stock",
+                "invoice_overdue",
+                "general"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "title",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "body",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "color",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "is_urgent",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 7,
+        "name": "is_read",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 8,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "fec60d550ba170be8e2cdc819da4c5f44f6df9c699a948e7151b1d6da97c24dd"
+}

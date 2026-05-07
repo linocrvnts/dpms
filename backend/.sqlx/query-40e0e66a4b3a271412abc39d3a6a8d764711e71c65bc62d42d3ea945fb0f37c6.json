@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE treatment_plans SET\n               estimated_sessions   = COALESCE($1, estimated_sessions),\n               payment_mode         = COALESCE($2, payment_mode),\n               agreed_price_cents   = COALESCE($3, agreed_price_cents),\n               session_price_cents  = COALESCE($4, session_price_cents),\n               down_payment_cents   = COALESCE($5, down_payment_cents),\n               final_price_cents    = COALESCE($6, final_price_cents),\n               notes                = COALESCE($7, notes),\n               updated_at           = NOW()\n             WHERE id = $8",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "Text",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "40e0e66a4b3a271412abc39d3a6a8d764711e71c65bc62d42d3ea945fb0f37c6"
+}

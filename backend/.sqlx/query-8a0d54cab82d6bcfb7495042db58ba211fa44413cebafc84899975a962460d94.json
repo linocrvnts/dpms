@@ -1,0 +1,42 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                 COALESCE(SUM(amount_cents) FILTER (WHERE entry_type = 'cash_in'),  0)::BIGINT AS \"cash_in!: i64\",\n                 COALESCE(SUM(amount_cents) FILTER (WHERE entry_type = 'cash_out'), 0)::BIGINT AS \"cash_out!: i64\",\n                 COALESCE(SUM(amount_cents) FILTER (\n                   WHERE entry_type = 'cash_out'\n                     AND category IN ('emergency_purchase', 'utilities', 'food', 'other')\n                 ), 0)::BIGINT AS \"expenses!: i64\",\n                 COALESCE(SUM(amount_cents) FILTER (\n                   WHERE entry_type = 'cash_out'\n                     AND category IN ('petty_cash_draw', 'petty_cash_replenishment')\n                 ), 0)::BIGINT AS \"internal_transfers!: i64\"\n               FROM cash_register_entries\n               WHERE voided_at IS NULL\n                 AND date BETWEEN $1 AND $2\n                 AND ($3::uuid IS NULL OR branch_id = $3)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "cash_in!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "cash_out!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "expenses!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "internal_transfers!: i64",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date",
+        "Date",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "8a0d54cab82d6bcfb7495042db58ba211fa44413cebafc84899975a962460d94"
+}

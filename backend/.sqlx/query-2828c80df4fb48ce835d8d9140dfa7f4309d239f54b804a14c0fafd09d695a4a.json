@@ -1,0 +1,180 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO data_subject_requests\n               (request_type, patient_id, requester_name, requester_email,\n                requester_phone, requester_relationship, description, due_date)\n               VALUES ($1, $2, $3, $4, $5, $6, $7, $8)\n               RETURNING id, request_type AS \"request_type: _\", patient_id,\n                         requester_name, requester_email, requester_phone,\n                         requester_relationship, status AS \"status: _\",\n                         assigned_to, due_date, decision_reason, decision_by,\n                         decision_at, fulfilled_at, fulfilled_by, description,\n                         export_key, created_at, updated_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "request_type: _",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_request_type",
+            "kind": {
+              "Enum": [
+                "access",
+                "correction",
+                "erasure",
+                "blocking",
+                "objection",
+                "portability"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "requester_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "requester_email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "requester_phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "requester_relationship",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "status: _",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_request_status",
+            "kind": {
+              "Enum": [
+                "submitted",
+                "identity_verification_required",
+                "in_review",
+                "approved",
+                "rejected",
+                "fulfilled",
+                "cancelled"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "assigned_to",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 9,
+        "name": "due_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 10,
+        "name": "decision_reason",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "decision_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 12,
+        "name": "decision_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 13,
+        "name": "fulfilled_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 14,
+        "name": "fulfilled_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 15,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 16,
+        "name": "export_key",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 17,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 18,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "dpa_request_type",
+            "kind": {
+              "Enum": [
+                "access",
+                "correction",
+                "erasure",
+                "blocking",
+                "objection",
+                "portability"
+              ]
+            }
+          }
+        },
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "2828c80df4fb48ce835d8d9140dfa7f4309d239f54b804a14c0fafd09d695a4a"
+}

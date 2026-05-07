@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                 COUNT(*) FILTER (WHERE date = $1)                                          AS \"today_total!: i64\",\n                 COUNT(*) FILTER (WHERE date = $1 AND status = 'confirmed')                 AS \"today_confirmed!: i64\",\n                 COUNT(*) FILTER (WHERE date = $1 AND status = 'pending')                   AS \"today_pending!: i64\",\n                 COUNT(*) FILTER (WHERE date = $1 AND status = 'completed')                 AS \"today_completed!: i64\",\n                 COUNT(*) FILTER (WHERE date > $1 AND date <= $1 + INTERVAL '7 days'\n                                    AND status NOT IN ('cancelled','no_show'))               AS \"upcoming_7_days!: i64\"\n               FROM appointments",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "today_total!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "today_confirmed!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "today_pending!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "today_completed!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "upcoming_7_days!: i64",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "a7c67793d7d21601c3cb7528f278df400039363ec30138545fdff70b0d81fa39"
+}

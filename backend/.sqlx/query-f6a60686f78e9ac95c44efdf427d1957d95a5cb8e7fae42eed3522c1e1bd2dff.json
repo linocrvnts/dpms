@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM attendance_logs WHERE user_id = $1 AND date = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f6a60686f78e9ac95c44efdf427d1957d95a5cb8e7fae42eed3522c1e1bd2dff"
+}

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO treatment_record_dentists (record_id, user_id, dentist_name, role)\n             VALUES ($1,$2,$3,$4) ON CONFLICT (record_id, dentist_name) DO UPDATE SET role=$4",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bfe34af7bee820db9931d19b0de409c060b58c9c90c169ce115249be96611078"
+}

@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE appointments\n               SET patient_id = $1,\n                   patient_resolution_status = $2,\n                   updated_at = NOW()\n               WHERE id = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        {
+          "Custom": {
+            "name": "patient_resolution_status",
+            "kind": {
+              "Enum": [
+                "unresolved",
+                "linked",
+                "new_patient"
+              ]
+            }
+          }
+        },
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "514f7c1ab1bcff6d0c2a60544d381e571ffc9893a87befb2ec05c4e6252abb19"
+}

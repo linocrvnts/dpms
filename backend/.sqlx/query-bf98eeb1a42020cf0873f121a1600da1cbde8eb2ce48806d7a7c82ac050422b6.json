@@ -1,0 +1,37 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM patient_duplicate_candidates dc\n               WHERE\n                 ($1::duplicate_candidate_status IS NULL OR dc.status = $1::duplicate_candidate_status)\n                 AND ($2::uuid IS NULL OR dc.source_patient_id = $2 OR dc.matched_patient_id = $2)\n                 AND ($3::FLOAT8 IS NULL OR dc.confidence_score >= $3)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "duplicate_candidate_status",
+            "kind": {
+              "Enum": [
+                "pending",
+                "confirmed_duplicate",
+                "not_duplicate",
+                "merged",
+                "ignored"
+              ]
+            }
+          }
+        },
+        "Uuid",
+        "Float8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "bf98eeb1a42020cf0873f121a1600da1cbde8eb2ce48806d7a7c82ac050422b6"
+}

@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM patients p\n               WHERE p.status = 'active'\n                 AND NOT EXISTS (\n                   SELECT 1 FROM privacy_notice_acknowledgements pna2\n                   WHERE pna2.patient_id = p.id AND pna2.privacy_notice_id = $1\n                 )\n                 AND ($2::text IS NULL OR\n                      LOWER(p.first_name || ' ' || p.last_name) LIKE $2)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "266ad32ea6acb4f91c758ace2b743b7842d7bc6eeb783f6675da6a68cf3ad49f"
+}

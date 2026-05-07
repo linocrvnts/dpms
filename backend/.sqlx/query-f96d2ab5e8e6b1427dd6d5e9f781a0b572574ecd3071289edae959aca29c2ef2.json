@@ -1,0 +1,97 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO data_subject_request_notes (request_id, user_id, user_name, note)\n               VALUES ($1, $2, $3, $4)\n               RETURNING id, request_id, user_id, user_name, note,\n                         old_status AS \"old_status: _\", new_status AS \"new_status: _\",\n                         created_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "request_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "user_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "note",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "old_status: _",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_request_status",
+            "kind": {
+              "Enum": [
+                "submitted",
+                "identity_verification_required",
+                "in_review",
+                "approved",
+                "rejected",
+                "fulfilled",
+                "cancelled"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "new_status: _",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_request_status",
+            "kind": {
+              "Enum": [
+                "submitted",
+                "identity_verification_required",
+                "in_review",
+                "approved",
+                "rejected",
+                "fulfilled",
+                "cancelled"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "f96d2ab5e8e6b1427dd6d5e9f781a0b572574ecd3071289edae959aca29c2ef2"
+}

@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO stock_transfers\n                   (id, from_item_id, to_item_id, item_name, from_location_name, to_location_name,\n                    quantity, notes, transferred_by)\n                   VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Int4",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "54f7141743df7e7fca7465bb7ac4f6d204fbf1dc89fd52683dc58bb61d267bfe"
+}

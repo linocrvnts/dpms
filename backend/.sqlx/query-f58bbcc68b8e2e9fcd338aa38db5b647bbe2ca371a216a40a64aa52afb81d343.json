@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO patient_dental_chart (patient_id, chart_data, notes)\n           VALUES ($1, $2, 'Caries on #11D and #36 MOD. Crown on #26. RCT+restoration on #46. #18 extracted.')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f58bbcc68b8e2e9fcd338aa38db5b647bbe2ca371a216a40a64aa52afb81d343"
+}

@@ -1,0 +1,82 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, patient_id, statement_id, template_id,\n                      template_version, statement_body,\n                      initials_text, signature_data, signer_role,\n                      signed_at, signed_by_user_id\n               FROM patient_consent_signatures\n               WHERE patient_id = $1\n               ORDER BY signed_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "statement_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "template_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "template_version",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "statement_body",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "initials_text",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "signature_data",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "signer_role",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "signed_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 10,
+        "name": "signed_by_user_id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "fb21cf49d507b21c0ab465db9ac13c97128b5a312b3caed7956783d3e0d2e96d"
+}

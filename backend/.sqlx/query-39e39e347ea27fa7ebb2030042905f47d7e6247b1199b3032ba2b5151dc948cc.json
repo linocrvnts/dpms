@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT tooth_numbers, procedure_name, amount_charged_cents, sort_order\n               FROM treatment_record_lines WHERE record_id = $1 ORDER BY sort_order",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "tooth_numbers",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 1,
+        "name": "procedure_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "amount_charged_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "sort_order",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "39e39e347ea27fa7ebb2030042905f47d7e6247b1199b3032ba2b5151dc948cc"
+}

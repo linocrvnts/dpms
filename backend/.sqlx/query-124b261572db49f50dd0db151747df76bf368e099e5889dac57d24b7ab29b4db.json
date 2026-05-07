@@ -1,0 +1,134 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT tp.id, tp.patient_id, tp.treatment_id, tp.tooth_numbers,\n                      tp.estimated_sessions, tp.status, tp.payment_mode,\n                      tp.agreed_price_cents, tp.session_price_cents,\n                      tp.down_payment_cents, tp.final_price_cents,\n                      tp.down_payment_invoice_id, tp.balance_invoice_id,\n                      tp.notes, tp.created_at, tp.updated_at,\n                      p.first_name AS patient_first_name,\n                      p.last_name AS patient_last_name,\n                      t.name AS treatment_name\n               FROM treatment_plans tp\n               LEFT JOIN patients p ON p.id = tp.patient_id\n               LEFT JOIN treatments t ON t.id = tp.treatment_id\n               WHERE\n                 ($1::uuid IS NULL OR tp.patient_id = $1)\n                 AND ($2::uuid IS NULL OR tp.treatment_id = $2)\n                 AND ($3::text IS NULL OR tp.status = $3)\n               ORDER BY tp.created_at DESC\n               LIMIT $4 OFFSET $5",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "treatment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "tooth_numbers",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 4,
+        "name": "estimated_sessions",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "payment_mode",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "agreed_price_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "session_price_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "down_payment_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 10,
+        "name": "final_price_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 11,
+        "name": "down_payment_invoice_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 12,
+        "name": "balance_invoice_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 13,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 14,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 15,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 16,
+        "name": "patient_first_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 17,
+        "name": "patient_last_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 18,
+        "name": "treatment_name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "124b261572db49f50dd0db151747df76bf368e099e5889dac57d24b7ab29b4db"
+}

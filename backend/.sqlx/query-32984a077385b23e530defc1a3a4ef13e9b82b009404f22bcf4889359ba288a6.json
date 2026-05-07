@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET is_dpo = $1 WHERE id = $2 AND role IN ('admin', 'owner')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Bool",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "32984a077385b23e530defc1a3a4ef13e9b82b009404f22bcf4889359ba288a6"
+}

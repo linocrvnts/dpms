@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO cash_register_entries (id, branch_id, entry_type, category, amount_cents, description, reference_type, source, date, recorded_by)\n           VALUES ($1, $2, 'cash_out'::cash_entry_type, $3::cash_entry_category, $4, $5, 'manual', 'manual', $6, $7)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        {
+          "Custom": {
+            "name": "cash_entry_category",
+            "kind": {
+              "Enum": [
+                "patient_payment",
+                "emergency_purchase",
+                "utilities",
+                "food",
+                "petty_cash_draw",
+                "petty_cash_replenishment",
+                "other"
+              ]
+            }
+          }
+        },
+        "Int8",
+        "Text",
+        "Date",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "96b1f0d14b36ffb85b058fa613d44860082a751e99a8d3fdc75c99c57abcde37"
+}

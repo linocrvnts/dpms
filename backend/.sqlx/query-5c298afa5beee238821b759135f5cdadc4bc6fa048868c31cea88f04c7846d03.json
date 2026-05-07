@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM data_sharing_agreements\n               WHERE\n                 ($1::dsa_status IS NULL OR status = $1)\n                 AND ($2::text IS NULL OR\n                      LOWER(party_name) LIKE $2 OR\n                      LOWER(COALESCE(notes, '')) LIKE $2)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "dsa_status",
+            "kind": {
+              "Enum": [
+                "draft",
+                "active",
+                "expired",
+                "terminated"
+              ]
+            }
+          }
+        },
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "5c298afa5beee238821b759135f5cdadc4bc6fa048868c31cea88f04c7846d03"
+}

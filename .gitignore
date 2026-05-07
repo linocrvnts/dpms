@@ -1,0 +1,69 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# GC Dental System — Root .gitignore
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Editors ───────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Vendored reference (local Tabler docs, not project code) ──────────────────
+tabler-core-1.4.0/
+
+# ── Backend (Rust) ────────────────────────────────────────────────────────────
+backend/target/
+backend/.env
+backend/.env.dev
+backend/.env.uat
+backend/.env.internal
+backend/.env.prod
+backend/.env.prod.legacy
+
+# ── Frontend (Node / Vite) ────────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ── Playwright (E2E) ─────────────────────────────────────────────────────────
+playwright/.env
+playwright/node_modules/
+playwright/test-results/
+playwright/playwright-report/
+
+# ── Infrastructure (Terraform) ────────────────────────────────────────────────
+**/.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfplan
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.lock.hcl
+
+# ── Infrastructure (Lambda functions) ─────────────────────────────────────────
+infra/functions/**/node_modules/
+infra/functions/**/.build/
+infra/functions/**/dist/
+
+-- Migrator (Python) ────────────────────────────────────────────────
+migrator/venv/
+migrator/slug_map.json
+
+-- Scraper (Python) ────────────────────────────────────────────────
+scraper/attachments/
+scraper/venv/

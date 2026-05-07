@@ -1,0 +1,55 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO staff_privacy_acknowledgements\n               (privacy_notice_id, user_id, ip_address, user_agent)\n               VALUES ($1, $2, $3, $4)\n               ON CONFLICT (user_id, privacy_notice_id) DO NOTHING\n               RETURNING id, privacy_notice_id, user_id, ip_address, user_agent, acknowledged_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "privacy_notice_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "ip_address",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "user_agent",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "acknowledged_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "deddd4bfc7cf6197fe998131026adf02a95f6b9228585d8594f72d779a4929b0"
+}

@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO staff_profiles (user_id, specialization, phone, bio, years_experience, branch_id)\n               VALUES ($1, $2, $3, $4, $5, $6)\n               ON CONFLICT (user_id) DO UPDATE SET\n                 specialization   = $2,\n                 phone            = $3,\n                 bio              = $4,\n                 years_experience = $5,\n                 branch_id        = $6,\n                 updated_at       = NOW()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Int4",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fad88bd28e37d4ffd5e055c8a4b5b5b35a17e99bdfe5547ec4da8021e65c160e"
+}

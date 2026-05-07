@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COALESCE(balance_cents, 0)::BIGINT\n               FROM petty_cash_fund\n               WHERE ($1::uuid IS NULL AND branch_id IS NULL)\n                  OR branch_id = $1\n               LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "coalesce",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "b21bc3b464bb39314dd572eb7744d093bd3f2c8d39a04b6735ab21f2d2f5989b"
+}

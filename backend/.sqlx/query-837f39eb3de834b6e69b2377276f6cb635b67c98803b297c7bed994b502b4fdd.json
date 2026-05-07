@@ -1,0 +1,71 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH dates AS (\n                 SELECT d::date AS date\n                 FROM generate_series($1::date, $2::date, '1 day') d\n               ),\n               collections AS (\n                 SELECT\n                   ip.payment_date AS date,\n                   COALESCE(SUM(ip.amount_cents), 0)                                          AS total,\n                   COALESCE(SUM(ip.amount_cents) FILTER (WHERE ip.payment_method = 'cash'), 0) AS cash,\n                   COALESCE(SUM(ip.amount_cents) FILTER (WHERE ip.payment_method = 'gcash'), 0) AS gcash,\n                   COALESCE(SUM(ip.amount_cents) FILTER (WHERE ip.payment_method = 'transfer'), 0) AS transfer,\n                   COALESCE(SUM(ip.amount_cents) FILTER (WHERE ip.payment_method = 'credit_debit'), 0) AS card\n                 FROM invoice_payments ip\n                 WHERE ip.payment_date BETWEEN $1 AND $2\n                 GROUP BY ip.payment_date\n               ),\n               cash_movements AS (\n                 SELECT\n                   cre.date,\n                   -- Expenses: cash_out excluding internal transfers\n                   COALESCE(SUM(cre.amount_cents) FILTER (\n                     WHERE cre.entry_type = 'cash_out'\n                       AND cre.category NOT IN ('petty_cash_draw', 'petty_cash_replenishment')\n                   ), 0) AS expenses_out,\n                   -- Internal transfers: petty cash draws + replenishments (cash_out only)\n                   COALESCE(SUM(cre.amount_cents) FILTER (\n                     WHERE cre.entry_type = 'cash_out'\n                       AND cre.category IN ('petty_cash_draw', 'petty_cash_replenishment')\n                   ), 0) AS internal_out,\n                   -- All cash in\n                   COALESCE(SUM(cre.amount_cents) FILTER (WHERE cre.entry_type = 'cash_in'), 0) AS total_in,\n                   -- All cash out (for net cash calculation)\n                   COALESCE(SUM(cre.amount_cents) FILTER (WHERE cre.entry_type = 'cash_out'), 0) AS total_out\n                 FROM cash_register_entries cre\n                 WHERE cre.date BETWEEN $1 AND $2\n                   AND cre.voided_at IS NULL\n                 GROUP BY cre.date\n               )\n               SELECT\n                 d.date                                                AS \"date!: NaiveDate\",\n                 COALESCE(c.total, 0)::BIGINT                         AS \"total_collected!: i64\",\n                 COALESCE(c.cash, 0)::BIGINT                          AS \"cash_collected!: i64\",\n                 COALESCE(c.gcash, 0)::BIGINT                         AS \"gcash_collected!: i64\",\n                 COALESCE(c.transfer, 0)::BIGINT                      AS \"transfer_collected!: i64\",\n                 COALESCE(c.card, 0)::BIGINT                          AS \"card_collected!: i64\",\n                 COALESCE(cm_mv.expenses_out, 0)::BIGINT              AS \"total_expenses!: i64\",\n                 COALESCE(cm_mv.internal_out, 0)::BIGINT              AS \"total_internal_transfers!: i64\",\n                 (COALESCE(cm_mv.total_in, 0) - COALESCE(cm_mv.total_out, 0))::BIGINT AS \"net_cash!: i64\"\n               FROM dates d\n               LEFT JOIN collections c ON c.date = d.date\n               LEFT JOIN cash_movements cm_mv ON cm_mv.date = d.date\n               ORDER BY d.date",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "date!: NaiveDate",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 1,
+        "name": "total_collected!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "cash_collected!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "gcash_collected!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "transfer_collected!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "card_collected!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "total_expenses!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "total_internal_transfers!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "net_cash!: i64",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date",
+        "Date"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "837f39eb3de834b6e69b2377276f6cb635b67c98803b297c7bed994b502b4fdd"
+}

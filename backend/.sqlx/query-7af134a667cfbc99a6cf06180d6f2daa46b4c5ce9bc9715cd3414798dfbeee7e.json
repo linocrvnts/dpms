@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO attendance_logs (id, user_id, date, status, notes, created_by)\n           VALUES ($1, $2, $3, $4::attendance_status, $5, $6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Date",
+        {
+          "Custom": {
+            "name": "attendance_status",
+            "kind": {
+              "Enum": [
+                "present",
+                "half_day",
+                "absent",
+                "paid_leave",
+                "unpaid_leave"
+              ]
+            }
+          }
+        },
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7af134a667cfbc99a6cf06180d6f2daa46b4c5ce9bc9715cd3414798dfbeee7e"
+}

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO data_subject_request_notes\n               (request_id, user_id, user_name, note, old_status, new_status)\n               VALUES ($1, $2, $3, $4, 'approved', 'fulfilled')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "904e3d4e1edbb8ff3164f04fb9c6d5028f4f08b93bd17271f58631ed157bb744"
+}

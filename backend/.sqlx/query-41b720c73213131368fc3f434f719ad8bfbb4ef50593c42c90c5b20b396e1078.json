@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO data_processing_consents\n               (patient_id, purpose_id, status, given_by, recorded_by_user_id)\n               VALUES ($1, $2, 'expired', 'system', NULL)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "41b720c73213131368fc3f434f719ad8bfbb4ef50593c42c90c5b20b396e1078"
+}

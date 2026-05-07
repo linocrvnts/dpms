@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                 pn.id, pn.patient_id, pn.content,\n                 pn.created_by, pn.updated_by,\n                 pn.deleted_at, pn.created_at, pn.updated_at,\n                 uc.first_name || ' ' || uc.last_name AS creator_name,\n                 uu.first_name || ' ' || uu.last_name AS updater_name\n               FROM patient_notes pn\n               LEFT JOIN users uc ON pn.created_by = uc.id\n               LEFT JOIN users uu ON pn.updated_by = uu.id\n               WHERE pn.patient_id = $1\n                 AND pn.deleted_at IS NULL\n               ORDER BY pn.created_at DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "content",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "created_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "updated_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "deleted_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 6,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 7,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 8,
+        "name": "creator_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "updater_name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "b642eb66aba2d116e6b000d8bd7d1c7d20a9191af85c62487cc6fae2e4d11217"
+}

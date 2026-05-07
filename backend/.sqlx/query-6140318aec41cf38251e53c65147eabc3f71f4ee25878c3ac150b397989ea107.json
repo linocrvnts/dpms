@@ -1,0 +1,38 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT name, npc_registration_number, dpo_name, dpo_email\n               FROM clinic_settings WHERE id = 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "npc_registration_number",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "dpo_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "dpo_email",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "6140318aec41cf38251e53c65147eabc3f71f4ee25878c3ac150b397989ea107"
+}

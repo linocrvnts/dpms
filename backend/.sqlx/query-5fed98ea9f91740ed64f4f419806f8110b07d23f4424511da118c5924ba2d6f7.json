@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE consent_templates SET is_active = FALSE, updated_at = NOW()\n                   WHERE is_active = TRUE\n                     AND ($1::uuid IS NULL AND branch_id IS NULL OR branch_id = $1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5fed98ea9f91740ed64f4f419806f8110b07d23f4424511da118c5924ba2d6f7"
+}

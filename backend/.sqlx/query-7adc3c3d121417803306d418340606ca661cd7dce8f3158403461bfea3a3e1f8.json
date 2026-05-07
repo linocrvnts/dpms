@@ -1,0 +1,95 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE inventory_items\n               SET stock_quantity = GREATEST(0, stock_quantity + $1),\n                   updated_at = NOW()\n               WHERE id = $2\n               RETURNING id, branch_id, name, category, unit, stock_quantity, min_stock_quantity,\n                         unit_cost_cents, supplier, notes, created_at, updated_at,\n                         NULL::text AS branch_name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "branch_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "category",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "unit",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "stock_quantity",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "min_stock_quantity",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 7,
+        "name": "unit_cost_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "supplier",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 11,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 12,
+        "name": "branch_name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "7adc3c3d121417803306d418340606ca661cd7dce8f3158403461bfea3a3e1f8"
+}

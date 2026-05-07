@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE patients SET suspected_duplicate = TRUE WHERE id = $1 AND suspected_duplicate = FALSE",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e9f0cdc86c352f3cf17d99a102978e2818f18eb0e88c32b64618380e457cee06"
+}

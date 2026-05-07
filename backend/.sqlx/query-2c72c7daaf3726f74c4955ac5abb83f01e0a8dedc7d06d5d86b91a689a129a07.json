@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, source_patient_id, target_patient_id, merged_by,\n                      merged_at, merge_reason, snapshot_before_merge, created_at\n               FROM patient_merge_history\n               WHERE source_patient_id = $1 OR target_patient_id = $1\n               ORDER BY merged_at DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "source_patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "target_patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "merged_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "merged_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 5,
+        "name": "merge_reason",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "snapshot_before_merge",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 7,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "2c72c7daaf3726f74c4955ac5abb83f01e0a8dedc7d06d5d86b91a689a129a07"
+}

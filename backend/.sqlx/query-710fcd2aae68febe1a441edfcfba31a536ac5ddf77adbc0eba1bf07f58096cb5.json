@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE data_subject_requests SET\n                 status = 'fulfilled',\n                 fulfilled_at = $1,\n                 fulfilled_by = $2,\n                 export_key = $3\n               WHERE id = $4 AND status = 'approved'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "710fcd2aae68febe1a441edfcfba31a536ac5ddf77adbc0eba1bf07f58096cb5"
+}

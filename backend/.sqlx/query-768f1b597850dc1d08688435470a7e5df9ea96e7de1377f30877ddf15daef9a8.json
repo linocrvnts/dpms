@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS(\n                SELECT 1 FROM patient_duplicate_candidates\n                WHERE status = 'pending'::duplicate_candidate_status\n                  AND (\n                    (source_patient_id = $1 AND matched_patient_id = $2)\n                    OR (source_patient_id = $2 AND matched_patient_id = $1)\n                  )\n            )",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "exists",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "768f1b597850dc1d08688435470a7e5df9ea96e7de1377f30877ddf15daef9a8"
+}

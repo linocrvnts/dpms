@@ -1,0 +1,278 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE patients SET\n                 first_name                        = COALESCE($1,  first_name),\n                 middle_name                       = COALESCE($2,  middle_name),\n                 last_name                         = COALESCE($3,  last_name),\n                 suffix                            = COALESCE($4,  suffix),\n                 nickname                          = COALESCE($5,  nickname),\n                 date_of_birth                     = COALESCE($6,  date_of_birth),\n                 gender                            = COALESCE($7,  gender),\n                 civil_status                      = COALESCE($8,  civil_status),\n                 religion                          = COALESCE($9,  religion),\n                 nationality                       = COALESCE($10, nationality),\n                 address                           = COALESCE($11, address),\n                 phone                             = COALESCE($12, phone),\n                 email                             = COALESCE($13, email),\n                 emergency_contact_name            = COALESCE($14, emergency_contact_name),\n                 emergency_contact_relationship    = COALESCE($15, emergency_contact_relationship),\n                 emergency_contact_phone           = COALESCE($16, emergency_contact_phone),\n                 school                            = COALESCE($17, school),\n                 company                           = COALESCE($18, company),\n                 occupation                        = COALESCE($19, occupation),\n                 office_phone                      = COALESCE($20, office_phone),\n                 referred_by_name                  = COALESCE($21, referred_by_name),\n                 referred_by_phone                 = COALESCE($22, referred_by_phone),\n                 status                            = COALESCE($23, status),\n                 normalized_first_name             = COALESCE($25, normalized_first_name),\n                 normalized_middle_name            = COALESCE($26, normalized_middle_name),\n                 normalized_last_name              = COALESCE($27, normalized_last_name),\n                 updated_at                        = NOW()\n               WHERE id = $24\n               RETURNING\n                 id,\n                 first_name, middle_name, last_name, suffix, nickname,\n                 date_of_birth, gender AS \"gender: _\", civil_status AS \"civil_status: _\",\n                 religion, nationality,\n                 address, phone, email,\n                 emergency_contact_name, emergency_contact_relationship, emergency_contact_phone,\n                 school, company, occupation, office_phone,\n                 referred_by_name, referred_by_phone,\n                 photo_key,\n                 status AS \"status: _\", created_at, updated_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "first_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "middle_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "last_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "suffix",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "nickname",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "date_of_birth",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 7,
+        "name": "gender: _",
+        "type_info": {
+          "Custom": {
+            "name": "gender",
+            "kind": {
+              "Enum": [
+                "male",
+                "female",
+                "other"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "civil_status: _",
+        "type_info": {
+          "Custom": {
+            "name": "civil_status",
+            "kind": {
+              "Enum": [
+                "single",
+                "married",
+                "widowed",
+                "separated",
+                "divorced",
+                "annulled"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "religion",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "nationality",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "address",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 12,
+        "name": "phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 14,
+        "name": "emergency_contact_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 15,
+        "name": "emergency_contact_relationship",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 16,
+        "name": "emergency_contact_phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 17,
+        "name": "school",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 18,
+        "name": "company",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 19,
+        "name": "occupation",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 20,
+        "name": "office_phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 21,
+        "name": "referred_by_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 22,
+        "name": "referred_by_phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 23,
+        "name": "photo_key",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 24,
+        "name": "status: _",
+        "type_info": {
+          "Custom": {
+            "name": "patient_status",
+            "kind": {
+              "Enum": [
+                "active",
+                "inactive",
+                "archived",
+                "merged"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 25,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 26,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Date",
+        {
+          "Custom": {
+            "name": "gender",
+            "kind": {
+              "Enum": [
+                "male",
+                "female",
+                "other"
+              ]
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "civil_status",
+            "kind": {
+              "Enum": [
+                "single",
+                "married",
+                "widowed",
+                "separated",
+                "divorced",
+                "annulled"
+              ]
+            }
+          }
+        },
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        {
+          "Custom": {
+            "name": "patient_status",
+            "kind": {
+              "Enum": [
+                "active",
+                "inactive",
+                "archived",
+                "merged"
+              ]
+            }
+          }
+        },
+        "Uuid",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "a5510954a425553d3ddb865c58156d5006c2211f97c98c87c8520be9946c4e78"
+}

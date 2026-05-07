@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM patient_duplicate_candidates\n               WHERE (source_patient_id = $1 OR matched_patient_id = $1)\n                 AND status = 'pending'::duplicate_candidate_status",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "f0caf98b2452c61dcc1283df8137b0e0098e2815b1829edb5c70b5cc9c994ee0"
+}

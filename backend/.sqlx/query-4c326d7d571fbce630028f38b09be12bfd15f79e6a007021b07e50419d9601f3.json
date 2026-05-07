@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE clinic_hours SET\n                   is_open    = $1,\n                   open_time  = $2,\n                   close_time = $3,\n                   updated_at = NOW()\n                 WHERE day_of_week = $4",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Bool",
+        "Time",
+        "Time",
+        "Int2"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4c326d7d571fbce630028f38b09be12bfd15f79e6a007021b07e50419d9601f3"
+}

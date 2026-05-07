@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO cash_register_entries\n                     (id, branch_id, entry_type, category, amount_cents, description,\n                      reference_type, reference_id, source, date, recorded_by)\n                   SELECT gen_random_uuid(),\n                          i.branch_id,\n                          'cash_in',\n                          'patient_payment',\n                          $1,\n                          'Invoice ' || i.invoice_number,\n                          'invoice_payment',\n                          $2,\n                          'billing',\n                          $3,\n                          $4\n                   FROM invoices i WHERE i.id = $5\n                   ON CONFLICT (reference_type, reference_id)\n                      WHERE reference_type IS NOT NULL AND reference_id IS NOT NULL AND voided_at IS NULL\n                   DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Uuid",
+        "Date",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ba6a45f4e4679c3c8ab2bfcd2e2714a32cdb5360dd5ecaf79d92aaedfd6f2df9"
+}

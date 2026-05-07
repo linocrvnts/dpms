@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM treatment_plans tp\n               WHERE ($1::uuid IS NULL OR tp.patient_id = $1)\n                 AND ($2::uuid IS NULL OR tp.treatment_id = $2)\n                 AND ($3::text IS NULL OR tp.status = $3)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "50b2fa09e8c8cb3d5feaec8c1feeabf54a123cdbddfa694ffd156140d6362180"
+}

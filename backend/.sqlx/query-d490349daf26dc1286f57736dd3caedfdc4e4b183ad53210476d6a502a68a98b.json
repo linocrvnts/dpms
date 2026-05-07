@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM data_subject_requests\n               WHERE status NOT IN ('fulfilled', 'cancelled', 'rejected')\n                 AND due_date IS NOT NULL AND due_date <= $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "d490349daf26dc1286f57736dd3caedfdc4e4b183ad53210476d6a502a68a98b"
+}

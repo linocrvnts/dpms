@@ -1,0 +1,98 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE clinic_settings SET\n                 name    = COALESCE($1, name),\n                 email   = $2,\n                 phone   = $3,\n                 website = $4,\n                 about   = $5,\n                 appointment_interval_minutes = COALESCE($6, appointment_interval_minutes),\n                 npc_registration_number = COALESCE($7, npc_registration_number),\n                 npc_registration_date   = COALESCE($8, npc_registration_date),\n                 dpo_name  = COALESCE($9, dpo_name),\n                 dpo_email = COALESCE($10, dpo_email),\n                 minor_consent_age = COALESCE($11, minor_consent_age)\n               WHERE id = 1\n               RETURNING name, email, phone, website, about, appointment_interval_minutes,\n                         npc_registration_number, npc_registration_date, dpo_name, dpo_email,\n                         minor_consent_age, updated_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "website",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "about",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "appointment_interval_minutes",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "npc_registration_number",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "npc_registration_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 8,
+        "name": "dpo_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "dpo_email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "minor_consent_age",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 11,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Int4",
+        "Text",
+        "Date",
+        "Text",
+        "Text",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "d6aa586b8b40f81c26f5366042b76bde0d2a6416e328477f8b52358335052ce2"
+}

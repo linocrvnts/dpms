@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT version FROM privacy_notices WHERE id = $1 AND is_active = TRUE AND audience = 'patient'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "version",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "99b6749386f9625a5b6457fe2c43cdff25b237b645666f9cbebcd27bb61f8f29"
+}

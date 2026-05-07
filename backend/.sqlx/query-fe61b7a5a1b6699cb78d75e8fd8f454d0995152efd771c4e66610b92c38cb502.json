@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO treatment_records\n             (id, patient_id, appointment_id, date, procedure_notes, next_appointment_date)\n             VALUES ($1,$2,$3,$4,$5,$6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Date",
+        "Text",
+        "Date"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fe61b7a5a1b6699cb78d75e8fd8f454d0995152efd771c4e66610b92c38cb502"
+}
