@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM stock_transfers\n               WHERE ($1::uuid IS NULL OR from_item_id = $1 OR to_item_id = $1)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "9acf72e7f71bfc70eaf379bd8c07b7e7d37586e6537ce4d9a410243794479fed"
+}

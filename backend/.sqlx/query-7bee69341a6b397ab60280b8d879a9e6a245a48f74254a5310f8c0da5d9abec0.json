@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO invoices (id, invoice_number, patient_id, appointment_id,\n                                     subtotal_cents, discount_cents, tax_cents, total_cents,\n                                     due_date, notes)\n               VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Date",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7bee69341a6b397ab60280b8d879a9e6a245a48f74254a5310f8c0da5d9abec0"
+}

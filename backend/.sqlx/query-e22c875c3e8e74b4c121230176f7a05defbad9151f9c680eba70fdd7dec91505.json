@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO treatment_plans\n             (id, patient_id, treatment_id, tooth_numbers, estimated_sessions,\n              payment_mode, agreed_price_cents, session_price_cents,\n              down_payment_cents, notes)\n             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Jsonb",
+        "Int4",
+        "Text",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e22c875c3e8e74b4c121230176f7a05defbad9151f9c680eba70fdd7dec91505"
+}

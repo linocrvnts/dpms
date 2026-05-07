@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, requires_initials, is_closing, body FROM consent_statements WHERE template_id = $1 ORDER BY sort_order",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "requires_initials",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 2,
+        "name": "is_closing",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 3,
+        "name": "body",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "428c9473a25de01734e5b694f8e7f9882714dd9793405d144180c898b059313a"
+}

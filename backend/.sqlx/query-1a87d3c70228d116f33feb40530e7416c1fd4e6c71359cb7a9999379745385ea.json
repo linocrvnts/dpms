@@ -1,0 +1,43 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM audit_logs\n               WHERE\n                 ($1::audit_action IS NULL OR action = $1)\n                 AND ($2::text IS NULL OR resource_type = $2)\n                 AND ($3::text IS NULL OR\n                      LOWER(COALESCE(user_name,'')) LIKE $3 OR\n                      LOWER(COALESCE(resource_name,'')) LIKE $3 OR\n                      LOWER(COALESCE(details,'')) LIKE $3)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "audit_action",
+            "kind": {
+              "Enum": [
+                "created",
+                "updated",
+                "deleted",
+                "login",
+                "logout",
+                "password_changed",
+                "invited",
+                "invite_accepted",
+                "invite_resent",
+                "invite_revoked",
+                "accessed"
+              ]
+            }
+          }
+        },
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "1a87d3c70228d116f33feb40530e7416c1fd4e6c71359cb7a9999379745385ea"
+}

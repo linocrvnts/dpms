@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM cash_register_entries cre\n               WHERE\n                 cre.voided_at IS NULL\n                 AND ($1::uuid IS NULL OR cre.branch_id = $1)\n                 AND ($2::date IS NULL OR cre.date >= $2)\n                 AND ($3::date IS NULL OR cre.date <= $3)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date",
+        "Date"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "181834902842ac6efe33e0357f53d052c250f22b700b7e4f55f917d6ebfa3cee"
+}

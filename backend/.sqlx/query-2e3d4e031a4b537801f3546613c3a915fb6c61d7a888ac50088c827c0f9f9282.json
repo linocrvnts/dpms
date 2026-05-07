@@ -1,0 +1,125 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT i.id, i.invoice_number, i.patient_id, i.appointment_id,\n                      i.subtotal_cents, i.discount_cents, i.tax_cents, i.total_cents,\n                      i.status AS \"status: _\", i.due_date, i.paid_at, i.notes,\n                      i.created_at, i.updated_at,\n                      p.first_name AS patient_first_name, p.last_name AS patient_last_name\n               FROM invoices i\n               LEFT JOIN patients p ON p.id = i.patient_id\n               WHERE i.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "invoice_number",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "appointment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "subtotal_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "discount_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "tax_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "total_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "status: _",
+        "type_info": {
+          "Custom": {
+            "name": "invoice_status",
+            "kind": {
+              "Enum": [
+                "draft",
+                "pending",
+                "paid",
+                "overdue",
+                "cancelled"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "due_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 10,
+        "name": "paid_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 11,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 12,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 13,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 14,
+        "name": "patient_first_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 15,
+        "name": "patient_last_name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "2e3d4e031a4b537801f3546613c3a915fb6c61d7a888ac50088c827c0f9f9282"
+}

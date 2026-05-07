@@ -1,0 +1,250 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                 patient_id,\n                 physician_name, physician_specialty, physician_address, physician_contact,\n                 in_good_health, health_condition,\n                 under_medical_treatment, treatment_condition,\n                 has_serious_illness, illness_details,\n                 has_been_hospitalized, hospitalization_details,\n                 taking_medications, medications_list,\n                 uses_tobacco, uses_drugs_alcohol,\n                 allergic_local_anesthetic, allergic_penicillin, allergic_antibiotics,\n                 allergic_sulfa_drugs, allergic_aspirin, allergic_latex, allergies_other,\n                 bleeding_time, blood_type, blood_pressure,\n                 is_pregnant, is_nursing, on_birth_control,\n                 conditions, conditions_other,\n                 signature_data,\n                 completion_status, completed_at, completed_by,\n                 missing_fields, import_metadata,\n                 updated_at\n               FROM patient_medical_history\n               WHERE patient_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "physician_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "physician_specialty",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "physician_address",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "physician_contact",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "in_good_health",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 6,
+        "name": "health_condition",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "under_medical_treatment",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 8,
+        "name": "treatment_condition",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "has_serious_illness",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 10,
+        "name": "illness_details",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "has_been_hospitalized",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 12,
+        "name": "hospitalization_details",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "taking_medications",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 14,
+        "name": "medications_list",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 15,
+        "name": "uses_tobacco",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 16,
+        "name": "uses_drugs_alcohol",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 17,
+        "name": "allergic_local_anesthetic",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 18,
+        "name": "allergic_penicillin",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 19,
+        "name": "allergic_antibiotics",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 20,
+        "name": "allergic_sulfa_drugs",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 21,
+        "name": "allergic_aspirin",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 22,
+        "name": "allergic_latex",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 23,
+        "name": "allergies_other",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 24,
+        "name": "bleeding_time",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 25,
+        "name": "blood_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 26,
+        "name": "blood_pressure",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 27,
+        "name": "is_pregnant",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 28,
+        "name": "is_nursing",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 29,
+        "name": "on_birth_control",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 30,
+        "name": "conditions",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 31,
+        "name": "conditions_other",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 32,
+        "name": "signature_data",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 33,
+        "name": "completion_status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 34,
+        "name": "completed_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 35,
+        "name": "completed_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 36,
+        "name": "missing_fields",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 37,
+        "name": "import_metadata",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 38,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "9b576fc2984b3fda7fd08f57f70684d0cdf8a50ab79e40517813911386472797"
+}

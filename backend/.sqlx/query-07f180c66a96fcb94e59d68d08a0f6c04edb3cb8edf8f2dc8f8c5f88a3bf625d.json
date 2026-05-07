@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO invoice_payments (id, invoice_id, amount_cents, payment_date, payment_method, created_by)\n           VALUES ($1, $2, $3, $4, $5, $6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Date",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "07f180c66a96fcb94e59d68d08a0f6c04edb3cb8edf8f2dc8f8c5f88a3bf625d"
+}

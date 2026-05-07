@@ -1,0 +1,125 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO treatments (id, name, category, description, duration_minutes,\n                                       base_price_cents, insurance_coverage,\n                                       is_multi_session, default_sessions, default_payment_mode)\n               VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)\n               RETURNING id, name, category, description, duration_minutes,\n                         base_price_cents, insurance_coverage AS \"insurance_coverage: _\",\n                         is_active, is_multi_session, default_sessions, default_payment_mode,\n                         created_at, updated_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "category",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "duration_minutes",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "base_price_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "insurance_coverage: _",
+        "type_info": {
+          "Custom": {
+            "name": "insurance_coverage",
+            "kind": {
+              "Enum": [
+                "fully_covered",
+                "partially_covered",
+                "not_covered"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "is_active",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 8,
+        "name": "is_multi_session",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 9,
+        "name": "default_sessions",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 10,
+        "name": "default_payment_mode",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 12,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Int4",
+        "Int8",
+        {
+          "Custom": {
+            "name": "insurance_coverage",
+            "kind": {
+              "Enum": [
+                "fully_covered",
+                "partially_covered",
+                "not_covered"
+              ]
+            }
+          }
+        },
+        "Bool",
+        "Int4",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "a22fc9a76a42ecb3ae695cc787d2909dbf605d0f32cc67cfe076a0aa51155fe1"
+}

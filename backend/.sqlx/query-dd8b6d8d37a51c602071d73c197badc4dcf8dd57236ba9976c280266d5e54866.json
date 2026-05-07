@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO patient_dental_history (\n               patient_id, previous_dentist, last_visit,\n               consultation_reason, toothpaste_brand, brushing_frequency,\n               received_fluorides, first_dental_visit, had_bad_experience,\n               difficulty_brushing_child, family_member_tooth_decay,\n               dental_visit_frequency, snacking_frequency,\n               meals_snacks_consist_of, habits, remarks\n           ) VALUES (\n               $1, 'Dr. Santos', '2024-01-15',\n               'Routine checkup', 'Colgate Total', 'Twice daily',\n               true, false, false, false, true,\n               'regular'::dental_visit_frequency, 'one_to_two_times'::snacking_frequency,\n               'Rice, vegetables, occasional sweets', $2,\n               'Patient is cooperative. Mild bruxism noted.'\n           )",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "dd8b6d8d37a51c602071d73c197badc4dcf8dd57236ba9976c280266d5e54866"
+}

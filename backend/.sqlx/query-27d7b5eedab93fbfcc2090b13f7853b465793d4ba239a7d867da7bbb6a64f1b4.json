@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET\n                     reset_token_hash       = $1,\n                     reset_token_expires_at = $2,\n                     updated_at             = NOW()\n                   WHERE id = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Timestamptz",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "27d7b5eedab93fbfcc2090b13f7853b465793d4ba239a7d867da7bbb6a64f1b4"
+}

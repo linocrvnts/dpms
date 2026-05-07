@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE patient_dental_chart SET patient_id = $1 WHERE patient_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "73dfe54430e70f2410a4640ff2b510e6d8b483bb6fdd71855af3403384d6fe0a"
+}

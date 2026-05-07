@@ -1,0 +1,118 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT a.id, a.user_id AS \"_user_id: _\", a.user_name, a.action AS \"action: _\",\n                      a.resource_type, a.resource_id, a.resource_name, a.details,\n                      u.avatar_key AS user_avatar_key,\n                      a.created_at\n               FROM audit_logs a\n               LEFT JOIN users u ON u.id = a.user_id\n               WHERE\n                 ($1::audit_action IS NULL OR a.action = $1)\n                 AND ($2::text IS NULL OR a.resource_type = $2)\n                 AND ($3::text IS NULL OR\n                      LOWER(COALESCE(a.user_name,'')) LIKE $3 OR\n                      LOWER(COALESCE(a.resource_name,'')) LIKE $3 OR\n                      LOWER(COALESCE(a.details,'')) LIKE $3)\n               ORDER BY a.created_at DESC\n               LIMIT $4 OFFSET $5",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "_user_id: _",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "user_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "action: _",
+        "type_info": {
+          "Custom": {
+            "name": "audit_action",
+            "kind": {
+              "Enum": [
+                "created",
+                "updated",
+                "deleted",
+                "login",
+                "logout",
+                "password_changed",
+                "invited",
+                "invite_accepted",
+                "invite_resent",
+                "invite_revoked",
+                "accessed"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "resource_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "resource_id",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "resource_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "details",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "user_avatar_key",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "audit_action",
+            "kind": {
+              "Enum": [
+                "created",
+                "updated",
+                "deleted",
+                "login",
+                "logout",
+                "password_changed",
+                "invited",
+                "invite_accepted",
+                "invite_resent",
+                "invite_revoked",
+                "accessed"
+              ]
+            }
+          }
+        },
+        "Text",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "3ef75d9f30604536889480dc66f0d90967ed952f3d39a9d0237f3e55ed46c292"
+}

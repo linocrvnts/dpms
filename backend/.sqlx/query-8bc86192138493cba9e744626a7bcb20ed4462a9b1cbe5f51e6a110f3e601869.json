@@ -1,0 +1,287 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO patient_medical_history (\n             patient_id,\n             physician_name, physician_specialty, physician_address, physician_contact,\n             in_good_health, health_condition,\n             under_medical_treatment, treatment_condition,\n             has_serious_illness, illness_details,\n             has_been_hospitalized, hospitalization_details,\n             taking_medications, medications_list,\n             uses_tobacco, uses_drugs_alcohol,\n             allergic_local_anesthetic, allergic_penicillin, allergic_antibiotics,\n             allergic_sulfa_drugs, allergic_aspirin, allergic_latex, allergies_other,\n             bleeding_time, blood_type, blood_pressure,\n             is_pregnant, is_nursing, on_birth_control,\n             conditions, conditions_other,\n             signature_data,\n             completion_status, completed_at, completed_by,\n             missing_fields, import_metadata\n           ) VALUES (\n             $1,\n             $2,  $3,  $4,  $5,\n             $6,  $7,\n             $8,  $9,\n             $10, $11,\n             $12, $13,\n             $14, $15,\n             $16, $17,\n             $18, $19, $20, $21, $22, $23, $24,\n             $25, $26, $27,\n             $28, $29, $30,\n             $31, $32,\n             $33,\n             $34, $35, $36,\n             $37, $38\n           )\n           ON CONFLICT (patient_id) DO UPDATE SET\n             physician_name            = COALESCE($2,  patient_medical_history.physician_name),\n             physician_specialty       = COALESCE($3,  patient_medical_history.physician_specialty),\n             physician_address         = COALESCE($4,  patient_medical_history.physician_address),\n             physician_contact         = COALESCE($5,  patient_medical_history.physician_contact),\n             in_good_health            = COALESCE($6,  patient_medical_history.in_good_health),\n             health_condition          = COALESCE($7,  patient_medical_history.health_condition),\n             under_medical_treatment   = COALESCE($8,  patient_medical_history.under_medical_treatment),\n             treatment_condition       = COALESCE($9,  patient_medical_history.treatment_condition),\n             has_serious_illness       = COALESCE($10, patient_medical_history.has_serious_illness),\n             illness_details           = COALESCE($11, patient_medical_history.illness_details),\n             has_been_hospitalized     = COALESCE($12, patient_medical_history.has_been_hospitalized),\n             hospitalization_details   = COALESCE($13, patient_medical_history.hospitalization_details),\n             taking_medications        = COALESCE($14, patient_medical_history.taking_medications),\n             medications_list          = COALESCE($15, patient_medical_history.medications_list),\n             uses_tobacco              = COALESCE($16, patient_medical_history.uses_tobacco),\n             uses_drugs_alcohol        = COALESCE($17, patient_medical_history.uses_drugs_alcohol),\n             allergic_local_anesthetic = COALESCE($18, patient_medical_history.allergic_local_anesthetic),\n             allergic_penicillin       = COALESCE($19, patient_medical_history.allergic_penicillin),\n             allergic_antibiotics      = COALESCE($20, patient_medical_history.allergic_antibiotics),\n             allergic_sulfa_drugs      = COALESCE($21, patient_medical_history.allergic_sulfa_drugs),\n             allergic_aspirin          = COALESCE($22, patient_medical_history.allergic_aspirin),\n             allergic_latex            = COALESCE($23, patient_medical_history.allergic_latex),\n             allergies_other           = COALESCE($24, patient_medical_history.allergies_other),\n             bleeding_time             = COALESCE($25, patient_medical_history.bleeding_time),\n             blood_type                = COALESCE($26, patient_medical_history.blood_type),\n             blood_pressure            = COALESCE($27, patient_medical_history.blood_pressure),\n             is_pregnant               = COALESCE($28, patient_medical_history.is_pregnant),\n             is_nursing                = COALESCE($29, patient_medical_history.is_nursing),\n             on_birth_control          = COALESCE($30, patient_medical_history.on_birth_control),\n             conditions                = $31,\n             conditions_other          = COALESCE($32, patient_medical_history.conditions_other),\n             signature_data            = COALESCE($33, patient_medical_history.signature_data),\n             completion_status         = $34,\n             completed_at              = $35,\n             completed_by              = $36,\n             missing_fields            = $37,\n             import_metadata           = COALESCE($38, patient_medical_history.import_metadata),\n             updated_at                = NOW()\n           RETURNING\n             patient_id,\n             physician_name, physician_specialty, physician_address, physician_contact,\n             in_good_health, health_condition,\n             under_medical_treatment, treatment_condition,\n             has_serious_illness, illness_details,\n             has_been_hospitalized, hospitalization_details,\n             taking_medications, medications_list,\n             uses_tobacco, uses_drugs_alcohol,\n             allergic_local_anesthetic, allergic_penicillin, allergic_antibiotics,\n             allergic_sulfa_drugs, allergic_aspirin, allergic_latex, allergies_other,\n             bleeding_time, blood_type, blood_pressure,\n             is_pregnant, is_nursing, on_birth_control,\n             conditions, conditions_other,\n             signature_data,\n             completion_status, completed_at, completed_by,\n             missing_fields, import_metadata,\n             updated_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "physician_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "physician_specialty",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "physician_address",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "physician_contact",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "in_good_health",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 6,
+        "name": "health_condition",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "under_medical_treatment",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 8,
+        "name": "treatment_condition",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "has_serious_illness",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 10,
+        "name": "illness_details",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "has_been_hospitalized",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 12,
+        "name": "hospitalization_details",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "taking_medications",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 14,
+        "name": "medications_list",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 15,
+        "name": "uses_tobacco",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 16,
+        "name": "uses_drugs_alcohol",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 17,
+        "name": "allergic_local_anesthetic",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 18,
+        "name": "allergic_penicillin",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 19,
+        "name": "allergic_antibiotics",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 20,
+        "name": "allergic_sulfa_drugs",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 21,
+        "name": "allergic_aspirin",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 22,
+        "name": "allergic_latex",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 23,
+        "name": "allergies_other",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 24,
+        "name": "bleeding_time",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 25,
+        "name": "blood_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 26,
+        "name": "blood_pressure",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 27,
+        "name": "is_pregnant",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 28,
+        "name": "is_nursing",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 29,
+        "name": "on_birth_control",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 30,
+        "name": "conditions",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 31,
+        "name": "conditions_other",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 32,
+        "name": "signature_data",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 33,
+        "name": "completion_status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 34,
+        "name": "completed_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 35,
+        "name": "completed_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 36,
+        "name": "missing_fields",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 37,
+        "name": "import_metadata",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 38,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Bool",
+        "Text",
+        "Bool",
+        "Text",
+        "Bool",
+        "Text",
+        "Bool",
+        "Text",
+        "Bool",
+        "Text",
+        "Bool",
+        "Bool",
+        "Bool",
+        "Bool",
+        "Bool",
+        "Bool",
+        "Bool",
+        "Bool",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Bool",
+        "Bool",
+        "Bool",
+        "Jsonb",
+        "Text",
+        "Text",
+        "Text",
+        "Timestamptz",
+        "Uuid",
+        "Jsonb",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "8bc86192138493cba9e744626a7bcb20ed4462a9b1cbe5f51e6a110f3e601869"
+}

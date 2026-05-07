@@ -1,0 +1,125 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n             cre.id,\n             cre.branch_id,\n             cre.entry_type   AS \"entry_type: CashEntryType\",\n             cre.category     AS \"category: CashEntryCategory\",\n             cre.amount_cents,\n             cre.description,\n             cre.reference_type,\n             cre.reference_id,\n             cre.source,\n             cre.date,\n             cre.recorded_by,\n             u.first_name || ' ' || u.last_name AS recorded_by_name,\n             cre.voided_at,\n             cre.created_at\n           FROM cash_register_entries cre\n           LEFT JOIN users u ON u.id = cre.recorded_by\n           WHERE cre.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "branch_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "entry_type: CashEntryType",
+        "type_info": {
+          "Custom": {
+            "name": "cash_entry_type",
+            "kind": {
+              "Enum": [
+                "cash_in",
+                "cash_out"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "category: CashEntryCategory",
+        "type_info": {
+          "Custom": {
+            "name": "cash_entry_category",
+            "kind": {
+              "Enum": [
+                "patient_payment",
+                "emergency_purchase",
+                "utilities",
+                "food",
+                "petty_cash_draw",
+                "petty_cash_replenishment",
+                "other"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "amount_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "reference_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "reference_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 8,
+        "name": "source",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 10,
+        "name": "recorded_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 11,
+        "name": "recorded_by_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 12,
+        "name": "voided_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 13,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      null,
+      true,
+      false
+    ]
+  },
+  "hash": "16b9f4cdfb9fc3ad15639119109ea0f689e904005d6a979bcd5421aa1a81db00"
+}

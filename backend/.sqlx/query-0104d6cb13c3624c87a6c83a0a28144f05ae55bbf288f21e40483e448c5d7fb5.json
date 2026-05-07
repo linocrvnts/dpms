@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO audit_logs (id, user_id, user_name, action, resource_type, resource_id, resource_name, details)\n           VALUES ($1, $2, $3, $4::audit_action, $5, $6, $7, $8)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        {
+          "Custom": {
+            "name": "audit_action",
+            "kind": {
+              "Enum": [
+                "created",
+                "updated",
+                "deleted",
+                "login",
+                "logout",
+                "password_changed",
+                "invited",
+                "invite_accepted",
+                "invite_resent",
+                "invite_revoked",
+                "accessed"
+              ]
+            }
+          }
+        },
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0104d6cb13c3624c87a6c83a0a28144f05ae55bbf288f21e40483e448c5d7fb5"
+}

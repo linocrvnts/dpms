@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT p.first_name || ' ' || p.last_name FROM appointments a JOIN patients p ON p.id = a.patient_id WHERE a.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "?column?",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "e35d371eb009bc5e94e6e5c37d6f5aceedc03d6860e08b874c2442c565b1a4fd"
+}

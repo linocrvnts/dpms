@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE patient_attachments SET patient_id = $1 WHERE patient_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "83ed6aeddd550bcc859e3700a904f7a4414c4ac92489d4dcf8440c1e47a45cb7"
+}

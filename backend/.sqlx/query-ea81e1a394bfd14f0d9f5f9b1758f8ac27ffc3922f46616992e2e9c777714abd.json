@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO patient_duplicate_exclusions (id, patient_id_low, patient_id_high, reason, created_by)\n               VALUES ($1, $2, $3, $4, $5)\n               ON CONFLICT (patient_id_low, patient_id_high) DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ea81e1a394bfd14f0d9f5f9b1758f8ac27ffc3922f46616992e2e9c777714abd"
+}

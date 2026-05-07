@@ -1,0 +1,103 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO inventory_items (id, branch_id, name, category, unit, stock_quantity,\n                                            min_stock_quantity, unit_cost_cents, supplier, notes)\n               VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)\n               RETURNING id, branch_id, name, category, unit, stock_quantity, min_stock_quantity,\n                         unit_cost_cents, supplier, notes, created_at, updated_at,\n                         NULL::text AS branch_name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "branch_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "category",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "unit",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "stock_quantity",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "min_stock_quantity",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 7,
+        "name": "unit_cost_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "supplier",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 11,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 12,
+        "name": "branch_name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Int4",
+        "Int4",
+        "Int8",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "22e647079ab7a238d327253b979d22dffbb036e900ed459319b4ed3ee9786be7"
+}

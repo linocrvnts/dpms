@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO patient_consent_signatures\n                   (id, patient_id, statement_id, template_id, template_version,\n                    statement_body, initials_text, signature_data, signer_role,\n                    signed_by_user_id)\n                   VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0d14fc0fea19da27ee00533cc2f142e90f573032696cd4746f48b21b56083fe3"
+}

@@ -1,0 +1,126 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE treatments SET\n                 name               = COALESCE($1, name),\n                 category           = COALESCE($2, category),\n                 description        = COALESCE($3, description),\n                 duration_minutes   = COALESCE($4, duration_minutes),\n                 base_price_cents   = COALESCE($5, base_price_cents),\n                 insurance_coverage = COALESCE($6, insurance_coverage),\n                 is_active          = COALESCE($7, is_active),\n                 is_multi_session   = COALESCE($8, is_multi_session),\n                 default_sessions   = COALESCE($9, default_sessions),\n                 default_payment_mode = COALESCE($10, default_payment_mode),\n                 updated_at         = NOW()\n               WHERE id = $11\n               RETURNING id, name, category, description, duration_minutes,\n                         base_price_cents, insurance_coverage AS \"insurance_coverage: _\",\n                         is_active, is_multi_session, default_sessions, default_payment_mode,\n                         created_at, updated_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "category",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "duration_minutes",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "base_price_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "insurance_coverage: _",
+        "type_info": {
+          "Custom": {
+            "name": "insurance_coverage",
+            "kind": {
+              "Enum": [
+                "fully_covered",
+                "partially_covered",
+                "not_covered"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "is_active",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 8,
+        "name": "is_multi_session",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 9,
+        "name": "default_sessions",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 10,
+        "name": "default_payment_mode",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 12,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Int4",
+        "Int8",
+        {
+          "Custom": {
+            "name": "insurance_coverage",
+            "kind": {
+              "Enum": [
+                "fully_covered",
+                "partially_covered",
+                "not_covered"
+              ]
+            }
+          }
+        },
+        "Bool",
+        "Bool",
+        "Int4",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "fd8954d747a55c5cad98b4bf1ab2af0bf2bcb8b46f68abcbbd35290a43190b26"
+}

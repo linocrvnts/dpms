@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET\n                 invite_token_hash = $1,\n                 invite_expires_at = $2,\n                 updated_at        = NOW()\n               WHERE id = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Timestamptz",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "145ce6cb0d4f7f9d51151be24f1e1a6e49ab391a6ae3094ca9007bd22e7c8083"
+}

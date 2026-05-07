@@ -1,0 +1,87 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT tr.id, tr.patient_id, tr.appointment_id, tr.invoice_id,\n                      tr.date, tr.procedure_notes, tr.next_appointment_date,\n                      tr.created_at, tr.updated_at,\n                      p.first_name AS patient_first_name, p.last_name AS patient_last_name\n               FROM treatment_records tr\n               LEFT JOIN patients p ON p.id = tr.patient_id\n               WHERE\n                 ($1::uuid IS NULL OR tr.patient_id     = $1)\n                 AND ($2::uuid IS NULL OR tr.appointment_id = $2)\n                 AND ($3::date IS NULL OR tr.date >= $3)\n                 AND ($4::date IS NULL OR tr.date <= $4)\n               ORDER BY tr.date DESC, tr.created_at DESC\n               LIMIT $5 OFFSET $6",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "appointment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "invoice_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 5,
+        "name": "procedure_notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "next_appointment_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 7,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 8,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 9,
+        "name": "patient_first_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "patient_last_name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Date",
+        "Date",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "67706fb157f2a19a1ff09daf6dba55b0dcd567ce2950afdc0367ab297e15b6b4"
+}

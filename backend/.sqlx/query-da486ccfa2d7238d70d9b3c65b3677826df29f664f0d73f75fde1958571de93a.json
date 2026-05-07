@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT 'INV-' || TO_CHAR(NOW(), 'YYYYMMDD') || '-' ||\n                      LPAD(NEXTVAL('invoice_number_seq')::text, 4, '0')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "?column?",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "da486ccfa2d7238d70d9b3c65b3677826df29f664f0d73f75fde1958571de93a"
+}
