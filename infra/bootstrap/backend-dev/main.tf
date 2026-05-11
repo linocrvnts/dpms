@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# GC Dental System — Terraform State Backend (Dev Account)
+# Cervantiq — Terraform State Backend (Dev Account)
 #
 # Bootstrap stack for the dev AWS account. Creates the S3 bucket used as the
 # remote backend for envs/dev/ and other stacks in this account.
@@ -31,11 +31,15 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project   = "gcds"
+      Project   = local.app_name
       ManagedBy = "terraform"
       Purpose   = "tfstate-backend"
     }
   }
+}
+
+locals {
+  app_name = "cervantiq"
 }
 
 module "tfstate" {

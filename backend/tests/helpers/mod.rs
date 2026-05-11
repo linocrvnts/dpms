@@ -4,10 +4,10 @@ use async_graphql::{EmptySubscription, Schema};
 use sqlx::PgPool;
 use uuid::Uuid;
 
-use gcds_backend::config::{Config, AppConfig, ServerConfig, DatabaseConfig, AuthConfig, EmailConfig, S3Config, PatientAssetsConfig};
-use gcds_backend::context::AppContext;
-use gcds_backend::domains::auth::jwt::create_token;
-use gcds_backend::schema::{AppSchema, MutationRoot, QueryRoot};
+use cervantiq_backend::config::{Config, AppConfig, ServerConfig, DatabaseConfig, AuthConfig, EmailConfig, S3Config, PatientAssetsConfig};
+use cervantiq_backend::context::AppContext;
+use cervantiq_backend::domains::auth::jwt::create_token;
+use cervantiq_backend::schema::{AppSchema, MutationRoot, QueryRoot};
 
 pub mod seed;
 
@@ -56,7 +56,7 @@ pub fn test_schema(pool: PgPool) -> AppSchema {
             from_email: String::new(),
             from_name: "Test Clinic".to_string(),
             region: "us-west-2".to_string(),
-            delivery_mode: gcds_backend::domains::mailer::DeliveryMode::Sync,
+            delivery_mode: cervantiq_backend::domains::mailer::DeliveryMode::Sync,
         },
         s3: S3Config {
             region: "us-west-2".to_string(),

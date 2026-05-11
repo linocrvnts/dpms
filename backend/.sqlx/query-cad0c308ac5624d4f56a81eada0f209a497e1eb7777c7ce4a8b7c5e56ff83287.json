@@ -1,0 +1,145 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE commission_ledger SET\n                 override_amount_cents = $1,\n                 final_amount_cents    = $1,\n                 status                = 'overridden',\n                 overridden_by         = $2,\n                 overridden_at         = NOW(),\n                 override_reason       = $3,\n                 updated_at            = NOW()\n               WHERE id = $4\n               RETURNING id, user_id, clinical_role, treatment_record_id,\n                         treatment_record_line_id, invoice_id, rule_id, rule_snapshot,\n                         computed_amount_cents, override_amount_cents, final_amount_cents,\n                         computation_details, status, earned_at, voided_at, voided_reason,\n                         overridden_by, overridden_at, override_reason, created_at, updated_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "clinical_role",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "treatment_record_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "treatment_record_line_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "invoice_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "rule_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 7,
+        "name": "rule_snapshot",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "computed_amount_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "override_amount_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 10,
+        "name": "final_amount_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 11,
+        "name": "computation_details",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 12,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "earned_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 14,
+        "name": "voided_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 15,
+        "name": "voided_reason",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 16,
+        "name": "overridden_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 17,
+        "name": "overridden_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 18,
+        "name": "override_reason",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 19,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 20,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "cad0c308ac5624d4f56a81eada0f209a497e1eb7777c7ce4a8b7c5e56ff83287"
+}

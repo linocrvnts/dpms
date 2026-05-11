@@ -1,4 +1,4 @@
-# GC Dental System — Project Quick Reference
+# Cervantiq — Project Quick Reference
 
 Auto-included in every session. For detailed rules, use the steering files listed at the bottom.
 

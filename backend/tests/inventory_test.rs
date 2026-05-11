@@ -14,8 +14,8 @@ use uuid::Uuid;
 
 /// Create an inventory item via GraphQL and return its ID.
 async fn create_item(
-    schema: &gcds_backend::schema::AppSchema,
-    ctx: &gcds_backend::context::AppContext,
+    schema: &cervantiq_backend::schema::AppSchema,
+    ctx: &cervantiq_backend::context::AppContext,
     name: &str,
     stock: i32,
     min_stock: i32,

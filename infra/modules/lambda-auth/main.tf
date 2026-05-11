@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# lambda-auth — Auth Lambda function for the GCDS backend.
+# lambda-auth — Auth Lambda function for the Cervantiq backend.
 #
 # Handles authentication routes:
 #   - POST /auth/logout              (cookie mode session clear)

@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, record_id, treatment_id, procedure_name,\n                  amount_charged_cents, lab_fee_cents, quantity\n           FROM treatment_record_lines\n           WHERE record_id = ANY($1)\n           ORDER BY record_id, sort_order",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "record_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "treatment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "procedure_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "amount_charged_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 5,
+        "name": "lab_fee_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "quantity",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "2c7ce5597924b259ed97b0bec5723acb7292251dd56244597f42d5449ee43c5f"
+}

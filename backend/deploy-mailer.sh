@@ -1,6 +1,6 @@
 #!/bin/bash
 # ─────────────────────────────────────────────────────────────────────────────
-# GC Dental System — Mailer Lambda Deploy Script
+# Cervantiq — Mailer Lambda Deploy Script
 #
 # Usage:
 #   ./deploy-mailer.sh <env>                # Code only (config managed by Terraform)
@@ -9,7 +9,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 set -e
 
-APP=gcds
+APP=cervantiq
 ENV="${1:-${ENV:-}}"
 
 if [ -z "$ENV" ]; then
@@ -77,7 +77,7 @@ echo "🚀 Deploying $FUNCTION_NAME (env: $ENV)"
 
 echo ""
 echo "🔨 Building Mailer Lambda (arm64 release)..."
-cargo lambda build --release --arm64 -p gcds-mailer
+cargo lambda build --release --arm64 -p cervantiq-mailer
 
 echo "📦 Creating deployment package..."
 cd target/lambda/mailer
@@ -85,7 +85,7 @@ zip -q function.zip bootstrap
 cd ../../..
 
 ENV_VARS="SES_FROM_EMAIL=$SES_FROM_EMAIL"
-ENV_VARS="$ENV_VARS,SES_FROM_NAME=${SES_FROM_NAME:-GC Dental System}"
+ENV_VARS="$ENV_VARS,SES_FROM_NAME=${SES_FROM_NAME:-Cervantiq}"
 ENV_VARS="$ENV_VARS,SES_REGION=${SES_REGION:-$REGION}"
 ENV_VARS="$ENV_VARS,EVENTS_BUCKET=$EVENTS_BUCKET"
 ENV_VARS="$ENV_VARS,MAILER_JOBS_PREFIX=${MAILER_JOBS_PREFIX:-mailer/jobs/}"

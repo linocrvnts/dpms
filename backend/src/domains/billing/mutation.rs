@@ -5,6 +5,7 @@ use uuid::Uuid;
 use super::model::{AddInvoicePaymentInput, CreateInvoiceInput, Invoice, InvoiceRow};
 use crate::context::AppContext;
 use crate::domains::audit::log::audit;
+use crate::domains::commissions::{compute_commissions, void_commissions_for_invoice};
 use crate::error::{AppError, AppResult, IntoGqlError, ErrorExtensions};
 use super::query::build_invoice;
 
@@ -182,7 +183,8 @@ impl BillingMutation {
         .gql()?;
 
         // Auto-update status
-        if total_paid >= invoice_total {
+        let became_paid = total_paid >= invoice_total;
+        if became_paid {
             sqlx::query!(
                 "UPDATE invoices SET status = 'paid', paid_at = NOW(), updated_at = NOW() WHERE id = $1",
                 input.invoice_id
@@ -194,6 +196,18 @@ impl BillingMutation {
         }
 
         tx.commit().await.map_err(AppError::Database).gql()?;
+
+        // Compute commissions when invoice transitions to fully paid.
+        // Non-blocking: log error but don't fail the payment response.
+        if became_paid {
+            if let Err(e) = compute_commissions(pool, input.invoice_id, chrono::Utc::now()).await {
+                tracing::error!(
+                    invoice_id = %input.invoice_id,
+                    error = ?e,
+                    "Failed to compute commissions for paid invoice"
+                );
+            }
+        }
 
         // Auto-record cash-in entry when payment method is cash — non-fatal.
         // Uses ON CONFLICT to prevent duplicate entries (idempotency).
@@ -292,6 +306,16 @@ impl BillingMutation {
         .gql()?;
 
         tx.commit().await.map_err(AppError::Database).gql()?;
+
+        // Void all commission entries linked to this invoice.
+        // Non-blocking: log errors but don't fail the cancellation.
+        if let Err(e) = void_commissions_for_invoice(pool, id, "Invoice cancelled", chrono::Utc::now()).await {
+            tracing::error!(
+                invoice_id = %id,
+                error = ?e,
+                "Failed to void commissions for cancelled invoice"
+            );
+        }
 
         // Audit — non-fatal
         let claims = app_ctx.require_auth_checked(pool).await.ok();

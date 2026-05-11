@@ -1,4 +1,4 @@
-# GC Dental System — Backend
+# Cervantiq — Backend
 
 Rust AWS Lambda function serving a **GraphQL API** backed by **PostgreSQL**.
 
@@ -858,17 +858,17 @@ The same binary can be deployed as multiple smaller Lambda functions by setting 
 
 | Function name | `ENABLED_DOMAINS` | Purpose |
 |---------------|-------------------|---------|
-| `gcds-backend` | *(empty)* | Monolithic — all domains |
-| `gcds-auth` | `auth` | Authentication only |
-| `gcds-patients` | `patients` | Patient management |
-| `gcds-appointments` | `appointments` | Scheduling |
-| `gcds-billing` | `billing,treatments` | Billing + treatment catalog |
-| `gcds-inventory` | `inventory` | Stock management |
+| `cervantiq-backend` | *(empty)* | Monolithic — all domains |
+| `cervantiq-auth` | `auth` | Authentication only |
+| `cervantiq-patients` | `patients` | Patient management |
+| `cervantiq-appointments` | `appointments` | Scheduling |
+| `cervantiq-billing` | `billing,treatments` | Billing + treatment catalog |
+| `cervantiq-inventory` | `inventory` | Stock management |
 
 Example — deploy auth-only function:
 
 ```bash
-FUNCTION_NAME=gcds-auth \
+FUNCTION_NAME=cervantiq-auth \
 ENABLED_DOMAINS=auth \
 DATABASE_URL="..." \
 JWT_SECRET="..." \

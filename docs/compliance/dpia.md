@@ -13,7 +13,7 @@
 
 ## 1. System Overview
 
-**System name:** GC Dental Clinic Management System
+**System name:** Cervantiq
 
 **Description:** A web-based dental clinic management platform serving Philippine dental clinics. The system handles patient registration, dental charting, appointment scheduling, treatment records, billing/invoicing, staff management, attendance, payroll, and inventory across multiple branch locations.
 

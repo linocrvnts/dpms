@@ -32,12 +32,12 @@ use tower_http::cors::{Any, CorsLayer};
 use tower_http::trace::TraceLayer;
 use tracing::info;
 
-use gcds_backend::config::Config;
-use gcds_backend::context::AppContext;
-use gcds_backend::db;
-use gcds_backend::domains::mailer::{create_transport, DeliveryMode};
-use gcds_backend::schema;
-use gcds_backend::schema::AppSchema;
+use cervantiq_backend::config::Config;
+use cervantiq_backend::context::AppContext;
+use cervantiq_backend::db;
+use cervantiq_backend::domains::mailer::{create_transport, DeliveryMode};
+use cervantiq_backend::schema;
+use cervantiq_backend::schema::AppSchema;
 
 #[derive(Clone)]
 struct AppState {

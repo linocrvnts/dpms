@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "SELECT id, record_id, tooth_numbers, treatment_id, procedure_name,\n                amount_charged_cents, sort_order, plan_id, session_number\n         FROM treatment_record_lines WHERE record_id = $1 ORDER BY sort_order",
+  "query": "SELECT id, record_id, tooth_numbers, treatment_id, procedure_name,\n                amount_charged_cents, sort_order, plan_id, session_number,\n                lab_fee_cents, quantity\n         FROM treatment_record_lines WHERE record_id = $1 ORDER BY sort_order",
   "describe": {
     "columns": [
       {
@@ -47,6 +47,16 @@
         "ordinal": 8,
         "name": "session_number",
         "type_info": "Int4"
+      },
+      {
+        "ordinal": 9,
+        "name": "lab_fee_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 10,
+        "name": "quantity",
+        "type_info": "Int4"
       }
     ],
     "parameters": {
@@ -63,8 +73,10 @@
       false,
       false,
       true,
-      true
+      true,
+      true,
+      false
     ]
   },
-  "hash": "c0ce3a78ddd3f267011b00ecb5a43a32bf467147a63d1c4c8a48e85e9a788367"
+  "hash": "91ded4d09bb74f521c91f2d944e58e6ab7b2bd55e1b1e4c7ceb2192946f6a0b9"
 }

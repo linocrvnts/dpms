@@ -462,7 +462,7 @@ const patients   = ref([]) // kept for TreatmentRecordModal
 
 // ── Recent treatments ───────────────────────────────────────────────────────
 const { recentIds: recentTreatmentIds, trackSelection: trackTreatment } =
-  useRecentSelections('gcds:recent-treatments', { max: 5 })
+  useRecentSelections('cervantiq:recent-treatments', { max: 5 })
 
 const TREATMENT_CATEGORY_ORDER = [
   'General Dentistry',

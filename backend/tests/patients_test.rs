@@ -14,8 +14,8 @@ use uuid::Uuid;
 
 /// Create a patient via GraphQL and return the response JSON.
 async fn create_patient_gql(
-    schema: &gcds_backend::schema::AppSchema,
-    ctx: &gcds_backend::context::AppContext,
+    schema: &cervantiq_backend::schema::AppSchema,
+    ctx: &cervantiq_backend::context::AppContext,
     first: &str,
     last: &str,
 ) -> serde_json::Value {

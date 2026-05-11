@@ -1,4 +1,4 @@
-# GC Dental System — Admin Dashboard
+# Cervantiq — Admin Dashboard
 
 A dental clinic management system built with **Vue 3**, **Vite**, **Pinia**, and **Tabler Core 1.4.0**.
 
@@ -128,6 +128,6 @@ src/
 ## Customisation
 
 - **Brand colour** — change `--tblr-primary` in `src/assets/css/main.css`
-- **Clinic name** — global find/replace `GC Dental System`
+- **Clinic name** — global find/replace `Cervantiq`
 - **Logo** — replace `ToothIcon.vue` with your own SVG or `<img>`
 - **Per-page count** — change the second argument to `usePagination(items, 10)`

@@ -18,7 +18,7 @@ use std::process;
 use sqlx::postgres::PgPoolOptions;
 use tracing_subscriber::EnvFilter;
 
-use gcds_backend::seed::{self, SeedProfile};
+use cervantiq_backend::seed::{self, SeedProfile};
 
 #[tokio::main]
 async fn main() {
@@ -194,7 +194,7 @@ fn dotenvy_or_manual() -> Result<String, ()> {
 }
 
 fn print_help() {
-    println!("gcds seed — populate the dev database with sample data");
+    println!("cervantiq seed — populate the dev database with sample data");
     println!();
     println!("USAGE:");
     println!("  cargo run --bin seed [OPTIONS]");

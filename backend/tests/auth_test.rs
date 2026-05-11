@@ -377,8 +377,8 @@ async fn test_change_password_success_sets_password_changed_at(pool: PgPool) {
 /// from the inviteLink URL. Returns (user_id, raw_token).
 async fn invite_and_get_token(
     _pool: &PgPool,
-    schema: &gcds_backend::schema::AppSchema,
-    ctx: &gcds_backend::context::AppContext,
+    schema: &cervantiq_backend::schema::AppSchema,
+    ctx: &cervantiq_backend::context::AppContext,
     email: &str,
     role: &str,
 ) -> (Uuid, String) {

@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# GC Dental System — Internal Environment (gcdentalcare.ph)
+# Cervantiq — Internal Environment (gcdentalcare.ph)
 # ─────────────────────────────────────────────────────────────────────────────
 
 terraform {
@@ -21,8 +21,8 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project     = "gcds"
-      Environment = "internal"
+      Project     = local.app_name
+      Environment = local.environment
       ManagedBy   = "terraform"
     }
   }
@@ -35,11 +35,18 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project     = "gcds"
-      Environment = "internal"
+      Project     = local.app_name
+      Environment = local.environment
       ManagedBy   = "terraform"
     }
   }
+}
+
+# ── Locals ─────────────────────────────────────────────────────────────────────
+
+locals {
+  app_name    = "cervantiq"
+  environment = "internal"
 }
 
 # ── Data sources ──────────────────────────────────────────────────────────────
@@ -53,7 +60,7 @@ data "aws_region" "current" {}
 module "vpc" {
   source = "../../modules/vpc-network"
 
-  environment = "internal"
+  environment = local.environment
 
   # ┌─────────────────────┬────────────────┬───────┬──────────────────────────┐
   # │ Subnet              │ CIDR           │ Usable│ Purpose                  │
@@ -82,6 +89,6 @@ module "vpc" {
 module "api_sg" {
   source = "../../modules/sg-api-lambda"
 
-  environment = "internal"
+  environment = local.environment
   vpc_id      = module.vpc.vpc_id
 }

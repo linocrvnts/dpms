@@ -43,8 +43,8 @@ backend/
 ├── .env                     # Local dev (gitignored)
 ├── .env.dev                 # Dev environment (gitignored)
 ├── .env.uat                 # UAT environment (gitignored)
-├── .env.internal         # Internal environment (gitignored)
-├── .env.prod            # Prod environment (gitignored)
+├── .env.internal            # Internal environment (gitignored)
+├── .env.prod                # Prod environment (gitignored)
 └── .env.example             # Reference template (tracked)
 ```
 
@@ -93,12 +93,12 @@ frontend/src/
 | DB tables | `snake_case`, plural | `treatment_records`, `staff_daily_rates` |
 | DB enums | `snake_case` | `appointment_status`, `invoice_status` |
 | Shell scripts | `kebab-case` | `deploy.sh`, `deploy-mailer.sh`, `bootstrap-db.sh` |
-| Env files | `.env.{environment}` | `.env.dev`, `.env.internal`, `.env.prod` |
+| Env files | `.env.{environment}` | `.env.dev`, `.env.uat`, `.env.internal`, `.env.prod` |
 | Terraform modules (dirs) | `kebab-case`, `{service}-{purpose}` | `s3-event-jobs`, `lambda-email-dispatch`, `iam-api-execution` |
 | Terraform resource labels | `this` for single resource of a type; descriptive when multiple of same type | `aws_lambda_function.this`, `aws_apigatewayv2_integration.lambda` vs `.patient_assets` |
 | Terraform module blocks | `snake_case`, purpose-driven | `module "events_bucket"`, `module "api_role"` |
-| AWS resource names | `{app}-{service}-{capability}-{env}` | `gcds-iam-api-execution-role-dev`, `gcds-s3-event-jobs-storage-dev` |
-| Terraform env dirs | `infra/envs/{env}` | `infra/envs/dev`, `infra/envs/internal` |
+| AWS resource names | `{app}-{service}-{capability}-{env}` | `cervantiq-iam-api-execution-role-dev`, `cervantiq-s3-event-jobs-storage-dev` |
+| Terraform env dirs | `infra/envs/{env}` | `infra/envs/dev`, `infra/envs/uat`, `infra/envs/internal` |
 | Lambda functions | `kebab-case`, descriptive | `avatar-thumbnail-generator` |
 | Lambda build scripts | `build.sh` inside function dir | `infra/functions/<name>/build.sh` |
 
@@ -131,7 +131,7 @@ infra/
 │   │   ├── outputs.tf
 │   │   └── terraform.tfvars
 │   ├── uat/                     # UAT environment root module
-│   ├── internal/                 # Internal environment
+│   ├── internal/                # Internal environment
 │   └── prod/                    # Prod environment
 └── README.md
 ```
@@ -191,10 +191,10 @@ AWS resource names live in a flat namespace (the AWS account). They must be self
 
 ```hcl
 locals {
-  function_name = "${var.app_name}-lambda-email-dispatch-${var.environment}"          # gcds-lambda-email-dispatch-dev
-  role_name     = "${var.app_name}-iam-api-execution-role-${var.environment}"         # gcds-iam-api-execution-role-dev
-  sg_name       = "${var.app_name}-sg-api-lambda-${var.environment}"                  # gcds-sg-api-lambda-dev
-  bucket_name   = "${var.app_name}-s3-patient-records-storage-${var.environment}"     # gcds-s3-patient-records-storage-dev
+  function_name = "${var.app_name}-lambda-email-dispatch-${var.environment}"          # cervantiq-lambda-email-dispatch-dev
+  role_name     = "${var.app_name}-iam-api-execution-role-${var.environment}"         # cervantiq-iam-api-execution-role-dev
+  sg_name       = "${var.app_name}-sg-api-lambda-${var.environment}"                  # cervantiq-sg-api-lambda-dev
+  bucket_name   = "${var.app_name}-s3-patient-records-storage-${var.environment}"     # cervantiq-s3-patient-records-storage-dev
 }
 ```
 
@@ -204,7 +204,7 @@ locals {
 |-------|-----------|---------|---------|
 | Module directory | `{service}-{purpose}` | Why does this module exist? | `iam-api-execution/` |
 | Resource label (HCL) | `this` (single) or descriptive (multiple of same type) | What is this resource in the module? | `aws_iam_role.this`, `aws_apigatewayv2_integration.lambda` |
-| AWS resource name | `{app}-{service}-{capability}-{env}` | What is this in the AWS console? | `gcds-iam-api-execution-role-dev` |
+| AWS resource name | `{app}-{service}-{capability}-{env}` | What is this in the AWS console? | `cervantiq-iam-api-execution-role-dev` |
 | Module block (env config) | `snake_case`, purpose-driven | What does this module instance do? | `module "api_role"` |
 
 **Module rules:**
@@ -232,7 +232,7 @@ infra/functions/<function-name>/
 
 **Events bucket structure** (one bucket per environment):
 ```
-gcds-event-jobs-storage-<env>/
+cervantiq-event-jobs-storage-<env>/
 ├── mailer/
 │   ├── jobs/          # Pending email jobs (JSON)
 │   └── failed/        # Failed email jobs (moved here for investigation)

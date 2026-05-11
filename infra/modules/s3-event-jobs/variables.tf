@@ -1,11 +1,6 @@
 variable "bucket_name" {
-  description = "S3 bucket name. Must follow gcds-event-jobs-storage-<env> pattern."
+  description = "S3 bucket name for event jobs storage."
   type        = string
-
-  validation {
-    condition     = can(regex("^gcds-event-jobs-storage-(dev|uat|internal|prod)$", var.bucket_name))
-    error_message = "bucket_name must match gcds-event-jobs-storage-<dev|uat|internal|prod>."
-  }
 }
 
 variable "environment" {

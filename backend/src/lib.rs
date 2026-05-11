@@ -1,5 +1,5 @@
 #![recursion_limit = "512"]
-//! Shared library crate for gcds-backend.
+//! Shared library crate for cervantiq-backend.
 //! Re-exports modules needed by integration tests and both binaries.
 
 pub mod config;

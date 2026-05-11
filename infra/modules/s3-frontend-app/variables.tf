@@ -1,11 +1,6 @@
 variable "bucket_name" {
-  description = "S3 bucket name. Must follow gcds-frontend-app-<env> pattern."
+  description = "S3 bucket name for the frontend app."
   type        = string
-
-  validation {
-    condition     = can(regex("^gcds-frontend-app-(dev|uat|internal|prod)$", var.bucket_name))
-    error_message = "bucket_name must match gcds-frontend-app-<dev|uat|internal|prod>."
-  }
 }
 
 variable "environment" {

@@ -31,7 +31,7 @@ async fn test_create_notification_helper_targeted(pool: PgPool) {
     let user_id = seed_user(&pool, "dentist").await;
 
     // Act — call the helper directly
-    let result = gcds_backend::domains::notifications::create::create_notification(
+    let result = cervantiq_backend::domains::notifications::create::create_notification(
         &pool,
         Some(user_id),
         "appointment_reminder",
@@ -60,7 +60,7 @@ async fn test_create_notification_helper_targeted(pool: PgPool) {
 #[sqlx::test]
 async fn test_create_notification_helper_broadcast(pool: PgPool) {
     // Act — broadcast (user_id = None)
-    let result = gcds_backend::domains::notifications::create::create_notification(
+    let result = cervantiq_backend::domains::notifications::create::create_notification(
         &pool,
         None,
         "low_stock",

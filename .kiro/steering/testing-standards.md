@@ -55,7 +55,7 @@ When modifying email templates, S3 job payloads, or audit logging:
 When adding new environment variables:
 - Add to `Config::from_env()` with appropriate defaults
 - Add fail-fast validation in `Config::validate()` for required vars
-- Update `.env.example`, `.env.dev`, `.env.internal`, `.env.prod`
+- Update `.env.example`, `.env.dev`, `.env.uat`, `.env.internal`, `.env.prod`
 - Add to deploy scripts (`deploy.sh`, `deploy-mailer.sh`) ENV_VARS construction
 
 ## Naming Conventions

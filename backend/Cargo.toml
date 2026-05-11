@@ -1,6 +1,6 @@
 [workspace]
 members = [
-    ".",           # gcds-backend (the main crate, in the workspace root)
+    ".",           # cervantiq-backend (the main crate, in the workspace root)
     "crates/mailer-types",
     "crates/mailer",
 ]
@@ -12,7 +12,7 @@ edition = "2021"
 publish = false
 
 [package]
-name = "gcds-backend"
+name = "cervantiq-backend"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
@@ -45,7 +45,7 @@ local-server = ["axum", "async-graphql-axum", "tower-http"]
 
 [dependencies]
 # Workspace crate
-gcds-mailer-types = { path = "crates/mailer-types" }
+cervantiq-mailer-types = { path = "crates/mailer-types" }
 
 # Lambda runtime
 lambda_runtime = "0.13"

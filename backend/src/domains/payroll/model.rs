@@ -42,16 +42,23 @@ pub struct PayrollEntry {
     pub daily_rate_cents:     i64,
     /// base_salary = payable_days × daily_rate
     pub base_salary_cents:    i64,
-    /// total = base_salary
+    /// Total commission earned in the period (sum of final_amount_cents)
+    pub commission_cents:     i64,
+    /// Number of commission ledger entries in the period
+    pub commission_count:     i32,
+    /// total = base_salary + commission
     pub total_pay_cents:      i64,
 }
 
 /// Full payroll summary for a bi-monthly period.
 #[derive(SimpleObject, Debug)]
 pub struct PayrollSummary {
-    pub period_from:           NaiveDate,
-    pub period_to:             NaiveDate,
-    pub entries:               Vec<PayrollEntry>,
+    pub period_from:             NaiveDate,
+    pub period_to:               NaiveDate,
+    pub entries:                 Vec<PayrollEntry>,
     pub total_base_salary_cents: i64,
+    /// Sum of all staff commissions in the period
+    pub total_commission_cents:  i64,
+    /// total_payroll = total_base_salary + total_commission
     pub total_payroll_cents:     i64,
 }

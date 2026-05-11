@@ -1,0 +1,120 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT cr.id, cr.treatment_id, cr.category, cr.procedure_match, cr.clinical_role,\n                      cr.rate_type, cr.rate_value, cr.per_unit_type, cr.threshold_cents,\n                      cr.threshold_scope, cr.formula, cr.is_active, cr.notes, cr.created_at, cr.updated_at,\n                      t.name AS treatment_name, t.base_price_cents AS treatment_base_price_cents\n               FROM commission_rules cr\n               LEFT JOIN treatments t ON t.id = cr.treatment_id\n               WHERE cr.treatment_id = $1\n                 AND cr.clinical_role = $2\n                 AND cr.is_active = true\n                 AND cr.id != $3\n               ORDER BY cr.created_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "treatment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "category",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "procedure_match",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "clinical_role",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "rate_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "rate_value",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "per_unit_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "threshold_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "threshold_scope",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "formula",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "is_active",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 12,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 14,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 15,
+        "name": "treatment_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 16,
+        "name": "treatment_base_price_cents",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "5edbc6086f89004ade7e4e7bdbd41f03feef544f9c6b5de781226e1846b3b9b4"
+}

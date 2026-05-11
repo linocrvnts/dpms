@@ -9,8 +9,8 @@ use helpers::{
     seed_complete_medical_history,
 };
 use async_graphql::Variables;
-use gcds_backend::context::AppContext;
-use gcds_backend::schema::AppSchema;
+use cervantiq_backend::context::AppContext;
+use cervantiq_backend::schema::AppSchema;
 use serde_json::json;
 use sqlx::PgPool;
 use uuid::Uuid;

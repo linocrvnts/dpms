@@ -5,7 +5,7 @@
 variable "app_name" {
   description = "Application short name."
   type        = string
-  default     = "gcds"
+  default     = "cervantiq"
 }
 
 variable "environment" {

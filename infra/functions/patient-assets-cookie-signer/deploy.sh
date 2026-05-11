@@ -15,7 +15,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-APP=gcds
+APP=cervantiq
 ENV="${1:-}"
 
 if [ -z "$ENV" ]; then

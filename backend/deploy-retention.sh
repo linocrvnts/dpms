@@ -1,6 +1,6 @@
 #!/bin/bash
 # ─────────────────────────────────────────────────────────────────────────────
-# GC Dental System — Retention Lambda Deploy Script
+# Cervantiq — Retention Lambda Deploy Script
 #
 # Usage:
 #   ./deploy-retention.sh <env>                # Code only (config managed by Terraform)
@@ -8,7 +8,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 set -e
 
-APP=gcds
+APP=cervantiq
 ENV="${1:-${ENV:-}}"
 
 if [ -z "$ENV" ]; then

@@ -1,4 +1,4 @@
-# Test Improvement Tasks — GC Dental System
+# Test Improvement Tasks — Cervantiq
 
 ---
 

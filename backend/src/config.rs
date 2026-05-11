@@ -230,7 +230,7 @@ impl Config {
 
     pub fn from_env() -> Result<Self> {
         let app_name = env::var("APP_NAME")
-            .unwrap_or_else(|_| "GC Dental System".into());
+            .unwrap_or_else(|_| "Cervantiq".into());
 
         let app_short_name = env::var("APP_SHORT_NAME")
             .unwrap_or_else(|_| app_name.clone());

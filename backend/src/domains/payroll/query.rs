@@ -104,7 +104,15 @@ impl PayrollQuery {
     }
 
     /// Payroll summary for a bi-monthly period.
-    /// Combines attendance × daily rates per staff member.
+    /// Combines attendance × daily rates × commissions per staff member.
+    ///
+    /// **Pay period handling**: The frontend determines the period boundaries and
+    /// sends `date_from` / `date_to` directly. The backend simply filters within
+    /// those dates — no special period logic is needed here.
+    ///
+    /// Dual pay periods (frontend-driven):
+    /// - Dentists (primary/assisting): 5th–19th, 20th–4th of next month
+    /// - Staff (assistant, assistant_2, receptionist): 1st–15th, 16th–end of month
     ///
     /// **MVP rate selection**: uses the single rate active at the *start* of the
     /// payroll period (`effective_from <= period_start AND (effective_to IS NULL
@@ -120,10 +128,13 @@ impl PayrollQuery {
         app_ctx.require_role("admin").gql()?;
         let pool = ctx.data_unchecked::<PgPool>();
 
-        // Attendance + daily rates per staff
-        //    Rate selection: the rate active at period_start (date_from).
-        //    Uses DISTINCT ON to pick exactly one rate per user even if
-        //    multiple ranges technically overlap the period start date.
+        // Attendance + daily rates + commission aggregation per staff.
+        //
+        // Commission subquery: aggregates commission_ledger entries where
+        // earned_at falls within the pay period and status is 'earned' or
+        // 'overridden' (voided entries are excluded).
+        //
+        // Rate selection: the rate active at period_start (date_from).
         let attendance_rows = sqlx::query!(
             r#"SELECT
                  u.id                                                    AS "user_id!: uuid::Uuid",
@@ -139,7 +150,9 @@ impl PayrollQuery {
                                                                          AS "days_paid_leave!: i64",
                  COALESCE(COUNT(*) FILTER (WHERE a.status = 'unpaid_leave'), 0)::BIGINT
                                                                          AS "days_unpaid_leave!: i64",
-                 COALESCE(r.daily_rate_cents, 0)::BIGINT                 AS "daily_rate_cents!: i64"
+                 COALESCE(r.daily_rate_cents, 0)::BIGINT                 AS "daily_rate_cents!: i64",
+                 COALESCE(comm.total_commission_cents, 0)::BIGINT        AS "commission_cents!: i64",
+                 COALESCE(comm.commission_count, 0)::INT4                AS "commission_count!: i32"
                FROM users u
                LEFT JOIN attendance_logs a ON a.user_id = u.id
                  AND a.date BETWEEN $1 AND $2
@@ -152,9 +165,20 @@ impl PayrollQuery {
                  ORDER BY sr.effective_from DESC
                  LIMIT 1
                ) r ON true
+               LEFT JOIN LATERAL (
+                 SELECT
+                   COALESCE(SUM(cl.final_amount_cents), 0) AS total_commission_cents,
+                   COUNT(*)::INT4 AS commission_count
+                 FROM commission_ledger cl
+                 WHERE cl.user_id = u.id
+                   AND cl.earned_at >= $1::date::timestamptz
+                   AND cl.earned_at < ($2::date + 1)::timestamptz
+                   AND cl.status IN ('earned', 'overridden')
+               ) comm ON true
                WHERE u.is_active = true
                  AND u.role IN ('owner', 'admin', 'dentist', 'staff')
-               GROUP BY u.id, u.first_name, u.last_name, u.role, r.daily_rate_cents
+               GROUP BY u.id, u.first_name, u.last_name, u.role,
+                        r.daily_rate_cents, comm.total_commission_cents, comm.commission_count
                ORDER BY u.last_name, u.first_name"#,
             date_from,
             date_to,
@@ -166,13 +190,16 @@ impl PayrollQuery {
 
         let mut entries = Vec::with_capacity(attendance_rows.len());
         let mut total_base: i64 = 0;
+        let mut total_commission: i64 = 0;
 
         for r in attendance_rows {
             let payable_days = r.days_worked;
             let base_salary = (payable_days * r.daily_rate_cents as f64).round() as i64;
-            let total_pay   = base_salary;
+            let commission = r.commission_cents;
+            let total_pay = base_salary + commission;
 
             total_base += base_salary;
+            total_commission += commission;
 
             entries.push(PayrollEntry {
                 user_id:           r.user_id,
@@ -185,6 +212,8 @@ impl PayrollQuery {
                 payable_days,
                 daily_rate_cents:  r.daily_rate_cents,
                 base_salary_cents: base_salary,
+                commission_cents:  commission,
+                commission_count:  r.commission_count,
                 total_pay_cents:   total_pay,
             });
         }
@@ -194,7 +223,8 @@ impl PayrollQuery {
             period_to:               date_to,
             entries,
             total_base_salary_cents: total_base,
-            total_payroll_cents:     total_base,
+            total_commission_cents:  total_commission,
+            total_payroll_cents:     total_base + total_commission,
         })
     }
 }

@@ -1,5 +1,5 @@
 """
-ingest_notes.py — Migrate patient notes from a CSV into GC Dental System.
+ingest_notes.py — Migrate patient notes from a CSV into Cervantiq.
 
 Reads a CSV with two columns:
     slug  — patient slug (maps to patient_id via slug_map.json)
@@ -101,7 +101,7 @@ def parse_pipe_delimited(value):
 # ── Main ───────────────────────────────────────────────────────────────────────
 
 def main():
-    parser = argparse.ArgumentParser(description="Ingest patient notes CSV into GC Dental System")
+    parser = argparse.ArgumentParser(description="Ingest patient notes CSV into Cervantiq")
     parser.add_argument("--csv", default="notes.csv", help="Path to notes CSV file")
     parser.add_argument("--slug-map", default="slug_map.json", help="Path to slug→patient_id mapping")
     parser.add_argument("--api-url", default="http://localhost:8080/graphql", help="GraphQL endpoint")

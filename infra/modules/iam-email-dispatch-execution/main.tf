@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# iam-email-dispatch-execution — Least-privilege IAM role for the GCDS
+# iam-email-dispatch-execution — Least-privilege IAM role for the Cervantiq
 # email dispatch Lambda.
 #
 # Permissions:

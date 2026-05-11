@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# iam-retention-execution — Least-privilege IAM role for the GCDS
+# iam-retention-execution — Least-privilege IAM role for the Cervantiq
 # data retention enforcement Lambda.
 #
 # Permissions:

@@ -1,6 +1,6 @@
 #!/bin/bash
 # ─────────────────────────────────────────────────────────────────────────────
-# GC Dental System Backend — Local Development Server
+# Cervantiq Backend — Local Development Server
 #
 # Starts the Axum HTTP server for local development.
 # Reads environment variables from .env if present.
@@ -33,7 +33,7 @@ fi
 PORT="${PORT:-8080}"
 
 echo ""
-echo "🦷 Starting GC Dental System backend dev server..."
+echo "🦷 Starting Cervantiq backend dev server..."
 echo "   http://localhost:${PORT}/graphql  ← GraphiQL playground"
 echo "   http://localhost:${PORT}/health   ← health check"
 echo ""

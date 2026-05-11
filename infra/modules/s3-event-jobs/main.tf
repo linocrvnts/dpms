@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# s3-event-jobs — Purpose-driven module for the GCDS events bucket.
+# s3-event-jobs — Purpose-driven module for the Cervantiq events bucket.
 #
 # Creates a single S3 bucket per environment for event-driven workflows:
 #   mailer/jobs/      — pending email jobs (JSON)

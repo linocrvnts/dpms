@@ -1,6 +1,6 @@
 #!/bin/bash
 # ─────────────────────────────────────────────────────────────────────────────
-# GC Dental System — Lambda Deploy Script
+# Cervantiq — Lambda Deploy Script
 #
 # Usage:
 #   ./deploy.sh <env>
@@ -12,7 +12,7 @@ set -e
 
 # ── Environment ───────────────────────────────────────────────────────────────
 
-APP=gcds
+APP=cervantiq
 ENV="${1:-${ENV:-}}"
 
 if [ -z "$ENV" ]; then
@@ -69,14 +69,14 @@ TIMEOUT_SECS="${TIMEOUT_SECS:-30}"
 
 echo "🔑 Fetching DATABASE_URL from Parameter Store..."
 DATABASE_URL=$(aws ssm get-parameter \
-    --name "/${ENV}/gcds/database-url" \
+    --name "/${ENV}/cervantiq/database-url" \
     --with-decryption \
     --region "$REGION" \
     --query 'Parameter.Value' \
     --output text)
 
 if [ -z "$DATABASE_URL" ]; then
-    echo "❌ Failed to fetch DATABASE_URL from /${ENV}/gcds/database-url"
+    echo "❌ Failed to fetch DATABASE_URL from /${ENV}/cervantiq/database-url"
     exit 1
 fi
 

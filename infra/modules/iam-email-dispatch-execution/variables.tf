@@ -1,7 +1,7 @@
 variable "app_name" {
   description = "Application short name used in resource naming."
   type        = string
-  default     = "gcds"
+  default     = "cervantiq"
 }
 
 variable "environment" {
@@ -15,7 +15,7 @@ variable "environment" {
 }
 
 variable "events_bucket_name" {
-  description = "Name of the events S3 bucket. Defaults to gcds-event-jobs-storage-<env>."
+  description = "Name of the events S3 bucket. Defaults to <app_name>-event-jobs-storage-<env>."
   type        = string
   default     = ""
 }

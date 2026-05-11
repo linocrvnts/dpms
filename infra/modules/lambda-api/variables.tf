@@ -5,7 +5,7 @@
 variable "app_name" {
   description = "Application short name used in resource naming."
   type        = string
-  default     = "gcds"
+  default     = "cervantiq"
 }
 
 variable "environment" {
@@ -53,6 +53,12 @@ variable "subnet_ids" {
 variable "security_group_ids" {
   description = "Security group IDs for the Lambda."
   type        = list(string)
+}
+
+variable "replacement_security_group_ids" {
+  description = "Security group IDs to assign to Lambda ENIs during destroy, allowing the custom SG to be deleted without waiting for ENI cleanup."
+  type        = list(string)
+  default     = []
 }
 
 # ── Tags ──────────────────────────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# lambda-api — Backend Lambda function for the GCDS dental system.
+# lambda-api — Backend Lambda function for the Cervantiq dental system.
 #
 # Single Lambda serving all routes:
 #   - POST /graphql                     (all domain resolvers including auth)
@@ -63,6 +63,11 @@ resource "aws_lambda_function" "api" {
     subnet_ids         = var.subnet_ids
     security_group_ids = var.security_group_ids
   }
+
+  # Reassign ENIs to the default SG before destruction so the custom SG
+  # can be deleted immediately without waiting for ENI cleanup (~5-20 min).
+  replace_security_groups_on_destroy = true
+  replacement_security_group_ids     = var.replacement_security_group_ids
 
   environment {
     variables = {

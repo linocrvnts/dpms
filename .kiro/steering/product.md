@@ -6,7 +6,7 @@ inclusion: manual
 
 ## Summary
 
-GC Dental System is a dental clinic management system built for Philippine dental practices. It covers the full operational lifecycle: patient intake (6-step wizard with medical/dental history, informed consent, and FDI odontogram), appointment scheduling, treatment recording, invoicing with partial payments, cash register management, attendance, and bi-monthly payroll. The system enforces Philippine Data Privacy Act (RA 10173) compliance and HIPAA-readiness for future US deployment through audit logging, session invalidation, Argon2id hashing, and soft deletes. Multi-branch support allows a single deployment to serve clinic chains.
+Cervantiq is a dental clinic management system built for Philippine dental practices. It covers the full operational lifecycle: patient intake (6-step wizard with medical/dental history, informed consent, and FDI odontogram), appointment scheduling, treatment recording, invoicing with partial payments, cash register management, attendance, and bi-monthly payroll. The system enforces Philippine Data Privacy Act (RA 10173) compliance and HIPAA-readiness for future US deployment through audit logging, session invalidation, Argon2id hashing, and soft deletes. Multi-branch support allows a single deployment to serve clinic chains.
 
 ## Primary Users / Roles
 

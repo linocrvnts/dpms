@@ -1,5 +1,5 @@
 """
-ingest_patients.py — Migrate patient data from patients.csv into GC Dental System.
+ingest_patients.py — Migrate patient data from patients.csv into Cervantiq.
 
 Reads patients.csv, maps columns to the system's createPatient GraphQL mutation,
 and ingests each row via the API. Produces a slug→patient_id mapping file
@@ -218,7 +218,7 @@ def row_to_input(row: dict) -> dict:
 # ── Main ───────────────────────────────────────────────────────────────────────
 
 def main():
-    parser = argparse.ArgumentParser(description="Ingest patients.csv into GC Dental System")
+    parser = argparse.ArgumentParser(description="Ingest patients.csv into Cervantiq")
     parser.add_argument("--csv", default="patients.csv", help="Path to patients.csv")
     parser.add_argument("--api-url", default="http://localhost:8080/graphql", help="GraphQL endpoint")
     parser.add_argument("--email", default="owner@clinic.local", help="Login email")

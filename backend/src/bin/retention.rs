@@ -27,7 +27,7 @@ use std::process;
 use sqlx::postgres::PgPoolOptions;
 use tracing_subscriber::EnvFilter;
 
-use gcds_backend::domains::privacy::retention;
+use cervantiq_backend::domains::privacy::retention;
 
 #[tokio::main]
 async fn main() {
@@ -41,7 +41,7 @@ async fn main() {
     let args: Vec<String> = env::args().collect();
 
     if args.iter().any(|a| a == "--help" || a == "-h") {
-        println!("gcds retention — automated data retention enforcement");
+        println!("cervantiq retention — automated data retention enforcement");
         println!();
         println!("USAGE:");
         println!("  cargo run --bin retention [OPTIONS]");

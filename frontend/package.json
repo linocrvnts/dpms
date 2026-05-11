@@ -1,12 +1,13 @@
 {
-  "name": "gcds",
+  "name": "cervantiq",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "echo '❌ Use build:dev, build:internal, or build:prod' && exit 1",
+    "build": "echo '❌ Use build:dev, build:uat, build:internal, or build:prod' && exit 1",
     "build:dev": "vite build --mode dev",
+    "build:uat": "vite build --mode uat",
     "build:internal": "vite build --mode internal",
     "build:prod": "vite build --mode prod",
     "preview": "vite preview",

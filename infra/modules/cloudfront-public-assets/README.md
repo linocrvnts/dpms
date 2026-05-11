@@ -9,7 +9,7 @@ User → assets.<domain>
          → Route53 A alias
            → CloudFront (HTTPS, TLSv1.2_2021)
              → OAC (sigv4)
-               → S3 gcds-public-assets-<env> (private)
+               → S3 cervantiq-public-assets-<env> (private)
 ```
 
 ## Why OAC instead of public S3?

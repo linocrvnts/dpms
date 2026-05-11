@@ -17,7 +17,7 @@
 data "aws_caller_identity" "current" {}
 
 locals {
-  bucket_name = "gcds-terraform-state-${data.aws_caller_identity.current.account_id}"
+  bucket_name = "${var.app_name}-terraform-state-${data.aws_caller_identity.current.account_id}"
 }
 
 # ─────────────────────────────────────────────────────────────────────────────

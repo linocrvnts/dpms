@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# sg-lambda-api — Security group for the GCDS API Lambda.
+# sg-lambda-api — Security group for the Cervantiq API Lambda.
 #
 # The API Lambda runs inside a VPC to reach the RDS PostgreSQL instance.
 # This security group controls its network access.
@@ -40,7 +40,7 @@ locals {
 
 resource "aws_security_group" "lambda_api" {
   name        = local.sg_name
-  description = "Security group for the GCDS API Lambda (${var.environment}). Egress-only: PostgreSQL + HTTPS."
+  description = "Security group for the Cervantiq API Lambda (${var.environment}). Egress-only: PostgreSQL + HTTPS."
   vpc_id      = var.vpc_id
 
   tags = merge(var.tags, {

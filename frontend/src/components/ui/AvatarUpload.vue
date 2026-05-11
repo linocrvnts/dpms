@@ -59,7 +59,7 @@ const props = defineProps({
   size:        { type: String, default: 'xl' },
 })
 
-const emit = defineEmits(['uploaded'])
+const emit = defineEmits(['uploaded', 'error'])
 
 const uploader     = useFileUpload()
 const fileInputRef = ref(null)
@@ -123,7 +123,7 @@ async function onFileSelected(e) {
   await uploader.upload(file, 'avatar', props.userId || undefined)
 
   if (uploader.error.value) {
-    errorMsg.value = uploader.error.value
+    emit('error', uploader.error.value)
     // Clear local preview on failure
     if (localPreview.value) {
       URL.revokeObjectURL(localPreview.value)
@@ -148,10 +148,7 @@ watch(() => [props.currentUrl, props.fallbackUrl], () => {
   }
 })
 
-// Clear error after a few seconds
-watch(errorMsg, (v) => {
-  if (v) setTimeout(() => { errorMsg.value = '' }, 5000)
-})
+
 </script>
 
 <style scoped>

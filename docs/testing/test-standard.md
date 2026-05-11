@@ -1,4 +1,4 @@
-# Test Standard — GC Dental System
+# Test Standard — Cervantiq
 
 ## Scope
 

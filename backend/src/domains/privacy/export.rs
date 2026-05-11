@@ -497,7 +497,7 @@ async fn collect_treatment_records(pool: &PgPool, patient_id: Uuid) -> Result<Va
         })).collect();
 
         let dentists = sqlx::query!(
-            "SELECT dentist_name, role FROM treatment_record_dentists WHERE record_id = $1",
+            "SELECT staff_name, role FROM treatment_record_staff WHERE record_id = $1",
             rec.id
         )
         .fetch_all(pool)
@@ -505,7 +505,7 @@ async fn collect_treatment_records(pool: &PgPool, patient_id: Uuid) -> Result<Va
         .map_err(AppError::Database)?;
 
         let dentists_json: Vec<Value> = dentists.iter().map(|d| serde_json::json!({
-            "dentist_name": d.dentist_name,
+            "staff_name": d.staff_name,
             "role": d.role,
         })).collect();
 

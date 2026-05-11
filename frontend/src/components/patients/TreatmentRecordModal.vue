@@ -74,7 +74,7 @@
         <div v-if="ve.date" class="invalid-feedback">{{ ve.date }}</div>
       </div>
 
-      <!-- Staff (dentist / assistant) -->
+      <!-- Staff (dentist / assistant / receptionist) -->
       <div class="col-12">
         <label class="form-label required">Staff</label>
         <fieldset :disabled="effectiveFullLock">
@@ -87,8 +87,11 @@
             </option>
           </select>
           <select class="form-select w-auto" v-model="s.role">
-            <option value="primary">Primary</option>
-            <option value="assisting">Assisting</option>
+            <option value="primary">Primary Dentist</option>
+            <option value="assisting">Assisting Dentist</option>
+            <option value="assistant">Assistant</option>
+            <option value="assistant_2">2nd Assistant</option>
+            <option value="receptionist">Receptionist</option>
           </select>
           <button type="button" class="btn btn-ghost-danger btn-icon"
                   @click="form.staff.splice(i, 1)"
@@ -97,9 +100,14 @@
           </button>
         </div>
         <div v-if="ve.staff" class="text-danger small mb-2">{{ ve.staff }}</div>
+        <div v-if="staffRoleWarnings.length" class="mb-2">
+          <div v-for="(w, wi) in staffRoleWarnings" :key="wi" class="text-warning small">
+            <i class="icon ti ti-alert-triangle me-1"></i>{{ w }}
+          </div>
+        </div>
         <button type="button" class="btn btn-ghost-secondary btn-sm"
                 @click="form.staff.push({ userId: '', staffName: '', role: 'assisting' })">
-          <i class="icon ti ti-plus me-1"></i>Add Dentist / Assist
+          <i class="icon ti ti-plus me-1"></i>Add Staff
         </button>
         </fieldset>
       </div>
@@ -114,22 +122,24 @@
         <fieldset :disabled="effectiveProcedureLock">
           <!-- Column headers -->
           <div class="row g-2 mb-1 d-none d-md-flex">
-            <div class="col-md-3"><span class="text-secondary small">Tooth No./s</span></div>
-            <div class="col-md-5"><span class="text-secondary small">Procedure</span></div>
-            <div class="col-md-3"><span class="text-secondary small">Amount charged (₱)</span></div>
+            <div class="col-md-2"><span class="text-secondary small">Tooth No./s</span></div>
+            <div class="col-md-3"><span class="text-secondary small">Procedure</span></div>
+            <div class="col-md-2"><span class="text-secondary small">Amount charged (₱)</span></div>
+            <div class="col-md-1"><span class="text-secondary small">Qty</span></div>
+            <div class="col-md-2"><span class="text-secondary small">Lab fee (₱)</span></div>
             <div class="col-md-1"></div>
           </div>
 
           <div v-for="(line, i) in form.lines" :key="i" class="mb-3">
             <div class="row g-2 align-items-center">
-              <div class="col-md-3">
+              <div class="col-md-2">
                 <input type="text" class="form-control"
                        v-model="line.toothNumbersRaw"
                        :class="{ 'is-invalid': ve.lines?.[i]?.tooth }"
                        placeholder="e.g. 46, 47" />
                 <div v-if="ve.lines?.[i]?.tooth" class="invalid-feedback">{{ ve.lines[i].tooth }}</div>
               </div>
-              <div class="col-md-5">
+              <div class="col-md-3">
                 <LocalSearchSelect
                   v-model="line.treatmentId"
                   :options="activeTreatments"
@@ -145,13 +155,27 @@
                   @select="(t) => { onLinetreatmentChange(i); trackProcedure(t.id) }"
                 />
               </div>
-              <div class="col-md-3">
+              <div class="col-md-2">
                 <input type="number" class="form-control text-end"
                        v-model.number="line.amountChargedDisplay"
                        min="0" step="0.01" placeholder="0.00"
                        :readonly="effectiveAmountLock"
                        :class="{ 'bg-light': effectiveAmountLock, 'is-invalid': ve.lines?.[i]?.amount }" />
                 <div v-if="ve.lines?.[i]?.amount" class="invalid-feedback">{{ ve.lines[i].amount }}</div>
+              </div>
+              <div class="col-md-1">
+                <input type="number" class="form-control text-center"
+                       v-model.number="line.quantity"
+                       min="1" step="1" placeholder="1" />
+              </div>
+              <div class="col-md-2">
+                <div v-if="isDentureProc(line.procedureName)" class="input-group">
+                  <span class="input-group-text">₱</span>
+                  <input type="number" class="form-control"
+                         v-model.number="line.labFeeDisplay"
+                         min="0" step="0.01" placeholder="0.00" />
+                </div>
+                <span v-else class="text-secondary small">—</span>
               </div>
               <div class="col-md-1">
                 <button type="button" class="btn btn-ghost-danger btn-icon"
@@ -358,7 +382,7 @@ const isAdmin = computed(() => ['admin', 'owner'].includes(auth.user?.role))
 // ── Recent procedures (scoped by user ID) ───────────────────────────────────
 const recentStorageKey = computed(() => {
   const userId = auth.user?.id || 'anon'
-  return `gcds:recent-procedures:${userId}`
+  return `cervantiq:recent-procedures:${userId}`
 })
 const { recentIds: recentProcedureIds, trackSelection: trackProcedure } =
   useRecentSelections(recentStorageKey.value, { max: 5 })
@@ -425,7 +449,7 @@ const CREATE_MUTATION = `
     createTreatmentRecord(input: $input) {
       id patientId appointmentId date totalChargedCents
       patientName dentists { userId dentistName role }
-      lines { id toothNumbers treatmentId procedureName amountChargedCents }
+      lines { id toothNumbers treatmentId procedureName amountChargedCents quantity labFeeCents }
     }
   }
 `
@@ -434,7 +458,7 @@ const UPDATE_MUTATION = `
     updateTreatmentRecord(id: $id, input: $input) {
       id patientId date totalChargedCents
       patientName dentists { userId dentistName role }
-      lines { id toothNumbers treatmentId procedureName amountChargedCents }
+      lines { id toothNumbers treatmentId procedureName amountChargedCents quantity labFeeCents }
     }
   }
 `
@@ -455,6 +479,8 @@ const EMPTY_LINE = () => ({
   treatmentId:          '',
   procedureName:        '',
   amountChargedDisplay: 0,
+  quantity:             1,
+  labFeeDisplay:        0,
   planId:               '',
   sessionNumber:        null,
   // Inline plan creation fields
@@ -520,6 +546,8 @@ watch(() => props.modelValue, (open) => {
             treatmentId:          l.treatmentId ?? '',
             procedureName:        l.procedureName ?? '',
             amountChargedDisplay: (l.amountChargedCents ?? 0) / 100,
+            quantity:             l.quantity ?? 1,
+            labFeeDisplay:        (l.labFeeCents ?? 0) / 100,
             planId:               l.planId ?? '',
             sessionNumber:        l.sessionNumber ?? null,
             showPlanSetup:        false,
@@ -657,6 +685,30 @@ function onStaffSelect(i) {
   }
 }
 
+// ── Clinical role mismatch warnings ───────────────────────────────────────────
+const staffRoleWarnings = computed(() => {
+  const warnings = []
+  for (const s of form.staff) {
+    if (!s.userId) continue
+    const member = props.dentists.find(d => d.id === s.userId)
+    if (!member) continue
+
+    const systemRole = member.role // 'owner', 'admin', 'dentist', 'staff'
+    const clinicalRole = s.role    // 'primary', 'assisting', 'assistant', 'assistant_2', 'receptionist'
+
+    // Dentist clinical roles should be assigned to dentist/owner users
+    if ((clinicalRole === 'primary' || clinicalRole === 'assisting') && systemRole === 'staff') {
+      warnings.push(`${member.firstName} ${member.lastName} is a staff member assigned as ${clinicalRole === 'primary' ? 'Primary Dentist' : 'Assisting Dentist'}. Typically only dentists fill this role.`)
+    }
+    // Non-dentist clinical roles assigned to dentist users
+    if ((clinicalRole === 'assistant' || clinicalRole === 'assistant_2' || clinicalRole === 'receptionist') && systemRole === 'dentist') {
+      const roleLabel = { assistant: 'Assistant', assistant_2: '2nd Assistant', receptionist: 'Receptionist' }
+      warnings.push(`${member.firstName} ${member.lastName} is a dentist assigned as ${roleLabel[clinicalRole]}. This is unusual but allowed.`)
+    }
+  }
+  return warnings
+})
+
 // ── Validation ────────────────────────────────────────────────────────────────
 function validate() {
   let valid = true
@@ -759,6 +811,10 @@ function buildLines() {
     treatmentId:         l.treatmentId   || null,
     procedureName:       l.procedureName || null,
     amountChargedCents:  Math.round((Number(l.amountChargedDisplay) || 0) * 100),
+    quantity:            Number(l.quantity) || 1,
+    labFeeCents:         isDentureProc(l.procedureName) && l.labFeeDisplay
+      ? Math.round((Number(l.labFeeDisplay) || 0) * 100)
+      : null,
     sortOrder:           i,
     planId:              l.planId || null,
     sessionNumber:       l.sessionNumber || null,
@@ -845,6 +901,10 @@ async function submit() {
 }
 
 // ── Formatters ────────────────────────────────────────────────────────────────
+function isDentureProc(name) {
+  return name && name.toLowerCase().includes('denture')
+}
+
 function formatMoney(val) {
   return '₱' + (Number(val) || 0).toLocaleString('en-PH', {
     minimumFractionDigits: 2, maximumFractionDigits: 2,

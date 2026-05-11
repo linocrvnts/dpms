@@ -1,4 +1,4 @@
-//! Test seed helpers — re-exports from the shared `gcds_backend::seed` module.
+//! Test seed helpers — re-exports from the shared `cervantiq_backend::seed` module.
 //!
 //! The actual seed logic lives in `src/seed.rs` so it can be shared between
 //! integration tests (`#[sqlx::test]`) and the CLI binary (`cargo run --bin seed`).
@@ -6,7 +6,7 @@
 //! This file re-exports everything and adds the `SeedClinic` convenience wrapper
 //! that tests used before the refactor.
 
-pub use gcds_backend::seed::*;
+pub use cervantiq_backend::seed::*;
 
 use sqlx::PgPool;
 

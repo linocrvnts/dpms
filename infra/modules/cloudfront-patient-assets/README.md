@@ -49,7 +49,7 @@ openssl rsa -pubout -in private_key.pem -out public_key.pem
 
 ```bash
 aws secretsmanager create-secret \
-  --name "gcds/patient-assets/cloudfront-private-key-${ENVIRONMENT}" \
+  --name "cervantiq/patient-assets/cloudfront-private-key-${ENVIRONMENT}" \
   --secret-string file://private_key.pem
 ```
 

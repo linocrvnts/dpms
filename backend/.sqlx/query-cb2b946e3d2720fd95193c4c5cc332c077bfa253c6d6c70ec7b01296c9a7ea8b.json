@@ -1,0 +1,130 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE commission_rules SET\n                 treatment_id    = COALESCE($1, treatment_id),\n                 category        = COALESCE($2, category),\n                 procedure_match = COALESCE($3, procedure_match),\n                 clinical_role   = COALESCE($4, clinical_role),\n                 rate_type       = COALESCE($5, rate_type),\n                 rate_value      = COALESCE($6, rate_value),\n                 per_unit_type   = COALESCE($7, per_unit_type),\n                 threshold_cents = COALESCE($8, threshold_cents),\n                 threshold_scope = COALESCE($9, threshold_scope),\n                 formula         = COALESCE($10, formula),\n                 is_active       = COALESCE($11, is_active),\n                 notes           = COALESCE($12, notes),\n                 updated_at      = NOW()\n               WHERE id = $13\n               RETURNING id, treatment_id, category, procedure_match, clinical_role,\n                         rate_type, rate_value, per_unit_type, threshold_cents,\n                         threshold_scope, formula, is_active, notes, created_at, updated_at,\n                         (SELECT name FROM treatments WHERE id = treatment_id) AS treatment_name,\n                         (SELECT base_price_cents FROM treatments WHERE id = treatment_id) AS treatment_base_price_cents",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "treatment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "category",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "procedure_match",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "clinical_role",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "rate_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "rate_value",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "per_unit_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "threshold_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "threshold_scope",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "formula",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "is_active",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 12,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 14,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 15,
+        "name": "treatment_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 16,
+        "name": "treatment_base_price_cents",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Int8",
+        "Text",
+        "Int8",
+        "Text",
+        "Text",
+        "Bool",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "cb2b946e3d2720fd95193c4c5cc332c077bfa253c6d6c70ec7b01296c9a7ea8b"
+}

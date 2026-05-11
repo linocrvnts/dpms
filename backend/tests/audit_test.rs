@@ -52,7 +52,7 @@ async fn test_audit_helper_writes_entry(pool: PgPool) {
     let user_id = seed_user_with_email(&pool, "auditor@test.local", "admin").await;
 
     // Act — call the audit helper directly
-    let result = gcds_backend::domains::audit::log::audit_full(
+    let result = cervantiq_backend::domains::audit::log::audit_full(
         &pool,
         Some(user_id),
         Some("Test User"),
@@ -87,7 +87,7 @@ async fn test_audit_helper_writes_entry(pool: PgPool) {
 #[sqlx::test]
 async fn test_audit_helper_works_without_user(pool: PgPool) {
     // Act — anonymous audit entry (e.g. failed login)
-    let result = gcds_backend::domains::audit::log::audit_full(
+    let result = cervantiq_backend::domains::audit::log::audit_full(
         &pool,
         None,
         None,

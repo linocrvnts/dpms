@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────────────────────
-# GC Dental System — CloudFront Signed Cookie Keypair Bootstrap
+# Cervantiq — CloudFront Signed Cookie Keypair Bootstrap
 # ─────────────────────────────────────────────────────────────────────────────
 # Generates an RSA-2048 keypair for CloudFront signed cookies (patient assets),
 # stores the private key in SSM Parameter Store as a SecureString, and writes
@@ -20,7 +20,7 @@
 #
 # What it does:
 #   1. Generates an RSA-2048 keypair in memory (named pipes)
-#   2. Stores the private key in SSM: /<env>/gcds/cloudfront/patient-assets/private-key
+#   2. Stores the private key in SSM: /<env>/cervantiq/cloudfront/patient-assets/private-key
 #   3. Appends the public key to infra/envs/<env>/terraform.tfvars as
 #      cloudfront_public_key_pem
 #
@@ -32,7 +32,7 @@ set -euo pipefail
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 
-APP="gcds"
+APP="cervantiq"
 REGION="${AWS_REGION:-us-west-2}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 

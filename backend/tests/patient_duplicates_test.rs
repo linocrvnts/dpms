@@ -15,8 +15,8 @@ use uuid::Uuid;
 // ── Helper: create a patient via GraphQL ──────────────────────────────────────
 
 async fn create_patient_gql(
-    schema: &gcds_backend::schema::AppSchema,
-    ctx: &gcds_backend::context::AppContext,
+    schema: &cervantiq_backend::schema::AppSchema,
+    ctx: &cervantiq_backend::context::AppContext,
     first: &str,
     last: &str,
     dob: &str,

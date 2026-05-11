@@ -1,6 +1,6 @@
 #!/bin/bash
 # ─────────────────────────────────────────────────────────────────────────────
-# GC Dental System — Frontend Deploy Script
+# Cervantiq — Frontend Deploy Script
 #
 # Builds the Vue 3 SPA for the target environment, syncs the output to S3,
 # and invalidates the CloudFront cache so the new version is served immediately.
@@ -8,7 +8,7 @@
 # Usage:
 #   ./deploy.sh <env>
 #
-# Environments: dev, internal, prod
+# Environments: dev, uat, internal, prod
 #
 # Prerequisites:
 #   - Node.js + npm (for building)
@@ -40,9 +40,9 @@ if [ -z "$ENV" ]; then
 fi
 
 case "$ENV" in
-    dev|internal|prod) ;;
+    dev|uat|internal|prod) ;;
     *)
-        echo "❌ Invalid environment '$ENV'. Must be: dev, internal, prod"
+        echo "❌ Invalid environment '$ENV'. Must be: dev, uat, internal, prod"
         exit 1
         ;;
 esac
@@ -55,7 +55,7 @@ esac
 # ── Configuration ─────────────────────────────────────────────────────────────
 # Override these via environment variables or set them here per environment.
 
-APP="gcds"
+APP="cervantiq"
 REGION="${AWS_REGION:-us-west-2}"
 S3_BUCKET="${S3_BUCKET:-${APP}-frontend-app-${ENV}}"
 

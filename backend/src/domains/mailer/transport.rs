@@ -6,7 +6,7 @@
 
 use std::sync::Arc;
 
-use gcds_mailer_types::{EmailJob, build_email_body};
+use cervantiq_mailer_types::{EmailJob, build_email_body};
 
 /// Delivery mode — determines how emails are dispatched.
 #[derive(Debug, Clone, PartialEq)]

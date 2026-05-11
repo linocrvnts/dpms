@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# iam-api-execution — Least-privilege IAM role for the GCDS API Lambda.
+# iam-api-execution — Least-privilege IAM role for the Cervantiq API Lambda.
 #
 # The API Lambda is the main backend — it serves the GraphQL API, handles
 # file uploads via presigned URLs, manages patient records, and issues

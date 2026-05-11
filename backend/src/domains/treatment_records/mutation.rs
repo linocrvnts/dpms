@@ -16,19 +16,28 @@ pub struct TreatmentRecordMutation;
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
+/// Valid roles for treatment record staff entries.
+const VALID_STAFF_ROLES: &[&str] = &["primary", "assisting", "assistant", "assistant_2", "receptionist"];
+
 async fn save_dentists(
     tx: &mut sqlx::Transaction<'_, sqlx::Postgres>,
     record_id: Uuid,
-    dentists: &[super::model::TreatmentRecordDentistInput],
+    dentists: &[super::model::TreatmentRecordStaffInput],
 ) -> Result<(), AppError> {
-    sqlx::query!("DELETE FROM treatment_record_dentists WHERE record_id = $1", record_id)
+    sqlx::query!("DELETE FROM treatment_record_staff WHERE record_id = $1", record_id)
         .execute(&mut **tx).await.map_err(AppError::Database)?;
     for d in dentists {
         let role = d.role.as_deref().unwrap_or("primary");
+        if !VALID_STAFF_ROLES.contains(&role) {
+            return Err(AppError::BadRequest(format!(
+                "Invalid staff role '{}'. Valid roles: primary, assisting, assistant, assistant_2, receptionist.",
+                role
+            )));
+        }
         sqlx::query!(
-            "INSERT INTO treatment_record_dentists (record_id, user_id, dentist_name, role)
-             VALUES ($1,$2,$3,$4) ON CONFLICT (record_id, dentist_name) DO UPDATE SET role=$4",
-            record_id, d.user_id, d.dentist_name, role)
+            "INSERT INTO treatment_record_staff (record_id, user_id, staff_name, role)
+             VALUES ($1,$2,$3,$4) ON CONFLICT (record_id, staff_name) DO UPDATE SET role=$4",
+            record_id, d.user_id, d.staff_name, role)
             .execute(&mut **tx).await.map_err(AppError::Database)?;
     }
     Ok(())
@@ -46,14 +55,16 @@ async fn save_lines(
             .map(|s| serde_json::from_str(s).unwrap_or(serde_json::json!([])))
             .unwrap_or(serde_json::json!([]));
         let sort = l.sort_order.unwrap_or(i as i32);
+        let quantity = l.quantity.unwrap_or(1);
         sqlx::query!(
             "INSERT INTO treatment_record_lines
-             (id, record_id, tooth_numbers, treatment_id, procedure_name, amount_charged_cents, sort_order, plan_id, session_number)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)",
+             (id, record_id, tooth_numbers, treatment_id, procedure_name, amount_charged_cents, sort_order, plan_id, session_number, lab_fee_cents, quantity)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)",
             Uuid::new_v4(), record_id, tooth_json,
             l.treatment_id, l.procedure_name,
             l.amount_charged_cents, sort,
-            l.plan_id, l.session_number)
+            l.plan_id, l.session_number,
+            l.lab_fee_cents, quantity)
             .execute(&mut **tx).await.map_err(AppError::Database)?;
     }
     Ok(())
@@ -110,7 +121,7 @@ impl TreatmentRecordMutation {
                     uid
                 ).fetch_one(pool).await.map_err(AppError::Database).gql()?;
                 if !active {
-                    return Err(AppError::BadRequest(format!("Staff member {} is not active.", d.dentist_name)).extend());
+                    return Err(AppError::BadRequest(format!("Staff member {} is not active.", d.staff_name)).extend());
                 }
             }
         }
@@ -322,7 +333,7 @@ impl TreatmentRecordMutation {
                         uid
                     ).fetch_one(pool).await.map_err(AppError::Database).gql()?;
                     if !active {
-                        return Err(AppError::BadRequest(format!("Staff member {} is not active.", d.dentist_name)).extend());
+                        return Err(AppError::BadRequest(format!("Staff member {} is not active.", d.staff_name)).extend());
                     }
                 }
             }

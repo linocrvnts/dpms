@@ -81,7 +81,7 @@ async fn test_create_treatment_record_with_lines_and_dentists(pool: PgPool) {
     assert_eq!(line_count, 1);
 
     let dentist_count: i64 = sqlx::query_scalar!(
-        "SELECT COUNT(*) FROM treatment_record_dentists WHERE record_id = $1", record_id
+        "SELECT COUNT(*) FROM treatment_record_staff WHERE record_id = $1", record_id
     ).fetch_one(&pool).await.unwrap().unwrap_or(0);
     assert_eq!(dentist_count, 1);
 

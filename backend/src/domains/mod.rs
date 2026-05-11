@@ -1,6 +1,7 @@
 pub mod appointments;
 pub mod attendance;
 pub mod cash_register;
+pub mod commissions;
 pub mod audit;
 pub mod auth;
 pub mod billing;

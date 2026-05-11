@@ -1,7 +1,7 @@
 variable "app_name" {
   description = "Application short name used in resource naming."
   type        = string
-  default     = "gcds"
+  default     = "cervantiq"
 }
 
 variable "environment" {

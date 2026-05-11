@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────────────────────
-# GC Dental System — Database Bootstrap Script
+# Cervantiq — Database Bootstrap Script
 # ─────────────────────────────────────────────────────────────────────────────
 # Creates the PostgreSQL database and application user on a remote EC2 instance
 # via SSM Session Manager, then stores the connection string in SSM Parameter
@@ -26,7 +26,7 @@
 #   env               dev | uat | internal | prod
 #   ec2-instance-id   EC2 instance ID (e.g., i-0abc123def456789a)
 #   pg-endpoint       PostgreSQL host — private IP or RDS endpoint
-#                     (e.g., 10.0.1.50 or gcds-dev.xxxx.us-west-2.rds.amazonaws.com)
+#                     (e.g., 10.0.1.50 or cervantiq-dev.xxxx.us-west-2.rds.amazonaws.com)
 #
 # When PG runs on the same EC2 instance, the script automatically uses
 # `sudo -u postgres psql` (peer auth via Unix socket) for the bootstrap
@@ -38,17 +38,17 @@
 #   ./bootstrap-db.sh dev i-0abc123def456789a 10.0.1.50
 #
 #   # RDS endpoint — bootstrap and URL both use TCP
-#   ./bootstrap-db.sh internal i-0abc123def456789a gcds-internal.xxxx.us-west-2.rds.amazonaws.com
+#   ./bootstrap-db.sh internal i-0abc123def456789a cervantiq-internal.xxxx.us-west-2.rds.amazonaws.com
 #
-# The stored parameter path: /<env>/gcds/database-url
+# The stored parameter path: /<env>/cervantiq/database-url
 # ─────────────────────────────────────────────────────────────────────────────
 set -euo pipefail
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 
-APP="gcds"
-DB_NAME="gcds"
-DB_USER="gcds_app"
+APP="cervantiq"
+DB_NAME="cervantiq"
+DB_USER="cervantiq_app"
 PG_PORT=5432
 REGION="${AWS_REGION:-us-west-2}"
 
@@ -63,7 +63,7 @@ if [[ $# -lt 3 ]]; then
     echo ""
     echo "Examples:"
     echo "  ./bootstrap-db.sh dev i-0abc123def456789a 10.0.1.50"
-    echo "  ./bootstrap-db.sh internal i-0abc123def456789a gcds-internal.xxxx.us-west-2.rds.amazonaws.com"
+    echo "  ./bootstrap-db.sh internal i-0abc123def456789a cervantiq-internal.xxxx.us-west-2.rds.amazonaws.com"
     exit 1
 fi
 
@@ -231,7 +231,7 @@ COMMAND_ID=$(aws ssm send-command \
     --document-name "AWS-RunShellScript" \
     --parameters "{\"commands\":[$(echo "$REMOTE_SCRIPT" | jq -Rs .)]}" \
     --timeout-seconds 120 \
-    --comment "GCDS database bootstrap for ${ENV}" \
+    --comment "Cervantiq database bootstrap for ${ENV}" \
     --query "Command.CommandId" \
     --output text)
 

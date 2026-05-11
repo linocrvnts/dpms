@@ -3,7 +3,7 @@ use sqlx::PgPool;
 use uuid::Uuid;
 
 use super::model::{
-    TreatmentRecord, TreatmentRecordDentist, TreatmentRecordFilter,
+    TreatmentRecord, TreatmentRecordStaff, TreatmentRecordFilter,
     TreatmentRecordLine, TreatmentRecordPage, TreatmentRecordRow,
 };
 use crate::context::AppContext;
@@ -15,16 +15,16 @@ pub struct TreatmentRecordQuery;
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
-pub async fn load_dentists(pool: &PgPool, record_id: Uuid) -> Result<Vec<TreatmentRecordDentist>, AppError> {
+pub async fn load_dentists(pool: &PgPool, record_id: Uuid) -> Result<Vec<TreatmentRecordStaff>, AppError> {
     #[derive(sqlx::FromRow)]
-    struct Row { user_id: Option<Uuid>, dentist_name: String, role: String }
+    struct Row { user_id: Option<Uuid>, staff_name: String, role: String }
     let rows = sqlx::query_as_unchecked!(Row,
-        "SELECT user_id, dentist_name, role FROM treatment_record_dentists
+        "SELECT user_id, staff_name, role FROM treatment_record_staff
          WHERE record_id = $1
-         ORDER BY CASE role WHEN 'primary' THEN 0 ELSE 1 END, dentist_name", record_id)
+         ORDER BY CASE role WHEN 'primary' THEN 0 ELSE 1 END, staff_name", record_id)
         .fetch_all(pool).await.map_err(AppError::Database)?;
-    Ok(rows.into_iter().map(|r| TreatmentRecordDentist {
-        user_id: r.user_id, dentist_name: r.dentist_name, role: r.role,
+    Ok(rows.into_iter().map(|r| TreatmentRecordStaff {
+        user_id: r.user_id, staff_name: r.staff_name, role: r.role,
     }).collect())
 }
 
@@ -35,10 +35,12 @@ pub async fn load_lines(pool: &PgPool, record_id: Uuid) -> Result<Vec<TreatmentR
         treatment_id: Option<Uuid>, procedure_name: Option<String>,
         amount_charged_cents: i64, sort_order: i32,
         plan_id: Option<Uuid>, session_number: Option<i32>,
+        lab_fee_cents: Option<i64>, quantity: i32,
     }
     let rows = sqlx::query_as_unchecked!(Row,
         "SELECT id, record_id, tooth_numbers, treatment_id, procedure_name,
-                amount_charged_cents, sort_order, plan_id, session_number
+                amount_charged_cents, sort_order, plan_id, session_number,
+                lab_fee_cents, quantity
          FROM treatment_record_lines WHERE record_id = $1 ORDER BY sort_order", record_id)
         .fetch_all(pool).await.map_err(AppError::Database)?;
     Ok(rows.into_iter().map(|r| TreatmentRecordLine {
@@ -47,6 +49,7 @@ pub async fn load_lines(pool: &PgPool, record_id: Uuid) -> Result<Vec<TreatmentR
         treatment_id: r.treatment_id, procedure_name: r.procedure_name,
         amount_charged_cents: r.amount_charged_cents, sort_order: r.sort_order,
         plan_id: r.plan_id, session_number: r.session_number,
+        lab_fee_cents: r.lab_fee_cents, quantity: r.quantity,
     }).collect())
 }
 

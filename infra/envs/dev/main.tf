@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# GC Dental System — Dev Environment
+# Cervantiq — Dev Environment
 # ─────────────────────────────────────────────────────────────────────────────
 
 terraform {
@@ -21,8 +21,8 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project     = "gcds"
-      Environment = "dev"
+      Project     = local.app_name
+      Environment = local.environment
       ManagedBy   = "terraform"
     }
   }
@@ -35,11 +35,18 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project     = "gcds"
-      Environment = "dev"
+      Project     = local.app_name
+      Environment = local.environment
       ManagedBy   = "terraform"
     }
   }
+}
+
+# ── Locals ─────────────────────────────────────────────────────────────────────
+
+locals {
+  app_name    = "cervantiq"
+  environment = "dev"
 }
 
 # ── Data sources (used by IAM modules) ────────────────────────────────────────
@@ -47,13 +54,24 @@ provider "aws" {
 data "aws_caller_identity" "current" {}
 data "aws_region" "current" {}
 
+# Default VPC security group — used as a replacement target during destroy
+# so custom SGs can be deleted without waiting for Lambda ENI cleanup.
+data "aws_security_group" "vpc_default" {
+  vpc_id = var.vpc_id
+
+  filter {
+    name   = "group-name"
+    values = ["default"]
+  }
+}
+
 # ── Events Bucket ─────────────────────────────────────────────────────────────
 
 module "events_bucket" {
   source = "../../modules/s3-event-jobs"
 
-  bucket_name           = "gcds-event-jobs-storage-dev"
-  environment           = "dev"
+  bucket_name           = "${local.app_name}-event-jobs-storage-${local.environment}"
+  environment           = local.environment
   force_destroy         = true
   jobs_retention_days   = 3
   failed_retention_days = 30
@@ -68,7 +86,7 @@ module "events_bucket" {
 module "mailer_role" {
   source = "../../modules/iam-email-dispatch-execution"
 
-  environment = "dev"
+  environment = local.environment
 }
 
 # ── Public Assets Bucket ──────────────────────────────────────────────────────
@@ -76,8 +94,8 @@ module "mailer_role" {
 module "public_assets_bucket" {
   source = "../../modules/s3-public-assets"
 
-  bucket_name        = "gcds-public-assets-storage-dev"
-  environment        = "dev"
+  bucket_name        = "${local.app_name}-public-assets-storage-${local.environment}"
+  environment        = local.environment
   force_destroy      = true
   skip_bucket_policy = true # CloudFront module manages the bucket policy
 
@@ -110,8 +128,8 @@ module "public_assets_cdn" {
 module "frontend_app_bucket" {
   source = "../../modules/s3-frontend-app"
 
-  bucket_name        = "gcds-frontend-app-dev"
-  environment        = "dev"
+  bucket_name        = "${local.app_name}-frontend-app-${local.environment}"
+  environment        = local.environment
   force_destroy      = true
   skip_bucket_policy = true # CloudFront module manages the bucket policy
 }
@@ -139,8 +157,8 @@ module "frontend_app_cdn" {
 module "patient_files_bucket" {
   source = "../../modules/s3-patient-records"
 
-  bucket_name        = "gcds-patient-records-storage-dev"
-  environment        = "dev"
+  bucket_name        = "${local.app_name}-patient-records-storage-${local.environment}"
+  environment        = local.environment
   force_destroy      = true
   skip_bucket_policy = true # CloudFront module manages the bucket policy
 
@@ -176,7 +194,7 @@ module "patient_assets_cdn" {
 module "api_sg" {
   source = "../../modules/sg-api-lambda"
 
-  environment = "dev"
+  environment = local.environment
   vpc_id      = var.vpc_id
 }
 
@@ -186,7 +204,7 @@ module "api_sg" {
 # If the role already exists (created by deploy.sh), import before first apply:
 #   terraform -chdir=infra/envs/dev import \
 #     module.api_role.aws_iam_role.api \
-#     gcds-api-execution-role-dev
+#     ${local.app_name}-api-execution-role-${local.environment}
 
 module "api_role" {
   source = "../../modules/iam-api-execution"
@@ -208,7 +226,7 @@ module "api_role" {
 # Import existing function before first apply (if created by deploy.sh):
 #   terraform -chdir=infra/envs/dev import \
 #     module.api_lambda.aws_lambda_function.api \
-#     gcds-api-dev
+#     ${local.app_name}-api-${local.environment}
 
 module "api_lambda" {
   source = "../../modules/lambda-api"
@@ -217,6 +235,8 @@ module "api_lambda" {
   iam_role_arn       = module.api_role.role_arn
   subnet_ids         = var.subnet_ids
   security_group_ids = [module.api_sg.security_group_id]
+
+  replacement_security_group_ids = [data.aws_security_group.vpc_default.id]
 }
 
 # ── Patient Assets Lambda (no VPC) ────────────────────────────────────────────
@@ -230,22 +250,22 @@ module "patient_assets_role" {
   source = "../../modules/iam-patient-assets-execution"
 
   environment                  = "dev"
-  patient_assets_ssm_param_arn = "arn:aws:ssm:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:parameter/dev/gcds/cloudfront/patient-assets/private-key"
-  jwt_secret_ssm_param_arn     = "arn:aws:ssm:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:parameter/dev/gcds/auth/jwt-secret"
+  patient_assets_ssm_param_arn = "arn:aws:ssm:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:parameter/${local.environment}/${local.app_name}/cloudfront/patient-assets/private-key"
+  jwt_secret_ssm_param_arn     = "arn:aws:ssm:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:parameter/${local.environment}/${local.app_name}/auth/jwt-secret"
 }
 
 module "patient_assets_lambda" {
   source = "../../modules/lambda-patient-assets"
 
-  environment       = "dev"
+  environment       = local.environment
   iam_role_arn      = module.patient_assets_role.role_arn
   function_zip_path = "${path.module}/../../functions/patient-assets-cookie-signer/dist/function.zip"
 
   # Application environment variables
-  jwt_secret_ssm_param              = "/dev/gcds/auth/jwt-secret"
+  jwt_secret_ssm_param              = "/${local.environment}/${local.app_name}/auth/jwt-secret"
   patient_assets_domain             = var.patient_assets_domain_name
   patient_assets_key_pair_id        = module.patient_assets_cdn.public_key_id
-  patient_assets_private_key_param  = "/dev/gcds/cloudfront/patient-assets/private-key"
+  patient_assets_private_key_param  = "/${local.environment}/${local.app_name}/cloudfront/patient-assets/private-key"
   patient_assets_cookie_ttl_seconds = 900
   patient_assets_cookie_domain      = ".gcdentalcare.ph"
   cors_origin                       = "https://dev.gcdentalcare.ph"
@@ -257,17 +277,17 @@ module "patient_assets_lambda" {
 # Import existing function before first apply:
 #   terraform -chdir=infra/envs/dev import \
 #     module.mailer_lambda.aws_lambda_function.mailer \
-#     gcds-email-dispatch-dev
+#     ${local.app_name}-email-dispatch-${local.environment}
 
 module "mailer_lambda" {
   source = "../../modules/lambda-email-dispatch"
 
-  environment       = "dev"
+  environment       = local.environment
   iam_role_arn      = module.mailer_role.role_arn
   events_bucket_id  = module.events_bucket.bucket_id
   events_bucket_arn = module.events_bucket.bucket_arn
   ses_from_email    = "noreply@gcdentalcare.ph"
-  ses_from_name     = "GC Dental System"
+  ses_from_name     = "Cervantiq"
   ses_region        = var.aws_region
 }
 
@@ -307,7 +327,7 @@ module "thumbnail_lambda" {
 module "api_gateway" {
   source = "../../modules/apigateway-http"
 
-  environment = "dev"
+  environment = local.environment
 
   lambda_function_name = module.api_lambda.function_name
   lambda_invoke_arn    = module.api_lambda.invoke_arn

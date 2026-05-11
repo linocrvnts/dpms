@@ -1,6 +1,6 @@
 #!/bin/bash
 # ─────────────────────────────────────────────────────────────────────────────
-# GC Dental System Backend — Database Seeder
+# Cervantiq Backend — Database Seeder
 #
 # Thin wrapper around `cargo run --bin seed`. All real logic is in Rust.
 # This script handles .env loading, environment validation, and passes

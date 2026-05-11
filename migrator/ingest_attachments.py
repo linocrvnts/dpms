@@ -1,5 +1,5 @@
 """
-ingest_attachments.py — Migrate patient attachments from attachments.csv into GC Dental System.
+ingest_attachments.py — Migrate patient attachments from attachments.csv into Cervantiq.
 
 Reads attachments.csv, resolves slugs to patient UUIDs via slug_map.json,
 downloads each file from its HTTPS URL, uploads it to S3 via boto3, then
@@ -14,7 +14,7 @@ Usage:
     python3 ingest_attachments.py \
         --csv attachments.csv \
         --slug-map slug_map.json \
-        --bucket gcds-patient-records-storage-dev \
+        --bucket cervantiq-patient-records-storage-dev \
         --api-url http://localhost:8080/graphql \
         --email owner@clinic.local \
         --password 'ChangeMe123!'
@@ -262,7 +262,7 @@ def parse_pipe_delimited(value):
 # ── Main ───────────────────────────────────────────────────────────────────────
 
 def main():
-    parser = argparse.ArgumentParser(description="Ingest attachments.csv into GC Dental System")
+    parser = argparse.ArgumentParser(description="Ingest attachments.csv into Cervantiq")
     parser.add_argument("--csv", default="attachments.csv", help="Path to attachments.csv")
     parser.add_argument("--slug-map", default="slug_map.json", help="Path to slug→patient_id mapping")
     parser.add_argument("--api-url", default="http://localhost:8080/graphql", help="GraphQL endpoint")

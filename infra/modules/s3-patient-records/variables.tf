@@ -1,11 +1,6 @@
 variable "bucket_name" {
-  description = "S3 bucket name. Must follow gcds-patient-records-storage-<env> pattern."
+  description = "S3 bucket name for patient records storage."
   type        = string
-
-  validation {
-    condition     = can(regex("^gcds-patient-records-storage-(dev|uat|internal|prod)$", var.bucket_name))
-    error_message = "bucket_name must match gcds-patient-records-storage-<dev|uat|internal|prod>."
-  }
 }
 
 variable "environment" {

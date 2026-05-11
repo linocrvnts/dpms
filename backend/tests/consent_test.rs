@@ -434,8 +434,8 @@ const SIGN_CONSENT_MUTATION: &str = r#"
 /// Helper: create a template with all three statement types.
 /// Returns (template_id, initials_stmt_id, informational_stmt_id, closing_stmt_id).
 async fn create_mixed_template(
-    schema: &gcds_backend::schema::AppSchema,
-    ctx: &gcds_backend::context::AppContext,
+    schema: &cervantiq_backend::schema::AppSchema,
+    ctx: &cervantiq_backend::context::AppContext,
 ) -> (String, String, String, String) {
     let vars = Variables::from_json(json!({
         "input": {

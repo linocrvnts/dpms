@@ -2,7 +2,7 @@
 
 ## Project Context
 
-GC Dental System — dental clinic management for Philippine practices. See `.kiro/steering/project.md` for full orientation (stack, domains, commands, business rules).
+Cervantiq — dental clinic management for Philippine practices. See `.kiro/steering/project.md` for full orientation (stack, domains, commands, business rules).
 
 ## Steering Files
 

@@ -1,5 +1,5 @@
 [package]
-name = "gcds-mailer"
+name = "cervantiq-mailer"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
@@ -9,7 +9,7 @@ name = "mailer"
 path = "src/main.rs"
 
 [dependencies]
-gcds-mailer-types = { path = "../mailer-types" }
+cervantiq-mailer-types = { path = "../mailer-types" }
 
 # Lambda runtime
 lambda_runtime = "0.13"

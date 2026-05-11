@@ -1,11 +1,6 @@
 variable "bucket_name" {
-  description = "S3 bucket name. Must follow gcds-public-assets-storage-<env> pattern."
+  description = "S3 bucket name for public assets storage."
   type        = string
-
-  validation {
-    condition     = can(regex("^gcds-public-assets-storage-(dev|uat|internal|prod)$", var.bucket_name))
-    error_message = "bucket_name must match gcds-public-assets-storage-<dev|uat|internal|prod>."
-  }
 }
 
 variable "environment" {

@@ -1,4 +1,4 @@
-# Engineering Standards (GC Dental System)
+# Engineering Standards (Cervantiq)
 
 ## 1. General Principles
 
@@ -33,9 +33,9 @@ Format: <app>-<service>-<env>
 
 Examples:
 
-* gcds-api-dev
-* gcds-mailer-internal
-* gcds-events-uat
+* cervantiq-api-dev
+* cervantiq-mailer-internal
+* cervantiq-events-uat
 
 Rules:
 
@@ -96,10 +96,10 @@ This project is AWS-based and the team is AWS-fluent. Module names use AWS servi
 
 We use one async jobs bucket per environment:
 
-* `gcds-async-jobs-dev`
-* `gcds-async-jobs-uat`
-* `gcds-async-jobs-internal`
-* `gcds-async-jobs-prod`
+* `cervantiq-async-jobs-dev`
+* `cervantiq-async-jobs-uat`
+* `cervantiq-async-jobs-internal`
+* `cervantiq-async-jobs-prod`
 
 Structure:
 

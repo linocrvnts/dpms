@@ -18,14 +18,14 @@
 //! ## Deployment
 //!
 //! ```bash
-//! cargo lambda build --release --arm64 -p gcds-mailer
+//! cargo lambda build --release --arm64 -p cervantiq-mailer
 //! ```
 
 use lambda_runtime::{run, service_fn, Error, LambdaEvent};
 use serde_json::Value;
 use tracing::{info, warn, error};
 
-use gcds_mailer_types::{EmailJob, build_email_body};
+use cervantiq_mailer_types::{EmailJob, build_email_body};
 
 #[tokio::main]
 async fn main() -> Result<(), Error> {
@@ -44,7 +44,7 @@ async fn main() -> Result<(), Error> {
     let ses_from_email = std::env::var("SES_FROM_EMAIL")
         .unwrap_or_default();
     let ses_from_name = std::env::var("SES_FROM_NAME")
-        .unwrap_or_else(|_| std::env::var("APP_NAME").unwrap_or_else(|_| "GC Dental System".into()));
+        .unwrap_or_else(|_| std::env::var("APP_NAME").unwrap_or_else(|_| "Cervantiq".into()));
     let ses_region = std::env::var("SES_REGION")
         .unwrap_or_else(|_| std::env::var("AWS_REGION").unwrap_or_else(|_| "us-west-2".into()));
     let s3_bucket = std::env::var("EVENTS_BUCKET")

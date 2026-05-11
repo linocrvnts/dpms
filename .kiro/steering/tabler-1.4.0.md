@@ -4,7 +4,7 @@ inclusion: manual
 
 # Tabler 1.4.0 Standards
 
-Tabler-specific implementation patterns for the GC Dental System. Reference source: `tabler-core-1.4.0/`. For general UI rules and shared component conventions, see `#ui-standards.md`.
+Tabler-specific implementation patterns for the Cervantiq. Reference source: `tabler-core-1.4.0/`. For general UI rules and shared component conventions, see `#ui-standards.md`.
 
 ---
 

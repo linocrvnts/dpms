@@ -174,9 +174,9 @@
                       </span>
                     </td>
                     <td>
-                      <button class="btn btn-sm btn-ghost-secondary" @click="openEditBranch(branch)"
+                      <button class="btn btn-sm btn-action" @click="openEditBranch(branch)"
                               aria-label="Edit branch">
-                        <i class="ti ti-edit"></i>
+                        <i class="icon ti ti-edit"></i>
                       </button>
                     </td>
                   </tr>
@@ -184,6 +184,11 @@
               </table>
             </div>
 
+          </template>
+
+          <!-- ── Commission Rules ──────────────────────────────────────── -->
+          <template v-else-if="activeTab === 'commissions'">
+            <CommissionRulesTab />
           </template>
 
           <!-- ── Compliance (DPA) ──────────────────────────────────────── -->
@@ -287,6 +292,7 @@
                         :initials="auth.user?.initials ?? 'U'"
                         size="xl"
                         @uploaded="onAvatarUploaded"
+                        @error="msg => accountError = msg"
                       />
                     </div>
                     <div class="col-auto">
@@ -843,6 +849,7 @@ import {
 import AppModal from '@/components/ui/AppModal.vue'
 import PageHeader from '@/components/ui/PageHeader.vue'
 import AvatarUpload from '@/components/ui/AvatarUpload.vue'
+import CommissionRulesTab from '@/components/settings/CommissionRulesTab.vue'
 
 const route    = useRoute()
 const router   = useRouter()
@@ -899,6 +906,7 @@ const tabs = computed(() => [
   { id: 'notifications', label: 'Notifications',      icon: 'bell'              },
   { id: 'hours',         label: 'Working Hours',      icon: 'clock'             },
   ...(isAdmin.value ? [{ id: 'daily-rates', label: 'Staff Daily Rates', icon: 'cash' }] : []),
+  ...(isAdmin.value ? [{ id: 'commissions', label: 'Commission Rules', icon: 'percentage' }] : []),
   ...(isAdmin.value ? [{ id: 'compliance', label: 'Compliance', icon: 'shield-check' }] : []),
   { id: 'account',       label: 'Account',            icon: 'user'              },
   { id: 'security',      label: 'Security',           icon: 'lock'              },
@@ -1180,8 +1188,6 @@ const joinedAt = computed(() => {
   return new Date(d).toLocaleDateString('en-PH', { year: 'numeric', month: 'long' })
 })
 
-const avatarPreview = ref(auth.user?.avatarUrl ?? null)
-const avatarError   = ref('')
 
 async function onAvatarUploaded(key) {
   try {

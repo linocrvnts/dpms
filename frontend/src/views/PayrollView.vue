@@ -26,6 +26,20 @@
         <!-- Period filter -->
         <div class="card-body py-3">
           <div class="d-flex flex-wrap gap-2 align-items-center">
+            <!-- Payroll type toggle (only on payroll tab) -->
+            <div v-if="activeTab === 'payroll'" class="btn-group me-2" role="group" aria-label="Payroll type">
+              <button type="button" class="btn btn-sm"
+                      :class="payrollType === 'dentist' ? 'btn-primary' : 'btn-ghost-secondary'"
+                      @click="payrollType = 'dentist'">
+                Dentist Payroll
+              </button>
+              <button type="button" class="btn btn-sm"
+                      :class="payrollType === 'staff' ? 'btn-primary' : 'btn-ghost-secondary'"
+                      @click="payrollType = 'staff'">
+                Staff Payroll
+              </button>
+            </div>
+
             <select class="form-select w-auto" v-model="selectedYear" aria-label="Year">
               <option v-for="y in yearOptions" :key="y" :value="y">{{ y }}</option>
             </select>
@@ -34,8 +48,9 @@
             </select>
             <select v-if="activeTab === 'payroll'" class="form-select w-auto"
                     v-model="selectedHalf" aria-label="Pay period">
-              <option value="1">1st – 15th</option>
-              <option value="2">16th – End</option>
+              <option v-for="opt in periodOptions" :key="opt.value" :value="opt.value">
+                {{ opt.label }}
+              </option>
             </select>
             <button class="btn btn-primary" @click="loadReport" :disabled="store.loading">
               <span v-if="store.loading" class="spinner-border spinner-border-sm me-2" role="status"></span>
@@ -164,20 +179,31 @@
 
         <!-- KPI totals -->
         <div v-if="store.payroll" class="row row-deck row-cards mb-4">
-          <div class="col-sm-6 col-lg-6">
+          <div class="col-sm-6 col-lg-4">
             <div class="card">
               <div class="card-body">
-                <div class="subheader">Total base salary</div>
+                <div class="subheader">Total Base Salary</div>
                 <div class="d-flex align-items-baseline">
                   <div class="h1 mb-0 me-2">{{ fmt(store.payroll.totalBaseSalaryCents) }}</div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="col-sm-6 col-lg-6">
+          <div class="col-sm-6 col-lg-4">
             <div class="card">
               <div class="card-body">
-                <div class="subheader">Total payroll</div>
+                <div class="subheader">Total Commissions</div>
+                <div class="d-flex align-items-baseline">
+                  <div class="h1 mb-0 me-2 text-green">{{ fmt(store.payroll.totalCommissionCents) }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-4">
+            <div class="card">
+              <div class="card-body">
+                <div class="subheader">Total Payroll</div>
+                <div class="small text-secondary mb-1">Base + Commission</div>
                 <div class="d-flex align-items-baseline">
                   <div class="h1 mb-0 me-2 text-primary">{{ fmt(store.payroll.totalPayrollCents) }}</div>
                 </div>
@@ -217,6 +243,7 @@
                   <th class="text-end" title="Payable Days = Present + Half Days (0.5) + Paid Leave">Payable Days</th>
                   <th class="text-end">Daily rate</th>
                   <th class="text-end">Base salary</th>
+                  <th class="text-end">Commission</th>
                   <th class="text-end">Total pay</th>
                 </tr>
               </thead>
@@ -232,10 +259,19 @@
                   <td class="text-end fw-medium" title="Payable Days = Present + Half Days (0.5) + Paid Leave">{{ e.payableDays }}</td>
                   <td class="text-end">{{ fmt(e.dailyRateCents) }}</td>
                   <td class="text-end">{{ fmt(e.baseSalaryCents) }}</td>
+                  <td class="text-end">
+                    <a v-if="e.commissionCents"
+                       href="#"
+                       class="text-decoration-none commission-link"
+                       @click.prevent="openCommissionBreakdown(e)">
+                      {{ fmt(e.commissionCents) }}
+                    </a>
+                    <span v-else class="text-secondary">—</span>
+                  </td>
                   <td class="text-end fw-semibold">{{ fmt(e.totalPayCents) }}</td>
                 </tr>
                 <tr v-if="store.payroll.entries.length === 0">
-                  <td colspan="9" class="text-center text-secondary py-5">
+                  <td colspan="10" class="text-center text-secondary py-5">
                     No payroll data for this period.
                   </td>
                 </tr>
@@ -244,6 +280,7 @@
                 <tr class="fw-bold">
                   <td colspan="7">Total</td>
                   <td class="text-end">{{ fmt(store.payroll.totalBaseSalaryCents) }}</td>
+                  <td class="text-end">{{ fmt(store.payroll.totalCommissionCents) }}</td>
                   <td class="text-end">{{ fmt(store.payroll.totalPayrollCents) }}</td>
                 </tr>
               </tfoot>
@@ -254,17 +291,30 @@
 
     </div>
   </div>
+
+  <!-- Commission Breakdown Modal -->
+  <CommissionBreakdownModal
+    v-model="showBreakdownModal"
+    :user-id="selectedCommissionUserId"
+    :date-from="selectedCommissionPeriod?.from"
+    :date-to="selectedCommissionPeriod?.to"
+    :staff-name="selectedCommissionStaffName"
+  />
 </template>
 
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { usePayrollStore } from '@/stores/payroll'
 import PageHeader from '@/components/ui/PageHeader.vue'
+import CommissionBreakdownModal from '@/components/payroll/CommissionBreakdownModal.vue'
 
 const store = usePayrollStore()
 
 // ── Tab ───────────────────────────────────────────────────────────────────────
 const activeTab = ref('daily')
+
+// ── Payroll type toggle (Task 44) ─────────────────────────────────────────────
+const payrollType = ref('dentist')
 
 // ── Period ────────────────────────────────────────────────────────────────────
 const MONTHS = [
@@ -275,17 +325,37 @@ const MONTHS = [
 const now           = new Date()
 const selectedYear  = ref(now.getFullYear())
 const selectedMonth = ref(now.getMonth() + 1)
-const selectedHalf  = ref(now.getDate() <= 15 ? '1' : '2')
+const selectedHalf  = ref('1')
 
 const yearOptions = computed(() => {
   const y = now.getFullYear()
   return [y, y - 1, y - 2]
 })
 
+// ── Period options based on payroll type (Task 45) ────────────────────────────
+const periodOptions = computed(() => {
+  if (payrollType.value === 'dentist') {
+    return [
+      { value: '1', label: '5th – 19th' },
+      { value: '2', label: '20th – 4th' },
+    ]
+  }
+  return [
+    { value: '1', label: '1st – 15th' },
+    { value: '2', label: '16th – End' },
+  ]
+})
+
+// Reset selectedHalf when payroll type changes
+watch(payrollType, () => {
+  selectedHalf.value = '1'
+})
+
 const periodLabel = computed(() => {
   const monthName = MONTHS[selectedMonth.value - 1]
   if (activeTab.value === 'payroll') {
-    const half = selectedHalf.value === '1' ? '1st – 15th' : '16th – End'
+    const opt = periodOptions.value.find(o => o.value === selectedHalf.value)
+    const half = opt ? opt.label : ''
     return `${monthName} ${selectedYear.value} (${half})`
   }
   return `${monthName} ${selectedYear.value}`
@@ -296,16 +366,35 @@ function periodDates() {
   const m = selectedMonth.value
 
   if (activeTab.value === 'payroll') {
-    if (selectedHalf.value === '1') {
-      return {
-        from: `${y}-${String(m).padStart(2, '0')}-01`,
-        to:   `${y}-${String(m).padStart(2, '0')}-15`,
+    if (payrollType.value === 'dentist') {
+      // Dentist periods: 5th–19th, 20th–4th (next month)
+      if (selectedHalf.value === '1') {
+        return {
+          from: `${y}-${String(m).padStart(2, '0')}-05`,
+          to:   `${y}-${String(m).padStart(2, '0')}-19`,
+        }
+      } else {
+        // 20th of current month to 4th of next month
+        const nextMonth = m === 12 ? 1 : m + 1
+        const nextYear = m === 12 ? y + 1 : y
+        return {
+          from: `${y}-${String(m).padStart(2, '0')}-20`,
+          to:   `${nextYear}-${String(nextMonth).padStart(2, '0')}-04`,
+        }
       }
     } else {
-      const lastDay = new Date(y, m, 0).getDate()
-      return {
-        from: `${y}-${String(m).padStart(2, '0')}-16`,
-        to:   `${y}-${String(m).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`,
+      // Staff periods: 1st–15th, 16th–End
+      if (selectedHalf.value === '1') {
+        return {
+          from: `${y}-${String(m).padStart(2, '0')}-01`,
+          to:   `${y}-${String(m).padStart(2, '0')}-15`,
+        }
+      } else {
+        const lastDay = new Date(y, m, 0).getDate()
+        return {
+          from: `${y}-${String(m).padStart(2, '0')}-16`,
+          to:   `${y}-${String(m).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`,
+        }
       }
     }
   }
@@ -332,6 +421,20 @@ const dailyTotals = computed(() => {
     net:               s.reduce((a, d) => a + d.netCashCents, 0),
   }
 })
+
+// ── Commission breakdown (Task 49) ───────────────────────────────────────────
+const showBreakdownModal = ref(false)
+const selectedCommissionUserId = ref(null)
+const selectedCommissionPeriod = ref(null)
+const selectedCommissionStaffName = ref('')
+
+function openCommissionBreakdown(entry) {
+  const { from, to } = periodDates()
+  selectedCommissionUserId.value = entry.userId
+  selectedCommissionPeriod.value = { from, to }
+  selectedCommissionStaffName.value = entry.staffName
+  showBreakdownModal.value = true
+}
 
 // ── Load ──────────────────────────────────────────────────────────────────────
 async function loadReport() {
@@ -362,3 +465,13 @@ function formatDate(d) {
 
 onMounted(() => loadReport())
 </script>
+
+<style scoped>
+.commission-link {
+  cursor: pointer;
+  color: inherit;
+}
+.commission-link:hover {
+  text-decoration: underline !important;
+}
+</style>

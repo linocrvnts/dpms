@@ -1,0 +1,104 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, treatment_id, category, procedure_match, clinical_role,\n                  rate_type, rate_value, per_unit_type, threshold_cents,\n                  threshold_scope, formula, is_active, notes, created_at, updated_at\n           FROM commission_rules\n           WHERE is_active = TRUE\n           ORDER BY created_at ASC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "treatment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "category",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "procedure_match",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "clinical_role",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "rate_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "rate_value",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "per_unit_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "threshold_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "threshold_scope",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "formula",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "is_active",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 12,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 14,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "4b9fe8b5c064bb4812772534c515e3fba24384715afdb5d9f9f243b824465b4a"
+}

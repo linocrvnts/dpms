@@ -20,7 +20,7 @@ Usage:
 Environment (.env):
     STAGING_DATABASE_URL=postgres://...
     TARGET_DATABASE_URL=postgres://...
-    PATIENT_FILES_BUCKET=gcds-patient-records-storage-dev
+    PATIENT_FILES_BUCKET=cervantiq-patient-records-storage-dev
     S3_REGION=us-west-2
 """
 

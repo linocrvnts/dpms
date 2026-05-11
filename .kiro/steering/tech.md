@@ -82,8 +82,8 @@ Defines HOW technologies are used: versions, practices, and constraints. For WHE
 
 - **Environment parameter**: All deploy scripts require an explicit environment (`./deploy.sh dev`). Never default to production. Validate against `dev|uat|internal|prod`. Production environments require confirmation prompts.
 - **Env files**: Deploy scripts load `.env.<env>` and fail if the file is missing.
-- **Lambda naming**: `gcds-api-<env>` (API), `gcds-mailer-<env>` (Mailer).
-- **Events bucket**: One per environment (`gcds-events-<env>`). Mailer uses prefixes (`mailer/jobs/`, `mailer/failed/`), not separate buckets.
+- **Lambda naming**: `cervantiq-api-<env>` (API), `cervantiq-mailer-<env>` (Mailer).
+- **Events bucket**: One per environment (`cervantiq-events-<env>`). Mailer uses prefixes (`mailer/jobs/`, `mailer/failed/`), not separate buckets.
 - **Build**: `SQLX_OFFLINE=true cargo lambda build --release --arm64 --no-default-features --bin <binary>` — no database connection required at build time.
 
 ## Configuration Architecture

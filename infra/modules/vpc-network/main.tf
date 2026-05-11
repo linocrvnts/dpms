@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# vpc-network — VPC, subnets, VPC endpoints, and flow logs for GCDS.
+# vpc-network — VPC, subnets, VPC endpoints, and flow logs for Cervantiq.
 #
 # Creates the foundational network for the dental system:
 #   - VPC with DNS support and hostnames enabled

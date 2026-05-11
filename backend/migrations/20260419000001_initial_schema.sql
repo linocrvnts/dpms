@@ -822,6 +822,8 @@ CREATE TABLE treatment_record_lines (
     -- Denormalized name survives treatment rename
     procedure_name       TEXT,
     amount_charged_cents BIGINT  NOT NULL DEFAULT 0,
+    lab_fee_cents        BIGINT,
+    quantity             INT     NOT NULL DEFAULT 1,
     sort_order           INT     NOT NULL DEFAULT 0,
     -- Treatment plan linkage (multi-session treatments)
     plan_id              UUID    REFERENCES treatment_plans (id) ON DELETE SET NULL,
@@ -832,18 +834,98 @@ CREATE TABLE treatment_record_lines (
 CREATE INDEX idx_tr_lines_record ON treatment_record_lines (record_id);
 CREATE INDEX idx_tr_lines_plan   ON treatment_record_lines (plan_id);
 
--- Junction table: multiple dentists per treatment record
-CREATE TABLE treatment_record_dentists (
+-- Junction table: multiple staff per treatment record
+CREATE TABLE treatment_record_staff (
     record_id    UUID NOT NULL REFERENCES treatment_records (id) ON DELETE CASCADE,
     user_id      UUID REFERENCES users (id) ON DELETE SET NULL,
     -- Denormalized name survives user deletion
-    dentist_name TEXT NOT NULL,
+    staff_name   TEXT NOT NULL,
     role         TEXT NOT NULL DEFAULT 'primary', -- 'primary' | 'assisting'
-    PRIMARY KEY (record_id, dentist_name)
+    PRIMARY KEY (record_id, staff_name),
+    CONSTRAINT chk_staff_clinical_role CHECK (role IN ('primary', 'assisting'))
 );
 
-CREATE INDEX idx_tr_dentists_record ON treatment_record_dentists (record_id);
-CREATE INDEX idx_tr_dentists_user   ON treatment_record_dentists (user_id);
+CREATE INDEX idx_tr_staff_record ON treatment_record_staff (record_id);
+CREATE INDEX idx_tr_staff_user   ON treatment_record_staff (user_id);
+
+-- ── Commission rules ──────────────────────────────────────────────────────────
+-- Configurable per-procedure commission rates for staff roles.
+
+CREATE TABLE commission_rules (
+    id               UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
+    treatment_id     UUID        REFERENCES treatments (id) ON DELETE SET NULL,
+    category         TEXT,
+    procedure_match  TEXT,
+    clinical_role    TEXT        NOT NULL,  -- primary, assisting, assistant, assistant_2, receptionist
+    rate_type        TEXT        NOT NULL,  -- 'percent' or 'fixed'
+    rate_value       BIGINT      NOT NULL,  -- Cents (fixed) or basis points (percent: 3000 = 30%)
+    per_unit_type    TEXT        NOT NULL DEFAULT 'procedure',  -- procedure, surface, canal, tooth, arch, unit
+    threshold_cents  BIGINT,
+    threshold_scope  TEXT,       -- 'line' or 'record'
+    formula          TEXT,       -- 'standard' (default) or 'denture'
+    is_active        BOOLEAN     NOT NULL DEFAULT TRUE,
+    notes            TEXT,
+    created_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT chk_clinical_role CHECK (clinical_role IN ('primary', 'assisting', 'assistant', 'assistant_2', 'receptionist')),
+    CONSTRAINT chk_rate_type CHECK (rate_type IN ('percent', 'fixed')),
+    CONSTRAINT chk_per_unit_type CHECK (per_unit_type IN ('procedure', 'surface', 'canal', 'tooth', 'arch', 'unit')),
+    CONSTRAINT chk_threshold_scope CHECK (threshold_scope IS NULL OR threshold_scope IN ('line', 'record')),
+    CONSTRAINT chk_formula CHECK (formula IS NULL OR formula IN ('standard', 'denture'))
+);
+
+CREATE INDEX idx_commission_rules_treatment_id ON commission_rules (treatment_id) WHERE treatment_id IS NOT NULL;
+CREATE INDEX idx_commission_rules_category ON commission_rules (category) WHERE category IS NOT NULL;
+CREATE INDEX idx_commission_rules_is_active ON commission_rules (is_active);
+CREATE INDEX idx_commission_rules_clinical_role ON commission_rules (clinical_role);
+
+CREATE TRIGGER trg_commission_rules_updated_at
+    BEFORE UPDATE ON commission_rules
+    FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+
+-- ── Commission ledger ─────────────────────────────────────────────────────────
+-- Tracks earned, overridden, and voided commissions per staff member.
+
+CREATE TABLE commission_ledger (
+    id                      UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id                 UUID        NOT NULL REFERENCES users (id),
+    clinical_role           TEXT        NOT NULL,
+    treatment_record_id     UUID        NOT NULL REFERENCES treatment_records (id),
+    treatment_record_line_id UUID       REFERENCES treatment_record_lines (id),
+    invoice_id              UUID        NOT NULL REFERENCES invoices (id),
+    rule_id                 UUID        REFERENCES commission_rules (id),
+    rule_snapshot           JSONB       NOT NULL,
+    computed_amount_cents   BIGINT      NOT NULL,
+    override_amount_cents   BIGINT,
+    final_amount_cents      BIGINT      NOT NULL,
+    computation_details     JSONB,
+    status                  TEXT        NOT NULL DEFAULT 'earned',
+    earned_at               TIMESTAMPTZ NOT NULL,
+    voided_at               TIMESTAMPTZ,
+    voided_reason           TEXT,
+    overridden_by           UUID        REFERENCES users (id),
+    overridden_at           TIMESTAMPTZ,
+    override_reason         TEXT,
+    created_at              TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at              TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    CONSTRAINT chk_commission_status CHECK (status IN ('earned', 'overridden', 'voided')),
+    CONSTRAINT chk_commission_clinical_role CHECK (clinical_role IN ('primary', 'assisting', 'assistant', 'assistant_2', 'receptionist'))
+);
+
+CREATE UNIQUE INDEX idx_commission_ledger_unique_entry
+    ON commission_ledger (user_id, treatment_record_line_id, clinical_role)
+    WHERE status != 'voided';
+
+CREATE INDEX idx_commission_ledger_user_id ON commission_ledger (user_id);
+CREATE INDEX idx_commission_ledger_user_earned ON commission_ledger (user_id, earned_at);
+CREATE INDEX idx_commission_ledger_invoice_id ON commission_ledger (invoice_id);
+CREATE INDEX idx_commission_ledger_treatment_record_id ON commission_ledger (treatment_record_id);
+CREATE INDEX idx_commission_ledger_status ON commission_ledger (status);
+CREATE INDEX idx_commission_ledger_earned_at ON commission_ledger (earned_at);
+
+CREATE TRIGGER trg_commission_ledger_updated_at
+    BEFORE UPDATE ON commission_ledger
+    FOR EACH ROW EXECUTE FUNCTION set_updated_at();
 
 -- ── Inventory ─────────────────────────────────────────────────────────────────
 -- branch_id: NULL means the item is in the warehouse (central stock).

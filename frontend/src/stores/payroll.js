@@ -19,11 +19,11 @@ const PAYROLL_SUMMARY_QUERY = `
   query PayrollSummary($dateFrom: NaiveDate!, $dateTo: NaiveDate!) {
     payrollSummary(dateFrom: $dateFrom, dateTo: $dateTo) {
       periodFrom periodTo
-      totalBaseSalaryCents totalPayrollCents
+      totalBaseSalaryCents totalCommissionCents totalPayrollCents
       entries {
         userId staffName role
         daysWorked daysAbsent daysPaidLeave daysUnpaidLeave payableDays
-        dailyRateCents baseSalaryCents totalPayCents
+        dailyRateCents baseSalaryCents commissionCents commissionCount totalPayCents
       }
     }
   }

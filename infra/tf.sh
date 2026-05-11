@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # -----------------------------------------------------------------------------
-# GC Dental System — Terraform Wrapper
+# Cervantiq — Terraform Wrapper
 # -----------------------------------------------------------------------------
 # Thin wrapper for common Terraform commands. Does not hide Terraform output,
 # default to any environment, auto-apply plans, create backend resources, or

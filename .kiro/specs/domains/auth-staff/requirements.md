@@ -2,7 +2,7 @@
 
 ## Goal
 
-Authentication, session management, role-based access control, secure user invitation, and staff profile management for GC Dental System. This is the foundation all other domains depend on.
+Authentication, session management, role-based access control, secure user invitation, and staff profile management for Cervantiq. This is the foundation all other domains depend on.
 
 ## Actors / Roles
 

@@ -96,7 +96,7 @@ async fn test_full_seed_inserts_valid_data(pool: PgPool) {
 
     // At least one record has multiple dentists
     let multi_dentist_exists: bool = sqlx::query_scalar!(
-        "SELECT EXISTS(SELECT 1 FROM treatment_record_dentists GROUP BY record_id HAVING COUNT(*) >= 2)"
+        "SELECT EXISTS(SELECT 1 FROM treatment_record_staff GROUP BY record_id HAVING COUNT(*) >= 2)"
     ).fetch_one(&pool).await.unwrap().unwrap_or(false);
     assert!(multi_dentist_exists, "Expected a record with ≥2 dentists");
 

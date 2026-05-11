@@ -1,3 +1,9 @@
+variable "app_name" {
+  description = "Application short name used in bucket naming."
+  type        = string
+  default     = "cervantiq"
+}
+
 variable "kms_key_arn" {
   description = "KMS key ARN for SSE-KMS encryption. Empty string falls back to SSE-S3 (AES256)."
   type        = string

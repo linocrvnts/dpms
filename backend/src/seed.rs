@@ -564,18 +564,19 @@ pub async fn seed_treatment_record(
 
     for (user_id, name, role) in dentists {
         sqlx::query!(
-            r#"INSERT INTO treatment_record_dentists (record_id, user_id, dentist_name, role) VALUES ($1, $2, $3, $4)"#,
+            r#"INSERT INTO treatment_record_staff (record_id, user_id, staff_name, role) VALUES ($1, $2, $3, $4)"#,
             id, *user_id, *name, *role,
         )
-        .execute(&mut *tx).await.expect("insert treatment_record_dentist failed");
+        .execute(&mut *tx).await.expect("insert treatment_record_staff failed");
     }
 
     for (i, (proc_name, treatment_id, amount, teeth)) in lines.iter().enumerate() {
         sqlx::query!(
             r#"INSERT INTO treatment_record_lines
-               (id, record_id, tooth_numbers, treatment_id, procedure_name, amount_charged_cents, sort_order)
-               VALUES ($1, $2, $3, $4, $5, $6, $7)"#,
+               (id, record_id, tooth_numbers, treatment_id, procedure_name, amount_charged_cents, sort_order, lab_fee_cents, quantity)
+               VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)"#,
             Uuid::new_v4(), id, *teeth, *treatment_id, *proc_name, *amount, i as i32,
+            None::<i64>, 1_i32,
         )
         .execute(&mut *tx).await.expect("insert treatment_record_line failed");
     }
@@ -785,7 +786,7 @@ pub async fn reset_all(pool: &PgPool) {
             cash_register_entries,
             stock_transfers, stock_adjustments, inventory_items,
             invoice_payments, invoice_lines, invoices,
-            treatment_record_dentists, treatment_record_lines, treatment_records,
+            treatment_record_staff, treatment_record_lines, treatment_records,
             appointments,
             patient_consent_signatures,
             patient_dental_chart, patient_dental_history, patient_medical_history,

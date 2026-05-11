@@ -18,7 +18,7 @@ inclusion: manual
 ### Roles
 
 - **Personal Information Controller (PIC)**: The dental clinic entity that determines the purpose and means of processing personal data.
-- **Personal Information Processor (PIP)**: The system (GC Dental System) and its developer/operator, processing data on behalf of the clinic.
+- **Personal Information Processor (PIP)**: The system (Cervantiq) and its developer/operator, processing data on behalf of the clinic.
 
 ### Data Classification
 

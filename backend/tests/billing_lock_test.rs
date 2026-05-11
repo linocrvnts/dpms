@@ -25,8 +25,8 @@ use uuid::Uuid;
 
 /// Create a treatment record via GraphQL and return its ID.
 async fn create_record(
-    schema: &gcds_backend::schema::AppSchema,
-    ctx: &gcds_backend::context::AppContext,
+    schema: &cervantiq_backend::schema::AppSchema,
+    ctx: &cervantiq_backend::context::AppContext,
     patient_id: Uuid,
 ) -> String {
     let vars = Variables::from_json(json!({
@@ -51,8 +51,8 @@ async fn create_record(
 
 /// Generate an invoice from a treatment record and return the invoice ID.
 async fn generate_invoice(
-    schema: &gcds_backend::schema::AppSchema,
-    ctx: &gcds_backend::context::AppContext,
+    schema: &cervantiq_backend::schema::AppSchema,
+    ctx: &cervantiq_backend::context::AppContext,
     record_id: &str,
 ) -> String {
     let vars = Variables::from_json(json!({ "recordIds": [record_id] }));
@@ -70,8 +70,8 @@ async fn generate_invoice(
 
 /// Add a payment to an invoice.
 async fn add_payment(
-    schema: &gcds_backend::schema::AppSchema,
-    ctx: &gcds_backend::context::AppContext,
+    schema: &cervantiq_backend::schema::AppSchema,
+    ctx: &cervantiq_backend::context::AppContext,
     invoice_id: &str,
     amount_cents: i64,
 ) {

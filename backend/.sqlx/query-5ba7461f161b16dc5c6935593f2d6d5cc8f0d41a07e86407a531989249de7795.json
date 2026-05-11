@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO commission_ledger\n                        (id, user_id, clinical_role, treatment_record_id,\n                         treatment_record_line_id, invoice_id, rule_id,\n                         rule_snapshot, computed_amount_cents, final_amount_cents,\n                         computation_details, status, earned_at)\n                       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'earned', $12)\n                       ON CONFLICT (user_id, treatment_record_line_id, clinical_role)\n                           WHERE status != 'voided'\n                       DO NOTHING",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Jsonb",
+        "Int8",
+        "Int8",
+        "Jsonb",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5ba7461f161b16dc5c6935593f2d6d5cc8f0d41a07e86407a531989249de7795"
+}

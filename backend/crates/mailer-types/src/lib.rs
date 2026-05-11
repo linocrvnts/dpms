@@ -1,4 +1,4 @@
-//! Shared types for the GCDS mailer — email job payloads and HTML templates.
+//! Shared types for the Cervantiq mailer — email job payloads and HTML templates.
 //!
 //! This crate is intentionally lightweight (serde + chrono + uuid only).
 //! It's shared between the main backend and the standalone mailer Lambda

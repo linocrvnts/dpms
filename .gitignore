@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# GC Dental System — Root .gitignore
+# Cervantiq — Root .gitignore
 # ─────────────────────────────────────────────────────────────────────────────
 
 # ── OS ────────────────────────────────────────────────────────────────────────
@@ -32,6 +32,7 @@ frontend/.vite/
 frontend/.env
 frontend/.env.local
 frontend/.env.*.local
+frontend/.env.uat
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -46,7 +47,7 @@ playwright/playwright-report/
 # ── Infrastructure (Terraform) ────────────────────────────────────────────────
 **/.terraform/
 *.tfstate
-*.tfstate.backup
+*.tfstate.*
 *.tfplan
 crash.log
 override.tf
@@ -60,10 +61,14 @@ infra/functions/**/node_modules/
 infra/functions/**/.build/
 infra/functions/**/dist/
 
--- Migrator (Python) ────────────────────────────────────────────────
+# ── Migrator (Python) ─────────────────────────────────────────────────────────
 migrator/venv/
+migrator/.env
 migrator/slug_map.json
+migrator/transform_*_failures.txt
+migrator/transform_*_report.txt
 
--- Scraper (Python) ────────────────────────────────────────────────
+# ── Scraper (Python) ──────────────────────────────────────────────────────────
 scraper/attachments/
 scraper/venv/
+scraper/.env

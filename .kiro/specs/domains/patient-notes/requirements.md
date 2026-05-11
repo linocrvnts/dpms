@@ -9,8 +9,8 @@ Free-text notes attached to a patient record, displayed as a new tab in the pati
 - **Notes_Tab**: The "Notes" tab in the patient edit view, appearing after the Attachments tab as the last sidebar item
 - **Patient_Note**: A single free-text note record linked to a patient, with audit fields tracking creation and last edit
 - **Note_Creator**: The authenticated user who originally created a specific patient note
-- **System**: The GC Dental System backend (Rust + async-graphql + PostgreSQL)
-- **Frontend**: The GC Dental System frontend (Vue 3.5 + Pinia + Tabler 1.4.0)
+- **System**: The Cervantiq backend (Rust + async-graphql + PostgreSQL)
+- **Frontend**: The Cervantiq frontend (Vue 3.5 + Pinia + Tabler 1.4.0)
 - **Authenticated_User**: Any user with a valid, non-revoked JWT token
 - **Admin_Or_Owner**: A user whose role is `admin` or `owner`
 

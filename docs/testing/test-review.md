@@ -1,4 +1,4 @@
-# Test Suite Review — GC Dental System
+# Test Suite Review — Cervantiq
 
 **Date**: April 2026
 **Scope**: Full backend (207 tests) + frontend (15 tests)

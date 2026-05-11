@@ -5,7 +5,7 @@
 variable "app_name" {
   description = "Application short name used in resource naming."
   type        = string
-  default     = "gcds"
+  default     = "cervantiq"
 }
 
 variable "environment" {
@@ -57,7 +57,7 @@ variable "log_retention_days" {
 # ── Application environment variables ─────────────────────────────────────────
 
 variable "jwt_secret_ssm_param" {
-  description = "SSM parameter path for the JWT secret (e.g. /dev/gcds/auth/jwt-secret). Read at apply time."
+  description = "SSM parameter path for the JWT secret (e.g. /dev/<app_name>/auth/jwt-secret). Read at apply time."
   type        = string
 }
 

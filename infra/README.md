@@ -1,4 +1,4 @@
-# GC Dental System — Infrastructure
+# Cervantiq — Infrastructure
 
 Terraform modules for AWS infrastructure. One state file per environment.
 
@@ -37,19 +37,19 @@ Modules follow `<aws_service>-<purpose>`. Resources follow `<project>-<capabilit
 | Pattern | Example |
 |---|---|
 | Module name | `s3-event-jobs`, `lambda-email-dispatch` |
-| S3 bucket | `gcds-event-jobs-storage-dev` |
-| IAM role | `gcds-api-execution-role-dev` |
-| Lambda function | `gcds-email-dispatch-dev` |
+| S3 bucket | `cervantiq-event-jobs-storage-dev` |
+| IAM role | `cervantiq-api-execution-role-dev` |
+| Lambda function | `cervantiq-email-dispatch-dev` |
 
 ## Environments
 
 | Environment | Events Bucket | Public Assets | Patient Records | CDN Domain | Patient Assets CDN |
 |---|---|---|---|---|---|
-| dev | `gcds-event-jobs-storage-dev` | `gcds-public-assets-storage-dev` | `gcds-patient-records-storage-dev` | `assets.dev.gcdentalcare.ph` | `patient-assets.dev.gcdentalcare.ph` |
-| internal | `gcds-events-internal` | `gcds-public-assets-internal` | `gcds-patient-files-internal` | `assets.gcdentalcare.ph` | `patient-assets.gcdentalcare.ph` |
-| prod | `gcds-events-prod` | `gcds-public-assets-prod` | `gcds-patient-files-prod` | TBD | TBD |
+| dev | `cervantiq-event-jobs-storage-dev` | `cervantiq-public-assets-storage-dev` | `cervantiq-patient-records-storage-dev` | `assets.dev.gcdentalcare.ph` | `patient-assets.dev.gcdentalcare.ph` |
+| internal | `cervantiq-events-internal` | `cervantiq-public-assets-internal` | `cervantiq-patient-files-internal` | `assets.gcdentalcare.ph` | `patient-assets.gcdentalcare.ph` |
+| prod | `cervantiq-events-prod` | `cervantiq-public-assets-prod` | `cervantiq-patient-files-prod` | TBD | TBD |
 
-> **Note:** internal and prod use legacy naming (`gcds-events-*`, `gcds-patient-files-*`).
+> **Note:** internal and prod use legacy naming (`cervantiq-events-*`, `cervantiq-patient-files-*`).
 > Dev uses the updated naming standard. Other environments will be migrated separately.
 
 Production environments use SSE-KMS encryption when `kms_key_arn` is provided.

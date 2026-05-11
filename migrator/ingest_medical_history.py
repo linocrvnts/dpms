@@ -1,5 +1,5 @@
 """
-ingest_medical_history.py — Migrate medical history from medical_history.csv into GC Dental System.
+ingest_medical_history.py — Migrate medical history from medical_history.csv into Cervantiq.
 
 Reads medical_history.csv, resolves slugs to patient UUIDs via slug_map.json,
 maps columns to the upsertMedicalHistory GraphQL mutation, and ingests each row
@@ -343,7 +343,7 @@ def is_empty_row(row: dict) -> bool:
 # ── Main ───────────────────────────────────────────────────────────────────────
 
 def main():
-    parser = argparse.ArgumentParser(description="Ingest medical_history.csv into GC Dental System")
+    parser = argparse.ArgumentParser(description="Ingest medical_history.csv into Cervantiq")
     parser.add_argument("--csv", default="medical_history.csv", help="Path to medical_history.csv")
     parser.add_argument("--slug-map", default="slug_map.json", help="Path to slug→patient_id mapping")
     parser.add_argument("--api-url", default="http://localhost:8080/graphql", help="GraphQL endpoint")

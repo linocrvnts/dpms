@@ -4,20 +4,30 @@ use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 use uuid::Uuid;
 
-// ── Dentist entry ─────────────────────────────────────────────────────────────
+// ── Staff entry ───────────────────────────────────────────────────────────────
 
+/// A staff member assigned to a treatment record.
+///
+/// Valid roles:
+/// - `primary` — the lead dentist performing the procedure
+/// - `assisting` — a second dentist assisting the primary
+/// - `assistant` — 1st dental assistant (suctions, surgeon's right hand)
+/// - `assistant_2` — 2nd dental assistant (roving)
+/// - `receptionist` — front-desk staff credited for select procedures
 #[derive(SimpleObject, Debug, Clone, Serialize, Deserialize)]
-pub struct TreatmentRecordDentist {
-    pub user_id:      Option<Uuid>,
-    pub dentist_name: String,
-    pub role:         String,
+#[graphql(name = "TreatmentRecordStaff")]
+pub struct TreatmentRecordStaff {
+    pub user_id:    Option<Uuid>,
+    pub staff_name: String,
+    pub role:       String,
 }
 
 #[derive(InputObject)]
-pub struct TreatmentRecordDentistInput {
-    pub user_id:      Option<Uuid>,
-    pub dentist_name: String,
-    pub role:         Option<String>,
+#[graphql(name = "TreatmentRecordStaffInput")]
+pub struct TreatmentRecordStaffInput {
+    pub user_id:    Option<Uuid>,
+    pub staff_name: String,
+    pub role:       Option<String>,
 }
 
 // ── Procedure line ────────────────────────────────────────────────────────────
@@ -34,6 +44,10 @@ pub struct TreatmentRecordLine {
     pub sort_order:           i32,
     pub plan_id:              Option<Uuid>,
     pub session_number:       Option<i32>,
+    /// Lab fee in centavos for denture procedures (nullable)
+    pub lab_fee_cents:        Option<i64>,
+    /// Unit count for per-unit commissions (defaults to 1)
+    pub quantity:             i32,
 }
 
 #[derive(InputObject, Clone)]
@@ -45,6 +59,10 @@ pub struct TreatmentRecordLineInput {
     pub sort_order:           Option<i32>,
     pub plan_id:              Option<Uuid>,
     pub session_number:       Option<i32>,
+    /// Lab fee in centavos for denture procedures (optional)
+    pub lab_fee_cents:        Option<i64>,
+    /// Unit count for per-unit commissions (defaults to 1 if not provided)
+    pub quantity:             Option<i32>,
 }
 
 // ── Payment — now on invoices, not treatment records ──────────────────────────
@@ -80,7 +98,9 @@ pub struct TreatmentRecord {
     pub procedure_notes:      Option<String>,
     pub next_appointment_date: Option<NaiveDate>,
     pub patient_name:         Option<String>,
-    pub dentists:             Vec<TreatmentRecordDentist>,
+    // TODO: rename to `staff` once frontend is updated (Phase 9, Task 54)
+    #[graphql(deprecation = "Use `staff` field in future — this will be renamed once the frontend migrates (Phase 9).")]
+    pub dentists:             Vec<TreatmentRecordStaff>,
     pub lines:                Vec<TreatmentRecordLine>,
     /// Computed: sum of line charges
     pub total_charged_cents:  i64,
@@ -91,7 +111,7 @@ pub struct TreatmentRecord {
 impl TreatmentRecord {
     pub fn build(
         r: TreatmentRecordRow,
-        dentists: Vec<TreatmentRecordDentist>,
+        dentists: Vec<TreatmentRecordStaff>,
         lines: Vec<TreatmentRecordLine>,
     ) -> Self {
         let patient_name = match (&r.patient_first_name, &r.patient_last_name) {
@@ -134,7 +154,8 @@ pub struct CreateTreatmentRecordInput {
     pub date:                  NaiveDate,
     pub procedure_notes:       Option<String>,
     pub next_appointment_date: Option<NaiveDate>,
-    pub dentists:              Vec<TreatmentRecordDentistInput>,
+    // TODO: rename to `staff` once frontend is updated (Phase 9, Task 54)
+    pub dentists:              Vec<TreatmentRecordStaffInput>,
     pub lines:                 Vec<TreatmentRecordLineInput>,
 }
 
@@ -143,7 +164,8 @@ pub struct UpdateTreatmentRecordInput {
     pub date:                  Option<NaiveDate>,
     pub procedure_notes:       Option<String>,
     pub next_appointment_date: Option<NaiveDate>,
-    pub dentists:              Option<Vec<TreatmentRecordDentistInput>>,
+    // TODO: rename to `staff` once frontend is updated (Phase 9, Task 54)
+    pub dentists:              Option<Vec<TreatmentRecordStaffInput>>,
     pub lines:                 Option<Vec<TreatmentRecordLineInput>>,
     /// Required when admin overrides a paid/locked record. Recorded in audit log.
     pub override_reason:       Option<String>,

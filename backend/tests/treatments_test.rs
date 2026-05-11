@@ -14,8 +14,8 @@ use uuid::Uuid;
 
 /// Create a treatment via GraphQL and return the response JSON.
 async fn create_treatment_gql(
-    schema: &gcds_backend::schema::AppSchema,
-    ctx: &gcds_backend::context::AppContext,
+    schema: &cervantiq_backend::schema::AppSchema,
+    ctx: &cervantiq_backend::context::AppContext,
     name: &str,
     category: &str,
     price_cents: i64,

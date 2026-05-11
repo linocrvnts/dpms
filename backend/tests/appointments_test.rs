@@ -14,8 +14,8 @@ use uuid::Uuid;
 
 /// Create an appointment via GraphQL and return the response.
 async fn create_appointment(
-    schema: &gcds_backend::schema::AppSchema,
-    ctx: &gcds_backend::context::AppContext,
+    schema: &cervantiq_backend::schema::AppSchema,
+    ctx: &cervantiq_backend::context::AppContext,
     patient_id: Uuid,
     date: &str,
     time: &str,
@@ -43,8 +43,8 @@ async fn create_appointment(
 
 /// Create an appointment and return its ID.
 async fn create_and_get_id(
-    schema: &gcds_backend::schema::AppSchema,
-    ctx: &gcds_backend::context::AppContext,
+    schema: &cervantiq_backend::schema::AppSchema,
+    ctx: &cervantiq_backend::context::AppContext,
     patient_id: Uuid,
 ) -> String {
     let resp = create_appointment(schema, ctx, patient_id, "2025-01-07", "10:00:00", 30).await;

@@ -917,6 +917,69 @@ dependencies = [
 ]
 
 [[package]]
+name = "cervantiq-backend"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "argon2",
+ "async-graphql",
+ "async-graphql-axum",
+ "async-trait",
+ "aws-config",
+ "aws-sdk-s3",
+ "aws-sdk-sesv2",
+ "aws-sdk-ssm",
+ "axum",
+ "base64",
+ "cervantiq-mailer-types",
+ "chrono",
+ "hex",
+ "jsonwebtoken",
+ "lambda_runtime",
+ "proptest",
+ "rand 0.8.6",
+ "rsa",
+ "serde",
+ "serde_json",
+ "sha1 0.10.6",
+ "sha2 0.10.9",
+ "sqlx",
+ "subtle",
+ "thiserror 1.0.69",
+ "tokio",
+ "tower-http",
+ "tracing",
+ "tracing-subscriber",
+ "uuid",
+]
+
+[[package]]
+name = "cervantiq-mailer"
+version = "0.1.0"
+dependencies = [
+ "aws-config",
+ "aws-sdk-s3",
+ "aws-sdk-sesv2",
+ "cervantiq-mailer-types",
+ "lambda_runtime",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "urlencoding",
+]
+
+[[package]]
+name = "cervantiq-mailer-types"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
+ "uuid",
+]
+
+[[package]]
 name = "cfg-if"
 version = "1.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1664,69 +1727,6 @@ dependencies = [
  "memchr",
  "pin-project-lite",
  "slab",
-]
-
-[[package]]
-name = "gcds-backend"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "argon2",
- "async-graphql",
- "async-graphql-axum",
- "async-trait",
- "aws-config",
- "aws-sdk-s3",
- "aws-sdk-sesv2",
- "aws-sdk-ssm",
- "axum",
- "base64",
- "chrono",
- "gcds-mailer-types",
- "hex",
- "jsonwebtoken",
- "lambda_runtime",
- "proptest",
- "rand 0.8.6",
- "rsa",
- "serde",
- "serde_json",
- "sha1 0.10.6",
- "sha2 0.10.9",
- "sqlx",
- "subtle",
- "thiserror 1.0.69",
- "tokio",
- "tower-http",
- "tracing",
- "tracing-subscriber",
- "uuid",
-]
-
-[[package]]
-name = "gcds-mailer"
-version = "0.1.0"
-dependencies = [
- "aws-config",
- "aws-sdk-s3",
- "aws-sdk-sesv2",
- "gcds-mailer-types",
- "lambda_runtime",
- "serde_json",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "urlencoding",
-]
-
-[[package]]
-name = "gcds-mailer-types"
-version = "0.1.0"
-dependencies = [
- "chrono",
- "serde",
- "serde_json",
- "uuid",
 ]
 
 [[package]]

@@ -50,7 +50,7 @@ The approved region is enforced via the `DATA_RESIDENCY_REGION` environment vari
 
 | Role | Entity | Scope |
 |------|--------|-------|
-| Data Controller | GC Dental Clinic (the clinic operating the system) | Determines purposes and means of processing patient data |
+| Data Controller | Cervantiq Clinic (the clinic operating the system) | Determines purposes and means of processing patient data |
 | Data Processor | Amazon Web Services, Inc. | Provides infrastructure services; processes data only on controller's instructions |
 | Sub-processors | AWS service-specific sub-processors | Listed in AWS's sub-processor registry |
 

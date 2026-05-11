@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# apigateway-http — HTTP API (API Gateway v2) for the GCDS backend.
+# apigateway-http — HTTP API (API Gateway v2) for the Cervantiq backend.
 #
 # Routes:
 #   GET  /health                        → health check (API Lambda)
