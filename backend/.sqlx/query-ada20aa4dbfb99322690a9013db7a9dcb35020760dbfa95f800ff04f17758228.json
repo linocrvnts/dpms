@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT unnest(purpose_ids) AS \"purpose_id!\", COUNT(*) AS \"count!\"\n               FROM data_sharing_agreements\n               WHERE status = 'active'\n               GROUP BY 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "purpose_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "count!",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "ada20aa4dbfb99322690a9013db7a9dcb35020760dbfa95f800ff04f17758228"
+}

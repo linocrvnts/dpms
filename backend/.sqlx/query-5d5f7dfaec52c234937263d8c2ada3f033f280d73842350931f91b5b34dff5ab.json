@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO patients (id, first_name, last_name, date_of_birth, gender)\n           VALUES ($1, 'Maria', 'Doe', '1990-06-20', 'female'::gender)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5d5f7dfaec52c234937263d8c2ada3f033f280d73842350931f91b5b34dff5ab"
+}

@@ -1,0 +1,169 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO data_sharing_agreements\n               (party_name, party_type, purpose_ids, data_categories, lawful_basis,\n                status, signed_date, effective_date, expiry_date,\n                document_reference, notes, created_by)\n               VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)\n               RETURNING id, party_name, party_type, purpose_ids, data_categories,\n                         lawful_basis AS \"lawful_basis: _\", status AS \"status: _\",\n                         signed_date, effective_date, expiry_date,\n                         document_reference, notes, created_by, created_at, updated_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "party_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "party_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "purpose_ids",
+        "type_info": "UuidArray"
+      },
+      {
+        "ordinal": 4,
+        "name": "data_categories",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 5,
+        "name": "lawful_basis: _",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_lawful_basis",
+            "kind": {
+              "Enum": [
+                "consent",
+                "contract",
+                "legal_obligation",
+                "vital_interest",
+                "public_authority",
+                "legitimate_interest"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "status: _",
+        "type_info": {
+          "Custom": {
+            "name": "dsa_status",
+            "kind": {
+              "Enum": [
+                "draft",
+                "active",
+                "expired",
+                "terminated"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "signed_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 8,
+        "name": "effective_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 9,
+        "name": "expiry_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 10,
+        "name": "document_reference",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 12,
+        "name": "created_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 13,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 14,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "UuidArray",
+        "TextArray",
+        {
+          "Custom": {
+            "name": "dpa_lawful_basis",
+            "kind": {
+              "Enum": [
+                "consent",
+                "contract",
+                "legal_obligation",
+                "vital_interest",
+                "public_authority",
+                "legitimate_interest"
+              ]
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "dsa_status",
+            "kind": {
+              "Enum": [
+                "draft",
+                "active",
+                "expired",
+                "terminated"
+              ]
+            }
+          }
+        },
+        "Date",
+        "Date",
+        "Date",
+        "Text",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "f68add4d0af7a20b3a3bd41d3a89b7723c5b5a95f2d2c06d9f3f798cd8ed2d41"
+}

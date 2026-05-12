@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE breach_incidents SET affected_data_categories = $1 WHERE id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "TextArray",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7838e38f096e80181c8f264d3c2a35f2d8c7e6bc98de8444ff28d729f7b2dc4a"
+}

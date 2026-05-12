@@ -1,0 +1,45 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, patient_id, patient_resolution_status AS \"patient_resolution_status: PatientResolutionStatus\"\n               FROM appointments WHERE id = $1 FOR UPDATE",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "patient_resolution_status: PatientResolutionStatus",
+        "type_info": {
+          "Custom": {
+            "name": "patient_resolution_status",
+            "kind": {
+              "Enum": [
+                "unresolved",
+                "linked",
+                "new_patient"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "e48bffaeb04374a6d8c51f9c7a55752703fa0e7d63b5376a3e065964d23d0c0e"
+}

@@ -1,0 +1,82 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, record_id, tooth_numbers, treatment_id, procedure_name,\n                amount_charged_cents, sort_order, plan_id, session_number,\n                lab_fee_cents, quantity\n         FROM treatment_record_lines WHERE record_id = $1 ORDER BY sort_order",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "record_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "tooth_numbers",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 3,
+        "name": "treatment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "procedure_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "amount_charged_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "sort_order",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 7,
+        "name": "plan_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 8,
+        "name": "session_number",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 9,
+        "name": "lab_fee_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 10,
+        "name": "quantity",
+        "type_info": "Int4"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "91ded4d09bb74f521c91f2d944e58e6ab7b2bd55e1b1e4c7ceb2192946f6a0b9"
+}

@@ -1,0 +1,118 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE commission_rules SET\n                 is_active  = false,\n                 updated_at = NOW()\n               WHERE id = $1\n               RETURNING id, treatment_id, category, procedure_match, clinical_role,\n                         rate_type, rate_value, per_unit_type, threshold_cents,\n                         threshold_scope, formula, is_active, notes, created_at, updated_at,\n                         (SELECT name FROM treatments WHERE id = treatment_id) AS treatment_name,\n                         (SELECT base_price_cents FROM treatments WHERE id = treatment_id) AS treatment_base_price_cents",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "treatment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "category",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "procedure_match",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "clinical_role",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "rate_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "rate_value",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 7,
+        "name": "per_unit_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "threshold_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 9,
+        "name": "threshold_scope",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "formula",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "is_active",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 12,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 14,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 15,
+        "name": "treatment_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 16,
+        "name": "treatment_base_price_cents",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "7d43de232f10e35759ffbeb0ef0dd47cf2f3f2df5d8408d37693374d46121166"
+}

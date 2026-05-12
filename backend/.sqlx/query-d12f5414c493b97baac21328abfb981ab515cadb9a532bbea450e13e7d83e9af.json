@@ -1,0 +1,70 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                 pp.id AS purpose_id,\n                 pp.code AS purpose_code,\n                 pp.name AS purpose_name,\n                 pp.consent_required,\n                 pp.withdrawal_allowed,\n                 dpc.status AS \"status?: ConsentStatus\",\n                 dpc.consented_at AS \"consented_at?\"\n               FROM processing_purposes pp\n               LEFT JOIN LATERAL (\n                 SELECT status, consented_at\n                 FROM data_processing_consents\n                 WHERE patient_id = $1 AND purpose_id = pp.id\n                 ORDER BY consented_at DESC\n                 LIMIT 1\n               ) dpc ON TRUE\n               WHERE pp.is_active = TRUE\n               ORDER BY pp.sort_order, pp.name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "purpose_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "purpose_code",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "purpose_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "consent_required",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 4,
+        "name": "withdrawal_allowed",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 5,
+        "name": "status?: ConsentStatus",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_consent_status",
+            "kind": {
+              "Enum": [
+                "granted",
+                "withdrawn",
+                "expired",
+                "not_applicable"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "consented_at?",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "d12f5414c493b97baac21328abfb981ab515cadb9a532bbea450e13e7d83e9af"
+}

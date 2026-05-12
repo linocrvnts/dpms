@@ -1,0 +1,112 @@
+[workspace]
+members = [
+    ".",           # cervantiq-backend (the main crate, in the workspace root)
+    "crates/mailer-types",
+    "crates/mailer",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[package]
+name = "cervantiq-backend"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# Production binary — AWS Lambda custom runtime
+[[bin]]
+name = "bootstrap"
+path = "src/main.rs"
+
+# Local development binary — plain HTTP server (no Lambda runtime needed)
+[[bin]]
+name = "server"
+path = "src/server.rs"
+
+# Dev/test database seeder — `cargo run --bin seed`
+[[bin]]
+name = "seed"
+path = "src/bin/seed.rs"
+
+# Data retention enforcement — `cargo run --bin retention` or Lambda
+[[bin]]
+name = "retention"
+path = "src/bin/retention.rs"
+
+# NOTE: mailer binary is now in crates/mailer/
+
+[features]
+default = ["local-server"]
+local-server = ["axum", "async-graphql-axum", "tower-http"]
+
+[dependencies]
+# Workspace crate
+cervantiq-mailer-types = { path = "crates/mailer-types" }
+
+# Lambda runtime
+lambda_runtime = "0.13"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+# HTTP server (feature-gated)
+axum            = { version = "0.8", features = ["http1", "tokio"], optional = true }
+async-graphql-axum = { version = "7", optional = true }
+tower-http      = { version = "0.6", features = ["cors", "trace"],  optional = true }
+
+# GraphQL
+async-graphql = { version = "7", features = ["chrono", "uuid"] }
+
+# Database
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "postgres", "uuid", "chrono", "macros", "migrate"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Auth / JWT
+jsonwebtoken = { version = "10.3", features = ["rust_crypto"] }
+argon2 = "0.5"
+
+# AWS
+aws-sdk-s3  = "1.131.0"
+aws-config  = { version = "1.8.16", features = ["behavior-version-latest"] }
+aws-sdk-sesv2 = "1"
+aws-sdk-ssm = "1"
+
+# CloudFront signed cookies
+rsa = "0.9"
+sha1 = { version = "0.10", features = ["oid"] }
+base64 = "0.22"
+
+# Async trait support
+async-trait = "0.1"
+
+# Crypto
+sha2 = "0.10"
+hex = "0.4"
+rand = "0.8"
+subtle = "2"
+
+# Utilities
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+
+[dev-dependencies]
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "postgres", "uuid", "chrono", "macros", "migrate"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+proptest = "1.5"

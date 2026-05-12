@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM breach_incidents\n               WHERE npc_notification_required = TRUE\n                 AND npc_notified_at IS NULL\n                 AND npc_notification_deadline IS NOT NULL\n                 AND npc_notification_deadline <= $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "90890d99a4ed02545dc3b33ae4561d9890507381e046b5d508945de67b52dc85"
+}

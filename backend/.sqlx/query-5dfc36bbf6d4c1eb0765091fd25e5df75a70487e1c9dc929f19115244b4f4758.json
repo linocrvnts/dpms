@@ -1,0 +1,104 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO breach_incident_timeline\n               (incident_id, user_id, user_name, action, details)\n               VALUES ($1, $2, $3, $4, $5)\n               RETURNING id, incident_id, user_id, user_name, action, details,\n                         old_status AS \"old_status: _\", new_status AS \"new_status: _\",\n                         created_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "incident_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "user_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "action",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "details",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "old_status: _",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_breach_status",
+            "kind": {
+              "Enum": [
+                "detected",
+                "investigating",
+                "contained",
+                "npc_notified",
+                "subjects_notified",
+                "resolved",
+                "closed"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "new_status: _",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_breach_status",
+            "kind": {
+              "Enum": [
+                "detected",
+                "investigating",
+                "contained",
+                "npc_notified",
+                "subjects_notified",
+                "resolved",
+                "closed"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "5dfc36bbf6d4c1eb0765091fd25e5df75a70487e1c9dc929f19115244b4f4758"
+}

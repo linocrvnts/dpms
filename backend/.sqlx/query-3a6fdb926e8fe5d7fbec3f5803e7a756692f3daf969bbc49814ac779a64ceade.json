@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT p.id, p.first_name, p.last_name\n           FROM patients p\n           WHERE p.status = 'active'\n             AND p.updated_at::date < $1\n             AND NOT EXISTS (\n               SELECT 1 FROM appointments a\n               WHERE a.patient_id = p.id AND a.date >= $1\n             )\n             AND NOT EXISTS (\n               SELECT 1 FROM treatment_records tr\n               WHERE tr.patient_id = p.id AND tr.date >= $1\n             )\n             AND NOT EXISTS (\n               SELECT 1 FROM invoices i\n               WHERE i.patient_id = p.id AND i.created_at::date >= $1\n             )\n           LIMIT 500",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "first_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "last_name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "3a6fdb926e8fe5d7fbec3f5803e7a756692f3daf969bbc49814ac779a64ceade"
+}

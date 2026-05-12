@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE breach_incidents SET npc_notified_at = $1 WHERE id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "09baba9b14598ebd8dd77a7273ea3981c7b56adcf2ff1a7f7c1f17ca6e8eb3a0"
+}

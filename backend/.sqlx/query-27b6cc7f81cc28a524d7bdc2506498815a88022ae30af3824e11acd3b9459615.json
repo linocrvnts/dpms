@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                 COUNT(*) FILTER (WHERE status = 'active')                                  AS \"total_patients!: i64\",\n                 COUNT(*) FILTER (WHERE status = 'active'\n                                    AND DATE_TRUNC('month', created_at) = DATE_TRUNC('month', NOW())) AS \"new_patients_month!: i64\"\n               FROM patients",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "total_patients!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "new_patients_month!: i64",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "27b6cc7f81cc28a524d7bdc2506498815a88022ae30af3824e11acd3b9459615"
+}

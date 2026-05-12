@@ -1,0 +1,57 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, first_name, last_name, date_of_birth, phone, email\n           FROM patients\n           WHERE id != $1\n             AND status != 'archived'::patient_status\n             AND status != 'merged'::patient_status\n             AND (\n               -- Exact normalized name match\n               (normalized_first_name = $2 AND normalized_last_name = $3)\n               -- Same DOB + last name\n               OR ($4::date IS NOT NULL AND date_of_birth = $4 AND normalized_last_name = $3)\n               -- Same phone number\n               OR ($5::text IS NOT NULL AND REPLACE(COALESCE(phone, ''), ' ', '') = $5)\n               -- Same email\n               OR ($6::text IS NOT NULL AND LOWER(COALESCE(email, '')) = $6)\n             )\n           LIMIT 10",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "first_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "last_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "date_of_birth",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 4,
+        "name": "phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "email",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Date",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true
+    ]
+  },
+  "hash": "119e87dd2f233c0b32619364f6c2f020a8fc6e7a9d0606c4ec1bf346d209f996"
+}

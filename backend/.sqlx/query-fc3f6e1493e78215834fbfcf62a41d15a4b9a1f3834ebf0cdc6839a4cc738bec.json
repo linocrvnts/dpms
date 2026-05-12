@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO login_attempts (id, email, ip_address, succeeded) VALUES ($1, $2, $3, false)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "fc3f6e1493e78215834fbfcf62a41d15a4b9a1f3834ebf0cdc6839a4cc738bec"
+}

@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET\n                 password_hash          = $1,\n                 reset_token_hash       = NULL,\n                 reset_token_expires_at = NULL,\n                 password_changed_at    = NOW(),\n                 must_change_password   = FALSE,\n                 updated_at             = NOW()\n               WHERE id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "27192b3fa6444664bb5af2759102a4c2ecff3f041135c709cf6a9523af33c96a"
+}

@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT email, first_name || ' ' || last_name AS \"name!\"\n                   FROM patients\n                   WHERE email IS NOT NULL AND email != '' AND status != 'archived'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "name!",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      true,
+      null
+    ]
+  },
+  "hash": "7e3e3c89cec1080b21149abf5eb73c5d6784e3f066121174049431f1d89264eb"
+}

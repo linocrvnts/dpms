@@ -1,0 +1,7 @@
+/target
+.env
+.env.dev
+.env.uat
+.env.internal
+.env.prod
+.env.prod.legacy

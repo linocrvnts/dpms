@@ -1,0 +1,43 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT p.id AS patient_id,\n                      p.first_name || ' ' || p.last_name AS \"patient_name!\",\n                      latest.version AS \"last_version?\",\n                      latest.acknowledged_at AS \"last_ack_at?\"\n               FROM patients p\n               LEFT JOIN LATERAL (\n                 SELECT pn.version, pna.acknowledged_at\n                 FROM privacy_notice_acknowledgements pna\n                 JOIN privacy_notices pn ON pn.id = pna.privacy_notice_id\n                 WHERE pna.patient_id = p.id\n                 ORDER BY pna.acknowledged_at DESC\n                 LIMIT 1\n               ) latest ON TRUE\n               WHERE p.status = 'active'\n                 AND NOT EXISTS (\n                   SELECT 1 FROM privacy_notice_acknowledgements pna2\n                   WHERE pna2.patient_id = p.id AND pna2.privacy_notice_id = $1\n                 )\n                 AND ($2::text IS NULL OR\n                      LOWER(p.first_name || ' ' || p.last_name) LIKE $2)\n               ORDER BY p.last_name, p.first_name\n               LIMIT $3 OFFSET $4",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "patient_name!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "last_version?",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "last_ack_at?",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      false,
+      false
+    ]
+  },
+  "hash": "d9f164d47b5d0784bd3af033e3e87d605802b80049d26ceea30d814233c322ea"
+}

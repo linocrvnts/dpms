@@ -1,0 +1,188 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "WITH upd AS (\n                 UPDATE appointments SET\n                   branch_id        = COALESCE($1, branch_id),\n                   patient_id       = COALESCE($2, patient_id),\n                   dentist_id       = COALESCE($3, dentist_id),\n                   treatment_id     = COALESCE($4, treatment_id),\n                   date             = COALESCE($5, date),\n                   start_time       = COALESCE($6, start_time),\n                   duration_minutes = COALESCE($7, duration_minutes),\n                   status           = COALESCE($8, status),\n                   notes            = COALESCE($9, notes),\n                   updated_at       = NOW()\n                 WHERE id = $10\n                 RETURNING *\n               )\n               SELECT upd.id, upd.branch_id, upd.patient_id, upd.dentist_id, upd.treatment_id,\n                      upd.date, upd.start_time, upd.duration_minutes,\n                      upd.status AS \"status: _\", upd.notes,\n                      upd.unverified_name, upd.unverified_phone,\n                      upd.patient_resolution_status AS \"patient_resolution_status: _\",\n                      upd.created_at, upd.updated_at,\n                      p.first_name AS patient_first_name, p.last_name AS patient_last_name,\n                      d.first_name AS dentist_first_name, d.last_name AS dentist_last_name,\n                      t.name AS treatment_name,\n                      b.name AS branch_name\n               FROM upd\n               LEFT JOIN patients   p ON p.id = upd.patient_id\n               LEFT JOIN users      d ON d.id = upd.dentist_id\n               LEFT JOIN treatments t ON t.id = upd.treatment_id\n               LEFT JOIN branches   b ON b.id = upd.branch_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "branch_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "dentist_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "treatment_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 6,
+        "name": "start_time",
+        "type_info": "Time"
+      },
+      {
+        "ordinal": 7,
+        "name": "duration_minutes",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 8,
+        "name": "status: _",
+        "type_info": {
+          "Custom": {
+            "name": "appointment_status",
+            "kind": {
+              "Enum": [
+                "pending",
+                "confirmed",
+                "completed",
+                "cancelled",
+                "no_show"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "unverified_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "unverified_phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 12,
+        "name": "patient_resolution_status: _",
+        "type_info": {
+          "Custom": {
+            "name": "patient_resolution_status",
+            "kind": {
+              "Enum": [
+                "unresolved",
+                "linked",
+                "new_patient"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 14,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 15,
+        "name": "patient_first_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 16,
+        "name": "patient_last_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 17,
+        "name": "dentist_first_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 18,
+        "name": "dentist_last_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 19,
+        "name": "treatment_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 20,
+        "name": "branch_name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Date",
+        "Time",
+        "Int4",
+        {
+          "Custom": {
+            "name": "appointment_status",
+            "kind": {
+              "Enum": [
+                "pending",
+                "confirmed",
+                "completed",
+                "cancelled",
+                "no_show"
+              ]
+            }
+          }
+        },
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "d28812f8dab9ed81baddd4fdf2f49ac6ba200220d3fd9c27cb9ef6aebeb34516"
+}

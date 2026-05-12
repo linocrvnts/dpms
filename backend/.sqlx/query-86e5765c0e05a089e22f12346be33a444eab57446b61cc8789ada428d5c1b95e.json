@@ -1,0 +1,113 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT dpc.id, dpc.patient_id, dpc.purpose_id,\n                      dpc.status AS \"status: _\", dpc.consent_version,\n                      dpc.consent_text, dpc.given_by, dpc.guardian_name,\n                      dpc.guardian_relationship, dpc.recorded_by_user_id,\n                      dpc.ip_address, dpc.user_agent, dpc.withdrawal_reason,\n                      dpc.consented_at\n               FROM data_processing_consents dpc\n               WHERE dpc.patient_id = $1\n                 AND ($2::uuid IS NULL OR dpc.purpose_id = $2)\n               ORDER BY dpc.consented_at DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "purpose_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "status: _",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_consent_status",
+            "kind": {
+              "Enum": [
+                "granted",
+                "withdrawn",
+                "expired",
+                "not_applicable"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "consent_version",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "consent_text",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "given_by",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "guardian_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "guardian_relationship",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "recorded_by_user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 10,
+        "name": "ip_address",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "user_agent",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 12,
+        "name": "withdrawal_reason",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "consented_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "86e5765c0e05a089e22f12346be33a444eab57446b61cc8789ada428d5c1b95e"
+}

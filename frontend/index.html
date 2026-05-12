@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>GC Dental System</title>
+    <script>
+      // Set page title from VITE_APP_NAME at build time.
+      // Vite replaces %ENV_VAR% in HTML. If unset the literal stays,
+      // so we detect that and keep the static <title> above.
+      ;(function () {
+        var name = '%VITE_APP_NAME%'
+        if (name && name.charAt(0) !== '%') document.title = name
+      })()
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="antialiased">
+    <!-- Apply persisted theme before Vue mounts to prevent flash -->
+    <script>
+      (function() {
+        var theme = localStorage.getItem('tabler-theme')
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-bs-theme', 'dark')
+        }
+      })()
+    </script>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

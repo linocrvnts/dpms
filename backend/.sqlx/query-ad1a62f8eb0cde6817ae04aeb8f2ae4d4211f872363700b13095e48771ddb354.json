@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT completion_status, missing_fields\n               FROM patient_medical_history\n               WHERE patient_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "completion_status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "missing_fields",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true
+    ]
+  },
+  "hash": "ad1a62f8eb0cde6817ae04aeb8f2ae4d4211f872363700b13095e48771ddb354"
+}

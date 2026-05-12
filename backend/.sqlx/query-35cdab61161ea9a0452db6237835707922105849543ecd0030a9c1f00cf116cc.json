@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT status AS \"status: ConsentStatus\"\n               FROM data_processing_consents\n               WHERE patient_id = $1 AND purpose_id = $2\n               ORDER BY consented_at DESC LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status: ConsentStatus",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_consent_status",
+            "kind": {
+              "Enum": [
+                "granted",
+                "withdrawn",
+                "expired",
+                "not_applicable"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "35cdab61161ea9a0452db6237835707922105849543ecd0030a9c1f00cf116cc"
+}

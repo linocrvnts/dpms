@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO patient_medical_history (\n               patient_id,\n               physician_name, physician_specialty, physician_address, physician_contact,\n               in_good_health, health_condition,\n               under_medical_treatment, treatment_condition,\n               has_serious_illness, illness_details,\n               has_been_hospitalized, hospitalization_details,\n               taking_medications, medications_list,\n               uses_tobacco, uses_drugs_alcohol,\n               allergic_local_anesthetic, allergic_penicillin, allergic_antibiotics,\n               allergic_sulfa_drugs, allergic_aspirin, allergic_latex, allergies_other,\n               bleeding_time, blood_type, blood_pressure,\n               is_pregnant, is_nursing, on_birth_control,\n               conditions, conditions_other,\n               signature_data,\n               completion_status, missing_fields\n           ) VALUES (\n               $1,\n               'Dr. Elena Ramos', 'Internal Medicine', '789 Taft Ave, Manila', '+63 2 5555 1234',\n               false, 'Controlled diabetes',\n               true, 'Metformin for Type 2 diabetes',\n               false, NULL,\n               true, 'Appendectomy 2018',\n               true, 'Metformin 500mg twice daily, Losartan 50mg daily',\n               false, false,\n               false, false, true,\n               false, false, false, 'Shellfish allergy',\n               '3 minutes', 'O+', '130/85',\n               false, false, false,\n               $2, NULL,\n               'data:image/png;base64,seed-placeholder',\n               'complete', $3\n           )",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "478a428ec7e533032e682f79f100e74b54564f496b4b55115d28251b6452358e"
+}

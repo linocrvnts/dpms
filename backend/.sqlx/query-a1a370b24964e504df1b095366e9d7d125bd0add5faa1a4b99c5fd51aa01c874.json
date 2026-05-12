@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS(\n                    SELECT 1 FROM privacy_notice_acknowledgements\n                    WHERE patient_id = $1 AND privacy_notice_id = $2\n                )",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "exists",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "a1a370b24964e504df1b095366e9d7d125bd0add5faa1a4b99c5fd51aa01c874"
+}

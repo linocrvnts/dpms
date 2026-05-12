@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM petty_cash_fund\n               WHERE ($1::uuid IS NULL AND branch_id IS NULL) OR branch_id = $1\n               LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "ab16c5f6535d95894ffa41239c87ac69f7adbc08bd0edd24953451c584044054"
+}

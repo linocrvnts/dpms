@@ -1,0 +1,49 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO data_subject_request_notes\n                   (request_id, user_id, user_name, note, old_status, new_status)\n                   VALUES ($1, $2, $3, $4, $5, $6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        {
+          "Custom": {
+            "name": "dpa_request_status",
+            "kind": {
+              "Enum": [
+                "submitted",
+                "identity_verification_required",
+                "in_review",
+                "approved",
+                "rejected",
+                "fulfilled",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "dpa_request_status",
+            "kind": {
+              "Enum": [
+                "submitted",
+                "identity_verification_required",
+                "in_review",
+                "approved",
+                "rejected",
+                "fulfilled",
+                "cancelled"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f2f8a6657f9851177c43d27bc737c7555259d7c0f4f3de60932c0223e43a05b8"
+}

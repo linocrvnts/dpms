@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE retention_job_runs SET\n             completed_at = $1,\n             status = $2,\n             records_scanned = $3,\n             records_anonymized = $4,\n             records_archived = $5,\n             records_restricted = $6,\n             records_deleted = $7,\n             records_skipped = $8,\n             errors = $9,\n             error_details = $10\n           WHERE id = $11",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Text",
+        "Int4",
+        "Int4",
+        "Int4",
+        "Int4",
+        "Int4",
+        "Int4",
+        "Int4",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "abd75471435565553af669e754cc096bf9eb83690350de527897d931a2c1a2d6"
+}

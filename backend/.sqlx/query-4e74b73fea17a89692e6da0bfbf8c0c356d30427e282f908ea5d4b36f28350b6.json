@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "TRUNCATE\n            notifications, audit_logs, login_attempts,\n            attendance_logs, staff_daily_rates,\n            cash_register_entries,\n            stock_transfers, stock_adjustments, inventory_items,\n            invoice_payments, invoice_lines, invoices,\n            treatment_record_staff, treatment_record_lines, treatment_records,\n            appointments,\n            patient_consent_signatures,\n            patient_dental_chart, patient_dental_history, patient_medical_history,\n            patients,\n            staff_profiles, users,\n            treatments\n           RESTART IDENTITY CASCADE",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "4e74b73fea17a89692e6da0bfbf8c0c356d30427e282f908ea5d4b36f28350b6"
+}

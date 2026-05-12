@@ -1,0 +1,86 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT name, email, phone, website, about, appointment_interval_minutes,\n                      npc_registration_number, npc_registration_date, dpo_name, dpo_email,\n                      minor_consent_age, updated_at\n             FROM clinic_settings WHERE id = 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "website",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "about",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "appointment_interval_minutes",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "npc_registration_number",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "npc_registration_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 8,
+        "name": "dpo_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "dpo_email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "minor_consent_age",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 11,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "412b9cb8142684934752bf49714a08ba96453f5f304702b7b2ee2c303f58b93c"
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE notifications SET is_read = true\n             WHERE is_read = false AND (user_id = $1 OR user_id IS NULL)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3700667985ab5338f378293faf032786adc7fa53c7d16a086f892d8e025c0e4f"
+}

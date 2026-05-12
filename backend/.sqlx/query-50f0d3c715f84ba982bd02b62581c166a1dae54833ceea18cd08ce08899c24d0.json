@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE treatment_plans SET\n               status = 'completed',\n               final_price_cents = COALESCE($1, final_price_cents),\n               updated_at = NOW()\n             WHERE id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "50f0d3c715f84ba982bd02b62581c166a1dae54833ceea18cd08ce08899c24d0"
+}

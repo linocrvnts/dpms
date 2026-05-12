@@ -1,0 +1,169 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE data_sharing_agreements SET\n                 party_name = COALESCE($1, party_name),\n                 party_type = COALESCE($2, party_type),\n                 purpose_ids = COALESCE($3, purpose_ids),\n                 data_categories = COALESCE($4, data_categories),\n                 lawful_basis = COALESCE($5, lawful_basis),\n                 status = COALESCE($6, status),\n                 signed_date = COALESCE($7, signed_date),\n                 effective_date = COALESCE($8, effective_date),\n                 expiry_date = COALESCE($9, expiry_date),\n                 document_reference = COALESCE($10, document_reference),\n                 notes = COALESCE($11, notes)\n               WHERE id = $12\n               RETURNING id, party_name, party_type, purpose_ids, data_categories,\n                         lawful_basis AS \"lawful_basis: _\", status AS \"status: _\",\n                         signed_date, effective_date, expiry_date,\n                         document_reference, notes, created_by, created_at, updated_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "party_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "party_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "purpose_ids",
+        "type_info": "UuidArray"
+      },
+      {
+        "ordinal": 4,
+        "name": "data_categories",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 5,
+        "name": "lawful_basis: _",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_lawful_basis",
+            "kind": {
+              "Enum": [
+                "consent",
+                "contract",
+                "legal_obligation",
+                "vital_interest",
+                "public_authority",
+                "legitimate_interest"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "status: _",
+        "type_info": {
+          "Custom": {
+            "name": "dsa_status",
+            "kind": {
+              "Enum": [
+                "draft",
+                "active",
+                "expired",
+                "terminated"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "signed_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 8,
+        "name": "effective_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 9,
+        "name": "expiry_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 10,
+        "name": "document_reference",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 12,
+        "name": "created_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 13,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 14,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "UuidArray",
+        "TextArray",
+        {
+          "Custom": {
+            "name": "dpa_lawful_basis",
+            "kind": {
+              "Enum": [
+                "consent",
+                "contract",
+                "legal_obligation",
+                "vital_interest",
+                "public_authority",
+                "legitimate_interest"
+              ]
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "dsa_status",
+            "kind": {
+              "Enum": [
+                "draft",
+                "active",
+                "expired",
+                "terminated"
+              ]
+            }
+          }
+        },
+        "Date",
+        "Date",
+        "Date",
+        "Text",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "4356b5c8392378eef9a6984bb694dc125d43b2971958d4b4bfe8f71f9069867c"
+}

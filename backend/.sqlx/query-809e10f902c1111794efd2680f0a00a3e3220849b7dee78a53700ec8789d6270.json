@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE commission_ledger\n           SET status = 'voided', voided_at = $1, voided_reason = $2\n           WHERE invoice_id = $3 AND status IN ('earned', 'overridden')",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "809e10f902c1111794efd2680f0a00a3e3220849b7dee78a53700ec8789d6270"
+}

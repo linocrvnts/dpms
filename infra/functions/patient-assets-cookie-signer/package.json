@@ -1,0 +1,10 @@
+{
+  "name": "patient-assets-cookie-signer",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Issues CloudFront signed cookies for patient asset access (PHI).",
+  "main": "src/index.mjs",
+  "dependencies": {
+    "@aws-sdk/client-ssm": "^3.700.0"
+  }
+}

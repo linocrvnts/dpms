@@ -1,0 +1,94 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO attendance_logs (id, user_id, date, status, notes, created_by)\n                   VALUES (gen_random_uuid(), $1, $2, $3, $4, $5)\n                   ON CONFLICT (user_id, date)\n                   DO UPDATE SET status = $3, notes = $4, updated_at = NOW()\n                   RETURNING\n                     id, user_id, date,\n                     status AS \"status: AttendanceStatus\",\n                     notes, created_by, created_at,\n                     (SELECT first_name || ' ' || last_name FROM users WHERE id = $1) AS staff_name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 3,
+        "name": "status: AttendanceStatus",
+        "type_info": {
+          "Custom": {
+            "name": "attendance_status",
+            "kind": {
+              "Enum": [
+                "present",
+                "half_day",
+                "absent",
+                "paid_leave",
+                "unpaid_leave"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "created_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 6,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 7,
+        "name": "staff_name",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date",
+        {
+          "Custom": {
+            "name": "attendance_status",
+            "kind": {
+              "Enum": [
+                "present",
+                "half_day",
+                "absent",
+                "paid_leave",
+                "unpaid_leave"
+              ]
+            }
+          }
+        },
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "5311cdf5a75648a99628c36924fcf31540d9939b879bde8e9074c772b149c2a7"
+}

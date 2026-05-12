@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT dpc.status::text, dpc.consent_version, dpc.given_by,\n                  dpc.consented_at, pp.name AS purpose_name, pp.code AS purpose_code\n           FROM data_processing_consents dpc\n           JOIN processing_purposes pp ON pp.id = dpc.purpose_id\n           WHERE dpc.patient_id = $1\n           ORDER BY dpc.consented_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "consent_version",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "given_by",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "consented_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 4,
+        "name": "purpose_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "purpose_code",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "5f97a589d23ae318527cb71972653c14712e6f7b36763813c71da38f5dc13f01"
+}

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT pn.version, pna.acknowledged_at\n               FROM privacy_notice_acknowledgements pna\n               JOIN privacy_notices pn ON pn.id = pna.privacy_notice_id\n               WHERE pna.patient_id = $1\n               ORDER BY pna.acknowledged_at DESC\n               LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "version",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 1,
+        "name": "acknowledged_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "66e6e60f771e2679ccadb1904edec3333391adf6d1d4272a89ea058dfdf1fca6"
+}

@@ -1,0 +1,112 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT u.id, u.first_name, u.last_name, u.email, u.role,\n                      s.specialization, s.phone, s.bio, s.years_experience,\n                      s.branch_id, b.name AS branch_name,\n                      u.is_active, u.avatar_key,\n                      (u.invite_token_hash IS NOT NULL AND u.invite_accepted_at IS NULL) AS has_pending_invite,\n                      u.created_at, u.updated_at\n               FROM users u\n               LEFT JOIN staff_profiles s ON s.user_id = u.id\n               LEFT JOIN branches b ON b.id = s.branch_id\n               WHERE u.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "first_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "last_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "role",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "specialization",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "bio",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "years_experience",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 9,
+        "name": "branch_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 10,
+        "name": "branch_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "is_active",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 12,
+        "name": "avatar_key",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "has_pending_invite",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 14,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 15,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      null,
+      false,
+      false
+    ]
+  },
+  "hash": "6cd65b2221d938bda008ba15a7bb3fb954b76ad7ccf59cdaaa1fca3e7a3953b1"
+}

@@ -1,0 +1,105 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, name, category, description, duration_minutes,\n                      base_price_cents, insurance_coverage AS \"insurance_coverage: _\",\n                      is_active, is_multi_session, default_sessions, default_payment_mode,\n                      created_at, updated_at\n               FROM treatments WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "category",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "duration_minutes",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "base_price_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 6,
+        "name": "insurance_coverage: _",
+        "type_info": {
+          "Custom": {
+            "name": "insurance_coverage",
+            "kind": {
+              "Enum": [
+                "fully_covered",
+                "partially_covered",
+                "not_covered"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "is_active",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 8,
+        "name": "is_multi_session",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 9,
+        "name": "default_sessions",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 10,
+        "name": "default_payment_mode",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 12,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "3275af3a89f56a92fa5fede148d1830f61502daf4fa741376b211ad8ac461f00"
+}

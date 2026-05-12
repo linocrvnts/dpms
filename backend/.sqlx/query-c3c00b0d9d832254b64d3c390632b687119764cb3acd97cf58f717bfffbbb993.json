@@ -1,0 +1,37 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT status AS \"status: DsrRequestStatus\" FROM data_subject_requests WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status: DsrRequestStatus",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_request_status",
+            "kind": {
+              "Enum": [
+                "submitted",
+                "identity_verification_required",
+                "in_review",
+                "approved",
+                "rejected",
+                "fulfilled",
+                "cancelled"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "c3c00b0d9d832254b64d3c390632b687119764cb3acd97cf58f717bfffbbb993"
+}

@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT i.id, i.patient_id, i.notes\n           FROM invoices i\n           WHERE i.created_at::date < $1\n             AND i.status = 'paid'\n             AND i.notes IS DISTINCT FROM '[ANONYMIZED]'\n           LIMIT 1000",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "notes",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "690776a7b89c5965b743618d00a464a12d6e2deb7e987e93dccf316999cbf524"
+}

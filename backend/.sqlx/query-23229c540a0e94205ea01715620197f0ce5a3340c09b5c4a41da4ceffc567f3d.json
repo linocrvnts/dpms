@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT amount_cents, payment_date, payment_method, notes, created_at\n               FROM invoice_payments WHERE invoice_id = $1 ORDER BY payment_date",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "amount_cents",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "payment_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 2,
+        "name": "payment_method",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "23229c540a0e94205ea01715620197f0ce5a3340c09b5c4a41da4ceffc567f3d"
+}

@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO notifications (id, user_id, type, title, body, color, is_urgent)\n           VALUES ($1, $2, $3::notification_type, $4, $5, $6, $7)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        {
+          "Custom": {
+            "name": "notification_type",
+            "kind": {
+              "Enum": [
+                "appointment_reminder",
+                "low_stock",
+                "invoice_overdue",
+                "general"
+              ]
+            }
+          }
+        },
+        "Text",
+        "Text",
+        "Text",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1d047e6b793f426847107c2244627a19bd3d40c75c20a057f1354cbf5e43469c"
+}

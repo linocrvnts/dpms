@@ -1,0 +1,42 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO patient_dental_chart (patient_id, chart_data, notes)\n               VALUES ($1, $2, $3)\n               ON CONFLICT (patient_id) DO UPDATE SET\n                 chart_data = $2,\n                 notes      = COALESCE($3, patient_dental_chart.notes),\n                 updated_at = NOW()\n               RETURNING patient_id, chart_data, notes, updated_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "chart_data",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 2,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "1e072609044bf3e89de5ba62bec7658348e41e361df09363cd86169453609240"
+}

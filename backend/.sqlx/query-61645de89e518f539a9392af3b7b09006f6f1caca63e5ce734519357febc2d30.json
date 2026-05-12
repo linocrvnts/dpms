@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO breach_incident_timeline\n                   (incident_id, user_id, user_name, action, details)\n                   VALUES ($1, $2, $3, 'NPC notified', $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "61645de89e518f539a9392af3b7b09006f6f1caca63e5ce734519357febc2d30"
+}

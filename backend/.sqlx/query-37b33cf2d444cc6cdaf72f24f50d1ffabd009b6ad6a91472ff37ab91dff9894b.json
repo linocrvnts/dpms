@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO inventory_items (id, branch_id, name, category, unit, stock_quantity, min_stock_quantity, unit_cost_cents, supplier)\n           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Int4",
+        "Int4",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "37b33cf2d444cc6cdaf72f24f50d1ffabd009b6ad6a91472ff37ab91dff9894b"
+}

@@ -1,0 +1,147 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, party_name, party_type, purpose_ids, data_categories,\n                      lawful_basis AS \"lawful_basis: _\", status AS \"status: _\",\n                      signed_date, effective_date, expiry_date,\n                      document_reference, notes, created_by, created_at, updated_at\n               FROM data_sharing_agreements\n               WHERE\n                 ($1::dsa_status IS NULL OR status = $1)\n                 AND ($2::text IS NULL OR\n                      LOWER(party_name) LIKE $2 OR\n                      LOWER(COALESCE(notes, '')) LIKE $2)\n               ORDER BY party_name\n               LIMIT $3 OFFSET $4",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "party_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "party_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "purpose_ids",
+        "type_info": "UuidArray"
+      },
+      {
+        "ordinal": 4,
+        "name": "data_categories",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 5,
+        "name": "lawful_basis: _",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_lawful_basis",
+            "kind": {
+              "Enum": [
+                "consent",
+                "contract",
+                "legal_obligation",
+                "vital_interest",
+                "public_authority",
+                "legitimate_interest"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "status: _",
+        "type_info": {
+          "Custom": {
+            "name": "dsa_status",
+            "kind": {
+              "Enum": [
+                "draft",
+                "active",
+                "expired",
+                "terminated"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "signed_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 8,
+        "name": "effective_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 9,
+        "name": "expiry_date",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 10,
+        "name": "document_reference",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "notes",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 12,
+        "name": "created_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 13,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 14,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "dsa_status",
+            "kind": {
+              "Enum": [
+                "draft",
+                "active",
+                "expired",
+                "terminated"
+              ]
+            }
+          }
+        },
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "50c5d456544888b3d5ea3175517dfd5866879630809d1f6b4bb79b53f429eb8a"
+}

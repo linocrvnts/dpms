@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE patient_consent_signatures SET patient_id = $1\n               WHERE patient_id = $2\n                 AND NOT EXISTS (\n                   SELECT 1 FROM patient_consent_signatures pcs\n                   WHERE pcs.patient_id = $1\n                     AND pcs.statement_id = patient_consent_signatures.statement_id\n                     AND pcs.signer_role = patient_consent_signatures.signer_role\n                 )",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5099f3ba157a530761058febff8e5c18978f8356713765d9525306dc10e82e9f"
+}

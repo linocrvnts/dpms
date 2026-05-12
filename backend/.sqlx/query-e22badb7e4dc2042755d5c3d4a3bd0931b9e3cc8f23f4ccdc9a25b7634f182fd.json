@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO retention_job_runs (id, started_at, dry_run, status, triggered_by)\n           VALUES ($1, $2, $3, 'running', $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz",
+        "Bool",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e22badb7e4dc2042755d5c3d4a3bd0931b9e3cc8f23f4ccdc9a25b7634f182fd"
+}

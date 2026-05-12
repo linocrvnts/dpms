@@ -1,0 +1,206 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, title, description, discovered_at, reported_by,\n                      reported_by_name, affected_data_categories,\n                      affected_patients_count, risk_level AS \"risk_level: _\",\n                      containment_steps, status AS \"status: _\",\n                      npc_notification_required, npc_notification_deadline,\n                      npc_notified_at, npc_reference_number,\n                      subject_notification_required, subject_notified_at,\n                      resolved_at, resolution_summary, assigned_to,\n                      created_at, updated_at\n               FROM breach_incidents\n               WHERE\n                 ($1::dpa_breach_status IS NULL OR status = $1)\n                 AND ($2::dpa_breach_risk_level IS NULL OR risk_level = $2)\n                 AND ($3::text IS NULL OR\n                      LOWER(title) LIKE $3 OR\n                      LOWER(COALESCE(description, '')) LIKE $3)\n               ORDER BY created_at DESC\n               LIMIT $4 OFFSET $5",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "title",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "discovered_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 4,
+        "name": "reported_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "reported_by_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "affected_data_categories",
+        "type_info": "TextArray"
+      },
+      {
+        "ordinal": 7,
+        "name": "affected_patients_count",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 8,
+        "name": "risk_level: _",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_breach_risk_level",
+            "kind": {
+              "Enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "containment_steps",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "status: _",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_breach_status",
+            "kind": {
+              "Enum": [
+                "detected",
+                "investigating",
+                "contained",
+                "npc_notified",
+                "subjects_notified",
+                "resolved",
+                "closed"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "npc_notification_required",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 12,
+        "name": "npc_notification_deadline",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 13,
+        "name": "npc_notified_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 14,
+        "name": "npc_reference_number",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 15,
+        "name": "subject_notification_required",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 16,
+        "name": "subject_notified_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 17,
+        "name": "resolved_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 18,
+        "name": "resolution_summary",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 19,
+        "name": "assigned_to",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 20,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 21,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "dpa_breach_status",
+            "kind": {
+              "Enum": [
+                "detected",
+                "investigating",
+                "contained",
+                "npc_notified",
+                "subjects_notified",
+                "resolved",
+                "closed"
+              ]
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "dpa_breach_risk_level",
+            "kind": {
+              "Enum": [
+                "low",
+                "medium",
+                "high",
+                "critical"
+              ]
+            }
+          }
+        },
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "c002473f8616b46c0ab17d08c747c3e2908004c2167a5ecced4daed837eb5af9"
+}

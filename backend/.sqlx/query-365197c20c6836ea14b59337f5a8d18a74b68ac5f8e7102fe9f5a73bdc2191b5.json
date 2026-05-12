@@ -1,0 +1,82 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT in_good_health, under_medical_treatment, has_serious_illness,\n                  has_been_hospitalized, taking_medications, uses_tobacco, uses_drugs_alcohol,\n                  completion_status, completed_at, completed_by, import_metadata\n           FROM patient_medical_history WHERE patient_id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "in_good_health",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 1,
+        "name": "under_medical_treatment",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 2,
+        "name": "has_serious_illness",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 3,
+        "name": "has_been_hospitalized",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 4,
+        "name": "taking_medications",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 5,
+        "name": "uses_tobacco",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 6,
+        "name": "uses_drugs_alcohol",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 7,
+        "name": "completion_status",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "completed_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 9,
+        "name": "completed_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 10,
+        "name": "import_metadata",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "365197c20c6836ea14b59337f5a8d18a74b68ac5f8e7102fe9f5a73bdc2191b5"
+}

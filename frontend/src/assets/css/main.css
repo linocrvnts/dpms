@@ -1,0 +1,256 @@
+@import url('https://rsms.me/inter/inter.css');
+
+/* ── Full-height chain ───────────────────────────────────────────────────────
+   Matches Tabler's _root.scss (html height:100%) and _core.scss (body height:100%).
+   Required so .page { min-height: 100% } resolves to the full viewport on auth pages.
+   #app needs the same treatment since Vue mounts into it.
+   ─────────────────────────────────────────────────────────────────────────── */
+html {
+  height: 100%;
+}
+
+body {
+  min-height: 100%;
+  height: 100%;
+}
+
+#app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Fixed page-navbar ────────────────────────────────────────────────────
+   Uses position:fixed like the sidebar so the navbar stays anchored to the
+   viewport and doesn't bounce during overscroll on macOS/iOS.
+   The sidebar is 15rem wide (Tabler default for navbar-vertical at lg+).
+   padding-top on page-wrapper compensates for the navbar being out of flow.
+   ─────────────────────────────────────────────────────────────────────── */
+@media (min-width: 992px) {
+  .page-navbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 15rem;
+    z-index: 1030;
+    background-color: var(--tblr-bg-surface);
+  }
+
+  .page-wrapper {
+    padding-top: 2.625rem;
+  }
+}
+
+/* ── Brand overrides ─────────────────────────────────────────────────────── */
+:root {
+  --tblr-primary: #d6336c;
+  --tblr-primary-rgb: 214, 51, 108;
+  --tblr-primary-fg: #ffffff;
+  --tblr-primary-darken: #b82d5b;
+  --tblr-link-color: #d6336c;
+  --tblr-link-hover-color: #b82d5b;
+}
+
+/* ── Sign-in cover panel ─────────────────────────────────────────────────── */
+.cover-panel {
+  background: linear-gradient(135deg, #d6336c 0%, #b82d5b 100%);
+  min-height: 100vh;
+}
+
+.cover-panel {
+  color: #ffffff;
+}
+
+.cover-panel .lead {
+  color: inherit;
+}
+
+
+/*
+ * Below lg, the sidebar collapse is toggled with v-if + a height transition.
+ * The container-fluid is a flex row by default (Bootstrap), so we wrap it
+ * so the collapse div drops onto its own full-width line below the header row.
+ */
+@media (max-width: 991.98px) {
+  .navbar-vertical {
+    height: auto !important;
+    min-height: unset !important;
+    overflow: visible !important;
+  }
+
+  .navbar-vertical > .container-fluid {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .navbar-vertical .navbar-collapse {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    background: var(--tblr-bg-surface);
+  }
+}
+
+/* ── Desktop sidebar: scrollable nav ─────────────────────────────────────
+   Tabler sets navbar-vertical to position:fixed height:100vh and its
+   container-fluid to flex-direction:column. The navbar-collapse gets
+   flex:1. We add overflow:hidden + min-height:0 so the inner scroll
+   container (.sidebar-nav-scroll) can shrink and scroll independently.
+   ─────────────────────────────────────────────────────────────────────── */
+@media (min-width: 992px) {
+  .navbar-vertical .navbar-collapse {
+    overflow: hidden;
+    min-height: 0;
+  }
+}
+
+/* ── Litepicker — match Tabler's vendor override ─────────────────────────── */
+.litepicker {
+  font: inherit;
+  --litepicker-month-weekday-color: var(--tblr-secondary);
+  --litepicker-button-prev-month-color: var(--tblr-secondary);
+  --litepicker-button-next-month-color: var(--tblr-secondary);
+  --litepicker-button-prev-month-color-hover: var(--tblr-primary);
+  --litepicker-button-next-month-color-hover: var(--tblr-primary);
+  --litepicker-day-color: var(--tblr-body-color);
+  --litepicker-day-color-hover: var(--tblr-primary);
+  --litepicker-is-start-color-bg: var(--tblr-primary);
+  --litepicker-is-end-color-bg: var(--tblr-primary);
+  --litepicker-is-today-color: var(--tblr-primary);
+  --litepicker-month-header-color: var(--tblr-body-color);
+  --litepicker-container-months-color-bg: var(--tblr-bg-surface);
+}
+
+/* Month and year dropdowns — match Tabler's form-select appearance */
+.litepicker .container__months .month-item-header .month-item-name,
+.litepicker .container__months .month-item-header .month-item-year {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--tblr-bg-surface);
+  border: var(--tblr-border-width) solid var(--tblr-border-color);
+  border-radius: var(--tblr-border-radius);
+  color: var(--tblr-body-color);
+  font-size: var(--tblr-body-font-size);
+  font-family: inherit;
+  padding: 0.25rem 1.75rem 0.25rem 0.5rem !important;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.4rem center;
+  background-size: 0.75rem;
+}
+
+.litepicker .container__months .month-item-header .month-item-name:focus,
+.litepicker .container__months .month-item-header .month-item-year:focus {
+  border-color: var(--tblr-primary);
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(var(--tblr-primary-rgb), 0.25);
+}
+
+.litepicker .container__months .month-item-header .month-item-name:hover,
+.litepicker .container__months .month-item-header .month-item-year:hover {
+  border-color: var(--tblr-primary);
+}
+
+/* ── Print — invoice detail ──────────────────────────────────────────────── */
+#print-area { display: none; }
+
+@media print {
+  body > *:not(#print-area) { display: none !important; }
+  #print-area {
+    display: block !important;
+    padding: 2rem;
+    font-family: inherit;
+  }
+}
+
+/* ── Utility ─────────────────────────────────────────────────────────────── */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* ── Card-table last-row border fix ──────────────────────────────────────
+   Tabler's card-table removes the first row's top border but not the last
+   row's bottom border. When the table is the last child in a card, the
+   row border doubles up with the card's own bottom edge.
+   Only apply when tbody is the last child — tables with a <tfoot> need the
+   border between the last body row and the footer row.
+   ─────────────────────────────────────────────────────────────────────── */
+.card-table tbody:last-child tr:last-child td,
+.card-table tbody:last-child tr:last-child th {
+  border-bottom: 0;
+}
+
+/* ── Restore card-footer separator after table-responsive ────────────────
+   Tabler removes .card-footer border-top when it follows .table-responsive
+   (expecting the table's last-row border to serve as the separator). The
+   last-row fix above removes that border too, leaving no visible line.
+   Restore the footer border so every card shows a clear content/footer
+   separator.
+   ─────────────────────────────────────────────────────────────────────── */
+.table-responsive + .card-footer {
+  border-top: var(--tblr-border-width) solid var(--tblr-border-color);
+}
+
+/* ── Pretitle back-link hover ────────────────────────────────────────────
+   Gives the pretitle breadcrumb link a subtle hover cue.
+   ─────────────────────────────────────────────────────────────────────── */
+.page-pretitle a:hover {
+  color: var(--tblr-link-color) !important;
+}
+
+/* ── Payroll Daily Summary — scrollable table with sticky header ─────────
+   Constrains the daily breakdown table height so the header stays visible
+   when scrolling through a full month of rows.
+   ─────────────────────────────────────────────────────────────────────── */
+.payroll-daily-summary-table-wrapper {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.payroll-daily-summary-table-wrapper thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: var(--tblr-bg-surface);
+}
+
+/* ── Sidebar active menu item — stronger highlight ───────────────────────
+   Add a tinted background and bold weight so the selected nav item is
+   immediately obvious.
+   ─────────────────────────────────────────────────────────────────────── */
+@media (min-width: 992px) {
+  .navbar-vertical .nav-item.active .nav-link {
+    background: rgba(var(--tblr-primary-rgb), 0.1);
+    border-radius: 0.375rem;
+    font-weight: 600;
+  }
+}
+
+/* Mobile: same highlight for active item */
+@media (max-width: 991.98px) {
+  .navbar-vertical .nav-item.active .nav-link {
+    background: rgba(var(--tblr-primary-rgb), 0.1);
+    border-radius: 0.375rem;
+    font-weight: 600;
+  }
+}
+
+/* ── Icon sizing fixes ────────────────────────────────────────────────────
+   Avatar icons use `ti ti-*` without the `.icon` class (per convention),
+   so Tabler's `.avatar .icon` rule doesn't apply. Set font-size to match
+   Tabler's --tblr-avatar-icon-size (1.5rem).
+
+   Dropdown-item-icon sets width/height to 1.25rem but not font-size.
+   Without an explicit size the glyph inherits the body font-size (~14px),
+   appearing small and misaligned inside the 1.25rem box.
+   ─────────────────────────────────────────────────────────────────────── */
+.avatar i {
+  font-size: var(--tblr-avatar-icon-size, 1.5rem);
+}
+
+.dropdown-item-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  vertical-align: middle;
+}

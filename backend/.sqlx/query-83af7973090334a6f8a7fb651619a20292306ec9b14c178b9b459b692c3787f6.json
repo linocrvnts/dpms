@@ -1,0 +1,38 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                 COALESCE(SUM(i.total_cents), 0)::BIGINT AS \"billed!: i64\",\n                 COALESCE((SELECT SUM(ip.amount_cents)\n                            FROM invoice_payments ip\n                            JOIN invoices inv ON inv.id = ip.invoice_id\n                            WHERE DATE_TRUNC('month', inv.created_at) = DATE_TRUNC('month', NOW())\n                 ), 0)::BIGINT AS \"collected!: i64\",\n                 COALESCE(SUM(i.total_cents - COALESCE(p.paid,0))\n                   FILTER (WHERE i.status IN ('pending','overdue')), 0)::BIGINT AS \"outstanding!: i64\",\n                 COUNT(*) FILTER (WHERE i.status IN ('pending','overdue'))::BIGINT AS \"pending_invoices!: i64\"\n               FROM invoices i\n               LEFT JOIN (\n                 SELECT invoice_id, SUM(amount_cents) AS paid\n                 FROM invoice_payments GROUP BY invoice_id\n               ) p ON p.invoice_id = i.id\n               WHERE DATE_TRUNC('month', i.created_at) = DATE_TRUNC('month', NOW())",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "billed!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 1,
+        "name": "collected!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 2,
+        "name": "outstanding!: i64",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 3,
+        "name": "pending_invoices!: i64",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "83af7973090334a6f8a7fb651619a20292306ec9b14c178b9b459b692c3787f6"
+}

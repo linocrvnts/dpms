@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM audit_logs\n               WHERE created_at >= $1\n                 AND (action = 'accessed' OR action = 'deleted')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "6ed4fa173bd8e9c1d596d3dfa227e7b50cf11c886ae4324d3d97b5cfcc4fca69"
+}

@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM staff_daily_rates\n                   WHERE user_id = $1\n                     AND effective_to IS NOT NULL\n                     AND effective_from <= $2\n                     AND effective_to >= $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "c6f18aa9cb3d783f68e0257d7e934b14fcb87efb2339be806b6e44cd608a7a3b"
+}

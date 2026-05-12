@@ -1,0 +1,60 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id, code, name, withdrawal_allowed, lawful_basis AS \"lawful_basis: LawfulBasis\"\n               FROM processing_purposes WHERE id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "code",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "withdrawal_allowed",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 4,
+        "name": "lawful_basis: LawfulBasis",
+        "type_info": {
+          "Custom": {
+            "name": "dpa_lawful_basis",
+            "kind": {
+              "Enum": [
+                "consent",
+                "contract",
+                "legal_obligation",
+                "vital_interest",
+                "public_authority",
+                "legitimate_interest"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "4e90d99794a2607e02349b0bde743fd839e84d5bdcb7d814de9e07821bbc6998"
+}

@@ -1,0 +1,54 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM appointments a\n               WHERE\n                 ($1::uuid IS NULL OR a.branch_id = $1)\n                 AND ($2::date IS NULL OR a.date = $2)\n                 AND ($3::date IS NULL OR a.date >= $3)\n                 AND ($4::date IS NULL OR a.date <= $4)\n                 AND ($5::uuid IS NULL OR a.patient_id = $5)\n                 AND ($6::uuid IS NULL OR a.dentist_id = $6)\n                 AND ($7::appointment_status IS NULL OR a.status = $7)\n                 AND ($8::patient_resolution_status IS NULL OR a.patient_resolution_status = $8)\n                 AND ($9::bool IS NULL OR $9 = FALSE OR a.patient_resolution_status = 'unresolved')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date",
+        "Date",
+        "Date",
+        "Uuid",
+        "Uuid",
+        {
+          "Custom": {
+            "name": "appointment_status",
+            "kind": {
+              "Enum": [
+                "pending",
+                "confirmed",
+                "completed",
+                "cancelled",
+                "no_show"
+              ]
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "patient_resolution_status",
+            "kind": {
+              "Enum": [
+                "unresolved",
+                "linked",
+                "new_patient"
+              ]
+            }
+          }
+        },
+        "Bool"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "06006685d6b5377d18166e5a5fc2b431049cf18a3aaf6a64c1e97ac3f73439f1"
+}

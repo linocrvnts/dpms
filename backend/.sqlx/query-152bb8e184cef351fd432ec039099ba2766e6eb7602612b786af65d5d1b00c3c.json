@@ -1,0 +1,33 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE data_subject_requests SET\n                     status = $1,\n                     decision_at = COALESCE($2, decision_at),\n                     decision_by = CASE WHEN $2 IS NOT NULL THEN $4 ELSE decision_by END,\n                     fulfilled_at = COALESCE($3, fulfilled_at),\n                     fulfilled_by = CASE WHEN $3 IS NOT NULL THEN $4 ELSE fulfilled_by END\n                   WHERE id = $5",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "dpa_request_status",
+            "kind": {
+              "Enum": [
+                "submitted",
+                "identity_verification_required",
+                "in_review",
+                "approved",
+                "rejected",
+                "fulfilled",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        "Timestamptz",
+        "Timestamptz",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "152bb8e184cef351fd432ec039099ba2766e6eb7602612b786af65d5d1b00c3c"
+}

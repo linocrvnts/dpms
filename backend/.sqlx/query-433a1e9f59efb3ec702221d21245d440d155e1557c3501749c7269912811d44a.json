@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(DISTINCT (patient_id, purpose_id))\n               FROM data_processing_consents\n               WHERE status = 'withdrawn'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "433a1e9f59efb3ec702221d21245d440d155e1557c3501749c7269912811d44a"
+}

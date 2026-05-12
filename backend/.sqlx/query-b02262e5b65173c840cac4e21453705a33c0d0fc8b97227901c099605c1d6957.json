@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE treatment_records SET invoice_id = NULL WHERE invoice_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b02262e5b65173c840cac4e21453705a33c0d0fc8b97227901c099605c1d6957"
+}

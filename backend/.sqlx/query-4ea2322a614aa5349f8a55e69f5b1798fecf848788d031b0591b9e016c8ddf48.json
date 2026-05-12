@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT DISTINCT ON (dpc.patient_id)\n                  dpc.id, dpc.patient_id, dpc.purpose_id, dpc.consented_at\n           FROM data_processing_consents dpc\n           WHERE dpc.purpose_id = $1\n             AND dpc.status = 'granted'\n             AND dpc.consented_at::date < $2\n             AND NOT EXISTS (\n               SELECT 1 FROM data_processing_consents newer\n               WHERE newer.patient_id = dpc.patient_id\n                 AND newer.purpose_id = dpc.purpose_id\n                 AND newer.consented_at > dpc.consented_at\n             )\n           ORDER BY dpc.patient_id, dpc.consented_at DESC\n           LIMIT 500",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "purpose_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "consented_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "4ea2322a614aa5349f8a55e69f5b1798fecf848788d031b0591b9e016c8ddf48"
+}

@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM patients p\n               WHERE p.status = 'active'\n                 AND EXISTS (SELECT 1 FROM privacy_notices pn WHERE pn.is_active = TRUE AND pn.audience = 'patient')\n                 AND NOT EXISTS (\n                   SELECT 1 FROM privacy_notice_acknowledgements pna\n                   JOIN privacy_notices pn ON pn.id = pna.privacy_notice_id\n                   WHERE pna.patient_id = p.id AND pn.is_active = TRUE AND pn.audience = 'patient'\n                 )",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "694460b0b9442424fee8d42d49ccdd3f8516e5d9818977925e5b00d3a3e6eafa"
+}

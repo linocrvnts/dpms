@@ -1,0 +1,232 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                 p.id,\n                 p.first_name, p.middle_name, p.last_name, p.suffix, p.nickname,\n                 p.date_of_birth, p.gender AS \"gender: _\", p.civil_status AS \"civil_status: _\",\n                 p.religion, p.nationality,\n                 p.address, p.phone, p.email,\n                 p.emergency_contact_name, p.emergency_contact_relationship, p.emergency_contact_phone,\n                 p.school, p.company, p.occupation, p.office_phone,\n                 p.referred_by_name, p.referred_by_phone,\n                 p.photo_key,\n                 p.status AS \"status: _\", p.created_at, p.updated_at\n               FROM patients p\n               LEFT JOIN patient_medical_history mh ON mh.patient_id = p.id\n               LEFT JOIN LATERAL (\n                 SELECT 1 FROM patient_consent_signatures cs WHERE cs.patient_id = p.id LIMIT 1\n               ) consent_check ON TRUE\n               WHERE\n                 ($1::text IS NULL OR\n                   LOWER(p.first_name || ' ' || p.last_name) LIKE $1 OR\n                   LOWER(p.first_name) LIKE $1 OR\n                   LOWER(p.last_name) LIKE $1 OR\n                   LOWER(COALESCE(p.middle_name, '')) LIKE $1 OR\n                   LOWER(COALESCE(p.nickname, '')) LIKE $1 OR\n                   LOWER(COALESCE(p.email, '')) LIKE $1 OR\n                   LOWER(COALESCE(p.phone, '')) LIKE $1)\n                 AND ($2::patient_status IS NULL OR p.status = $2)\n                 AND (NOT $3::bool OR mh.patient_id IS NULL)\n                 AND (NOT $4::bool OR consent_check IS NULL)\n               ORDER BY p.last_name, p.first_name\n               LIMIT $5 OFFSET $6",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "first_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 2,
+        "name": "middle_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "last_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "suffix",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "nickname",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "date_of_birth",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 7,
+        "name": "gender: _",
+        "type_info": {
+          "Custom": {
+            "name": "gender",
+            "kind": {
+              "Enum": [
+                "male",
+                "female",
+                "other"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "civil_status: _",
+        "type_info": {
+          "Custom": {
+            "name": "civil_status",
+            "kind": {
+              "Enum": [
+                "single",
+                "married",
+                "widowed",
+                "separated",
+                "divorced",
+                "annulled"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "religion",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "nationality",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "address",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 12,
+        "name": "phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "email",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 14,
+        "name": "emergency_contact_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 15,
+        "name": "emergency_contact_relationship",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 16,
+        "name": "emergency_contact_phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 17,
+        "name": "school",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 18,
+        "name": "company",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 19,
+        "name": "occupation",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 20,
+        "name": "office_phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 21,
+        "name": "referred_by_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 22,
+        "name": "referred_by_phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 23,
+        "name": "photo_key",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 24,
+        "name": "status: _",
+        "type_info": {
+          "Custom": {
+            "name": "patient_status",
+            "kind": {
+              "Enum": [
+                "active",
+                "inactive",
+                "archived",
+                "merged"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 25,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 26,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        {
+          "Custom": {
+            "name": "patient_status",
+            "kind": {
+              "Enum": [
+                "active",
+                "inactive",
+                "archived",
+                "merged"
+              ]
+            }
+          }
+        },
+        "Bool",
+        "Bool",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "1e890e751f7d5306bf91a71117e2c7bc865991acac403f75a33dee5e54bdbd1f"
+}

@@ -1,0 +1,33 @@
+{
+  "name": "cervantiq",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "echo '❌ Use build:dev, build:uat, build:internal, or build:prod' && exit 1",
+    "build:dev": "vite build --mode dev",
+    "build:uat": "vite build --mode uat",
+    "build:internal": "vite build --mode internal",
+    "build:prod": "vite build --mode prod",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@tabler/core": "1.4.0",
+    "@tabler/icons-webfont": "latest",
+    "apexcharts": "3.54.1",
+    "litepicker": "^2.0.12",
+    "pinia": "^2.3.1",
+    "signature_pad": "^5.0.10",
+    "tom-select": "2.4.3",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^6.3.2",
+    "vitest": "^4.1.5"
+  }
+}

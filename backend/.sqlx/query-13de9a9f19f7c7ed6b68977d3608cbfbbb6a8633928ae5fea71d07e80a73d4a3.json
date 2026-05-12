@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE staff_daily_rates\n                 SET effective_to = $1::date - INTERVAL '1 day'\n                 WHERE user_id = $2 AND effective_to IS NULL AND effective_from < $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Date",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "13de9a9f19f7c7ed6b68977d3608cbfbbb6a8633928ae5fea71d07e80a73d4a3"
+}

@@ -1,0 +1,137 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT\n                 dc.id,\n                 dc.source_patient_id,\n                 dc.matched_patient_id,\n                 dc.confidence_score::FLOAT8 AS confidence_score,\n                 dc.match_reason,\n                 dc.status AS \"status: DuplicateCandidateStatus\",\n                 dc.reviewed_by,\n                 dc.reviewed_at,\n                 dc.created_at,\n                 dc.updated_at,\n                 sp.first_name  AS source_first_name,\n                 sp.last_name   AS source_last_name,\n                 sp.date_of_birth AS source_date_of_birth,\n                 sp.phone       AS source_phone,\n                 mp.first_name  AS matched_first_name,\n                 mp.last_name   AS matched_last_name,\n                 mp.date_of_birth AS matched_date_of_birth,\n                 mp.phone       AS matched_phone\n               FROM patient_duplicate_candidates dc\n               JOIN patients sp ON sp.id = dc.source_patient_id\n               JOIN patients mp ON mp.id = dc.matched_patient_id\n               WHERE dc.source_patient_id = $1 OR dc.matched_patient_id = $1\n               ORDER BY dc.confidence_score DESC, dc.created_at DESC",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "source_patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "matched_patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "confidence_score",
+        "type_info": "Float8"
+      },
+      {
+        "ordinal": 4,
+        "name": "match_reason",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "status: DuplicateCandidateStatus",
+        "type_info": {
+          "Custom": {
+            "name": "duplicate_candidate_status",
+            "kind": {
+              "Enum": [
+                "pending",
+                "confirmed_duplicate",
+                "not_duplicate",
+                "merged",
+                "ignored"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "reviewed_by",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 7,
+        "name": "reviewed_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 8,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 9,
+        "name": "updated_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 10,
+        "name": "source_first_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "source_last_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 12,
+        "name": "source_date_of_birth",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 13,
+        "name": "source_phone",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 14,
+        "name": "matched_first_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 15,
+        "name": "matched_last_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 16,
+        "name": "matched_date_of_birth",
+        "type_info": "Date"
+      },
+      {
+        "ordinal": 17,
+        "name": "matched_phone",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "0aa44da2c39eced4bfb4626488d41288816646e109f9998f6cf6300ba20b110a"
+}

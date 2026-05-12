@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS(\n                SELECT 1 FROM staff_privacy_acknowledgements spa\n                JOIN privacy_notices pn ON pn.id = spa.privacy_notice_id\n                WHERE spa.user_id = $1 AND pn.is_active = TRUE AND pn.audience = 'staff'\n            )",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "exists",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "d621a6d944a14cab4ec2a0c08c57bf32919930351c1dee206ffee3b2ac3e0353"
+}

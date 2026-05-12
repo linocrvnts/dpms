@@ -1,0 +1,55 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT COUNT(*) FROM data_subject_requests\n               WHERE\n                 ($1::dpa_request_status IS NULL OR status = $1)\n                 AND ($2::dpa_request_type IS NULL OR request_type = $2)\n                 AND ($3::uuid IS NULL OR patient_id = $3)\n                 AND ($4::uuid IS NULL OR assigned_to = $4)\n                 AND ($5::text IS NULL OR\n                      LOWER(requester_name) LIKE $5 OR\n                      LOWER(COALESCE(description, '')) LIKE $5)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        {
+          "Custom": {
+            "name": "dpa_request_status",
+            "kind": {
+              "Enum": [
+                "submitted",
+                "identity_verification_required",
+                "in_review",
+                "approved",
+                "rejected",
+                "fulfilled",
+                "cancelled"
+              ]
+            }
+          }
+        },
+        {
+          "Custom": {
+            "name": "dpa_request_type",
+            "kind": {
+              "Enum": [
+                "access",
+                "correction",
+                "erasure",
+                "blocking",
+                "objection",
+                "portability"
+              ]
+            }
+          }
+        },
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "e5dce4ac33f5fb849cae7bbc434ef5955abdc966d6ae3a8a322753c09690fd21"
+}

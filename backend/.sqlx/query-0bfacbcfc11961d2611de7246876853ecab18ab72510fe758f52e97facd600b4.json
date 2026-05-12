@@ -1,0 +1,58 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT pna.id, pna.privacy_notice_id, pna.patient_id,\n                      pna.acknowledged_by_user_id, pna.ip_address,\n                      pna.user_agent, pna.acknowledged_at\n               FROM privacy_notice_acknowledgements pna\n               JOIN privacy_notices pn ON pn.id = pna.privacy_notice_id\n               WHERE pna.patient_id = $1 AND pn.is_active = TRUE AND pn.audience = 'patient'\n               LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "privacy_notice_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "patient_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "acknowledged_by_user_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "ip_address",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "user_agent",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "acknowledged_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "0bfacbcfc11961d2611de7246876853ecab18ab72510fe758f52e97facd600b4"
+}
